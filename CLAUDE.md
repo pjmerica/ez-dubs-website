@@ -204,18 +204,32 @@ The data **auto-refreshes** via `.github/workflows/nfl-data-pull.yml`, which
 mirrors the upstream JSON (twice daily, more Thu-Sun, hourly on Sundays as a
 backstop).
 
-**Sunday pre-kickoff refreshes (2026-10-20).** Upstream refreshes 20 minutes
-before each kickoff window (1pm, 4:05/4:25, Sunday night, any London game) via
-AI_Agent_work's `nfl-kickoff-refresh.yml`, and this repo's
-`nfl-kickoff-mirror.yml` copies it about 17 minutes before, so Start/Sit is
-live with near-closing lines ~15 minutes before kickoff. Cron can't time this
-(runs start 1.5-4.5 h late here), so cron only *starts* each chain early on
-Sunday; `scripts/kickoff_wait.py` sleeps to each target and the workflow
+**Pre-kickoff refreshes, every game day (2026-10-20; every day since
+2026-12-03).** Upstream refreshes lines *and the Sleeper injury map* 20 minutes
+before each kickoff window via AI_Agent_work's `nfl-kickoff-refresh.yml`, and
+this repo's `nfl-kickoff-mirror.yml` copies it about 17 minutes before, so
+Start/Sit is live with near-closing lines ~15 minutes before kickoff. Until
+2026-12-03 only Sunday started the chains; that Thursday GitHub dropped all
+four of upstream's Thursday scrape slots, the injury map was two days old at
+the Thursday night kickoff, and Start/Sit benched Kenneth Walker III (and ~35
+others) on last week's "Out". Both chains now start daily and end in seconds
+on a day with no game. Cron can't time this
+(runs start 1.5-4.5 h late here, and some are dropped), so cron only *starts*
+each chain; `scripts/kickoff_wait.py` sleeps to each target and the workflow
 re-dispatches itself (workflow_dispatch starts in seconds; 6 h job cap, so a
 long wait takes a few hops). Kickoff times come from `gamelines.json`, so the
 November clock change needs no edits. **`scripts/kickoff_wait.py` is a copy of
 AI_Agent_work's; keep the two identical.** To test the chain on a non-game day,
 dispatch either workflow with `test_kickoffs` (comma-separated ISO times).
+
+**Books overrule a stale "not playing" (2026-12-03).** Sleeper keeps a game's
+designation until the next week's report replaces it, so Out/IR can be days
+stale. When two or more sportsbooks have posted a player's props for his game
+this week, before kickoff, Start/Sit ranks him anyway and his tag reads e.g.
+"Out (Groin)? 8 books priced him" (`marketInjury` in app.js; lineup, league
+chip count and free agents). One book is not enough (a slow book left a TD
+price up for an Out player that day); Kalshi and projection fills never count.
+On a fresh map it fires only for IR players the books expect to be activated.
 
 Upstream freezes a game's lines at kickoff
 (`scripts/kickoff_lock.py` in AI_Agent_work), so a refresh during a game can't

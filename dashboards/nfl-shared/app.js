@@ -1289,8 +1289,9 @@
     for (const [key, p] of pool) {
       if (rosteredKeys.has(key)) continue;
       if (!p.position || p.tdOnly) continue;
-      // A ruled-out free agent is no more a start than a ruled-out starter.
-      if (sidelined.has(key + "|" + p.position)) continue;
+      // A ruled-out free agent is no more a start than a ruled-out starter,
+      // unless the books contradict the status (see marketInjury).
+      if (sidelined.has(key + "|" + p.position) && !booksPricingUpcoming(p.name)) continue;
       // Nor can a free agent whose own game has kicked off be added and started.
       if (playerHasKickedOff(p)) continue;
       const pts = leaguePoints(p.stats, lg.scoring, p.position);
@@ -1583,7 +1584,8 @@
 
     const scored = [], unpriced = [], noMarket = [], played = [],
           unresolved = [];
-    for (const r of lg.roster) {
+    for (const r0 of lg.roster) {
+      const r = withMarketInjury(r0);
       // Kickers and defenses are scored off the game line rather than a player
       // prop, so they go through specialPoints() before the prop lookup. They
       // still take the same played/locked path as everyone else.
@@ -1743,7 +1745,7 @@
       html += "<tr><td>" + badge + "</td>" +
         '<td class="player-name">' + '<span class="pname">' + escapeHtml(p.name) + '</span>' +
         projTag(p) +
-        (p.injury ? ' <span class="injury-tag" title="Sleeper injury status">' +
+        (p.injury ? ' <span class="injury-tag" title="' + escapeHtml(injuryTitle(p.injury)) + '">' +
           escapeHtml(injuryLabel(p.injury)) + "</span>" : "") +
         swap + gameSub(gameLabel(p.matchup) || "-") + "</td>" +
         '<td><span class="pos-badge pos-' + escapeHtml(p.position || "?") + '">' +
@@ -1773,7 +1775,7 @@
         html += '<tr class="bench-row"><td class="player-name">' +
           '<span class="pname">' + escapeHtml(p.name) + '</span>' +
           projTag(p) +
-        (p.injury ? ' <span class="injury-tag" title="Sleeper injury status">' +
+        (p.injury ? ' <span class="injury-tag" title="' + escapeHtml(injuryTitle(p.injury)) + '">' +
           escapeHtml(injuryLabel(p.injury)) + "</span>" : "") +
           swap + gameSub(gameLabel(p.matchup) || "-") + "</td>" +
           '<td><span class="pos-badge pos-' + escapeHtml(p.position || "?") + '">' +
@@ -1945,7 +1947,8 @@
           }
           continue;
         }
-        if (r.injury && r.injury.sidelined) continue;
+        const inj = marketInjury(r.injury, r.name);
+        if (inj && inj.sidelined) continue;
         const p = pool.get(normPlayerName(r.name));
         if (!p || p.tdOnly || p.points <= 0 || !p.position) continue;
         const pts = leaguePoints(p.stats, lg.scoring, r.position || p.position);
@@ -2434,6 +2437,75 @@
     return set;
   }
 
+  /* A "not playing" status the sportsbooks contradict (2026-12-03).
+   *
+   * Sleeper keeps a game's designation until the next week's injury report
+   * replaces it, and the player map is only as fresh as the last scrape. On
+   * Thursday 2026-12-03 the site's map was two days old: Kenneth Walker III
+   * read Out (Groin) and was dropped from the lineup two hours before he
+   * played on Thursday night, with his rushing, receiving and touchdown props
+   * up at the books. Herbert, Purdy, Josh Jacobs, Tee Higgins and ~30 others
+   * were benched the same way on last week's "Out".
+   *
+   * Sportsbooks take a player's props down when he is ruled out, so a prop
+   * posted for his game this week, before it kicks off, is evidence he is
+   * expected to play, and newer than any stale status. It needs two books:
+   * one slow book can leave a touchdown price up for a player who is out
+   * (Colston Loveland, Out, one book's TD price, the same day). Kalshi does
+   * not count (its markets are listed mechanically), nor does a projection
+   * fill. On a fresh map this overrules a handful of IR players whom five to
+   * eight books priced, i.e. players the market expects to be activated; their
+   * tag says so, and if they are not activated the books pull the lines and the
+   * pre-kickoff refresh benches them again.
+   */
+  const MARKET_OVERRULES_BOOKS = 2;
+  let bookPricedCache = { oa: null, gl: null, map: new Map() };
+  function bookPricedGames() {
+    const oa = cache["oddsapi"], gl = cache["gamelines"];
+    if (bookPricedCache.oa === oa && bookPricedCache.gl === gl) return bookPricedCache.map;
+    const kickoffOf = new Map();
+    for (const g of ((gl || {}).games || [])) {
+      if (g.matchup && g.kickoff) kickoffOf.set(g.matchup, Date.parse(g.kickoff));
+    }
+    const map = new Map();   // name key -> [{ kickoff, books }], one per game
+    for (const p of ((oa || {}).players || [])) {
+      let books = 0;
+      for (const s of Object.values(p.stats || {})) {
+        if (s && s.line != null) books = Math.max(books, +s.books || (s.quotes || []).length || 0);
+      }
+      const kickoff = kickoffOf.get((p.matchup || "").trim());
+      if (books < MARKET_OVERRULES_BOOKS || !isFinite(kickoff)) continue;
+      const k = normPlayerName(p.name);
+      if (!map.has(k)) map.set(k, []);
+      map.get(k).push({ kickoff, books });
+    }
+    bookPricedCache = { oa, gl, map };
+    return map;
+  }
+
+  // How many books priced this player for a game this week that has not
+  // kicked off; 0 when none did.
+  function booksPricingUpcoming(name) {
+    const games = bookPricedGames().get(normPlayerName(name || ""));
+    if (!games) return 0;
+    const now = Date.now(), weekEnd = weekEndAfter(now);
+    let n = 0;
+    for (const g of games) if (g.kickoff > now && g.kickoff < weekEnd) n = Math.max(n, g.books);
+    return n;
+  }
+
+  // The injury as the page should act on it: a sidelining status the books
+  // contradict stops benching the player and says why.
+  function marketInjury(inj, name) {
+    if (!inj || !inj.sidelined) return inj;
+    const books = booksPricingUpcoming(name);
+    return books ? { ...inj, sidelined: false, overruled: books } : inj;
+  }
+  const withMarketInjury = (r) => {
+    const inj = marketInjury(r.injury, r.name);
+    return inj === r.injury ? r : { ...r, injury: inj };
+  };
+
   function injuryFor(pid) {
     const e = pmapEntry(pid);
     if (!e || e.length < 4 || !e[3]) return null;
@@ -2535,7 +2607,17 @@
   // One phrase for a row or a list: "IR (Hamstring)" or "Questionable (Thigh)".
   function injuryLabel(inj) {
     if (!inj) return "";
-    return inj.status + (inj.bodyPart ? " (" + inj.bodyPart + ")" : "");
+    const base = inj.status + (inj.bodyPart ? " (" + inj.bodyPart + ")" : "");
+    // Visible text, not just a tooltip: phones have no hover.
+    return inj.overruled ? base + "? " + inj.overruled + " books priced him" : base;
+  }
+
+  function injuryTitle(inj) {
+    if (!inj || !inj.overruled) return "Sleeper injury status";
+    return "Sleeper lists him as " + inj.status + ", but " + inj.overruled +
+      " sportsbooks have posted his props for this game, which they do not do " +
+      "for a player who is ruled out. The status is probably left over from an " +
+      "earlier report, or he is about to be activated. Check before kickoff.";
   }
 
   function pmapEntry(pid) {

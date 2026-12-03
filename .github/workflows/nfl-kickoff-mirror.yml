@@ -1,8 +1,11 @@
 name: NFL Kickoff Mirror
 
 # Puts AI_Agent_work's pre-kickoff refresh on Start/Sit about 12-15 minutes
-# before each Sunday kickoff window (1pm, 4:05/4:25, Sunday night, plus London
-# games). Added 2026-10-20.
+# before each kickoff window. Added 2026-10-20 for Sunday; every game day
+# (Thursday and Monday nights, December Saturdays, holidays) since 2026-12-03,
+# when a Thursday night game went out on a two-day-old injury map and Start/Sit
+# benched Kenneth Walker III on a stale "Out". A day with no game ends in
+# seconds (no kickoff in the next 20 hours).
 #
 # Upstream (AI_Agent_work nfl-kickoff-refresh.yml) refreshes 20 minutes before
 # each kickoff. This chain wakes at kickoff minus 17, waits until that refresh
@@ -20,8 +23,8 @@ name: NFL Kickoff Mirror
 
 on:
   schedule:
-    - cron: '37 7 * * 0'    # starts the Sunday chain (lands ~9-12 UTC)
-    - cron: '37 12 * * 0'   # backup start; a duplicate finds the work done
+    - cron: '37 7 * * *'    # starts the day's chain (lands ~9-12 UTC)
+    - cron: '37 12 * * *'   # backup start; a duplicate finds the work done
   workflow_dispatch:
     inputs:
       hop:

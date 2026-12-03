@@ -18,7 +18,8 @@ on:
     # for minutes. The repo's other workflows use :30 and :45 for the same
     # reason, and the three are staggered so they do not race each other.
     # Timed to follow the UPSTREAM refresh, which is the whole point of a mirror.
-    # Upstream (AI_Agent_work, nfl-props.yml) refreshes Thu 02:00, 14:00, 19:00
+    # Upstream (AI_Agent_work, nfl-props.yml) refreshes Tue 10:00, Wed 15:00
+    # (since 2026-11-18), Thu 02:00, 14:00, 19:00
     # and 23:00 UTC, Fri and Sat 14:00, and Sun 06:00, 10:00, 13:00, 16:00 and
     # 19:00 (the last three added 2026-10-20 for the 4pm and night games). This used to run at 13:20 -- forty minutes BEFORE the
     # 14:00 upstream slot -- so it always pulled the previous cycle and the site
@@ -32,7 +33,9 @@ on:
     # that lands early is a no-op rather than a problem.
     - cron: '0 4 * * *'        # after upstream's 02:00 (Wed-night props opening)
     - cron: '0 16 * * *'       # after upstream's 14:00, and its Tuesday 10:00
-    - cron: '0 21 * * 4,5,6,0' # after upstream's 19:00, Thu-Sun only
+    # Wednesday added 2026-11-18, after upstream's new Wed 15:00 UTC pass;
+    # before it nothing reached the site between Tuesday and Thursday.
+    - cron: '0 21 * * 3,4,5,6,0' # after upstream's 19:00 Thu-Sun, 15:00 Wed
     - cron: '0 1 * * 5,6,0,1'  # after upstream's 23:00, next day UTC
     # Sunday morning, hourly (2026-10-19). Upstream's Sunday pulls land around
     # 10:00-14:00 UTC after GitHub's own queueing, and the 1pm ET games kick off
