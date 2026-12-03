@@ -1,31 +1,32 @@
 {
-  "lastUpdated": "2026-12-02T07:21:58+00:00",
+  "lastUpdated": "2026-12-03T23:14:53+00:00",
   "season": "2026",
   "source": "Kalshi (per-game)",
   "note": "Per-game player props for the upcoming slate. Kalshi purges settled markets, so whatever is open is the next set of games -- there is no way to fetch a week that has already been played.",
   "week": 13,
   "kickoffs": [
     "26DEC03",
-    "26DEC06"
+    "26DEC06",
+    "26DEC07"
   ],
-  "gameCount": 13,
-  "playerGameCount": 219,
+  "gameCount": 14,
+  "playerGameCount": 284,
   "matchupConflicts": [],
   "statCounts": {
-    "receptions": 13,
-    "rec_yds": 84,
-    "rush_yds": 44,
-    "any_tds": 219,
-    "pass_yds": 16,
-    "pass_tds": 20
+    "receptions": 86,
+    "rec_yds": 122,
+    "rush_yds": 60,
+    "any_tds": 284,
+    "pass_yds": 25,
+    "pass_tds": 26
   },
   "seriesMarketCounts": {
-    "KXNFLREC": 80,
-    "KXNFLRECYDS": 866,
-    "KXNFLRSHYDS": 390,
-    "KXNFLPASSYDS": 144,
-    "KXNFLPASSTDS": 82,
-    "KXNFLTD": 397
+    "KXNFLREC": 591,
+    "KXNFLRECYDS": 1231,
+    "KXNFLRSHYDS": 527,
+    "KXNFLPASSYDS": 222,
+    "KXNFLPASSTDS": 105,
+    "KXNFLTD": 561
   },
   "players": [
     {
@@ -35,28 +36,28 @@
       "matchup": "KCLAR",
       "stats": {
         "receptions": {
-          "line": 2.1,
+          "line": 2.4,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 6,
           "confidentRungs": 6
         },
         "rec_yds": {
-          "line": 13.9,
+          "line": 16.1,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 8,
           "confidentRungs": 8
         },
         "rush_yds": {
-          "line": 70.8,
+          "line": 70.0,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 12,
           "confidentRungs": 12
         },
         "any_tds": {
-          "line": 0.665,
+          "line": 0.715,
           "lineSource": "expected",
           "expected": null,
           "rungs": 3,
@@ -71,15 +72,15 @@
       "matchup": "KCLAR",
       "stats": {
         "receptions": {
-          "line": 1.2,
+          "line": 1.1,
           "lineSource": "fitted",
           "expected": null,
           "rungs": 5,
           "confidentRungs": 5
         },
         "rec_yds": {
-          "line": 10.3,
-          "lineSource": "interpolated",
+          "line": 10.9,
+          "lineSource": "fitted",
           "expected": null,
           "rungs": 8,
           "confidentRungs": 8
@@ -100,14 +101,14 @@
       "matchup": "KCLAR",
       "stats": {
         "receptions": {
-          "line": 2.9,
+          "line": 2.8,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 7,
           "confidentRungs": 7
         },
         "rec_yds": {
-          "line": 22.4,
+          "line": 21.4,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 10,
@@ -136,14 +137,14 @@
           "confidentRungs": 4
         },
         "rec_yds": {
-          "line": 13.2,
+          "line": 12.3,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 9,
           "confidentRungs": 9
         },
         "any_tds": {
-          "line": 0.1,
+          "line": 0.08,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -179,7 +180,7 @@
           "confidentRungs": 14
         },
         "any_tds": {
-          "line": 0.285,
+          "line": 0.275,
           "lineSource": "expected",
           "expected": null,
           "rungs": 3,
@@ -194,7 +195,7 @@
       "matchup": "KCLAR",
       "stats": {
         "any_tds": {
-          "line": 0.03,
+          "line": 0.035,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -231,14 +232,14 @@
           "confidentRungs": 7
         },
         "rec_yds": {
-          "line": 36.3,
+          "line": 37.7,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 12,
           "confidentRungs": 12
         },
         "any_tds": {
-          "line": 0.27,
+          "line": 0.25,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -253,11 +254,47 @@
       "matchup": "KCLAR",
       "stats": {
         "any_tds": {
-          "line": 0.125,
+          "line": 0.13,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
           "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Kenneth Walker III",
+      "game": "26DEC03:KCLAR",
+      "kickoff": "26DEC03",
+      "matchup": "KCLAR",
+      "stats": {
+        "receptions": {
+          "line": 2.7,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 6,
+          "confidentRungs": 6
+        },
+        "rec_yds": {
+          "line": 16.1,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
+        "rush_yds": {
+          "line": 61.0,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.715,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -268,14 +305,14 @@
       "matchup": "KCLAR",
       "stats": {
         "receptions": {
-          "line": 3.6,
+          "line": 3.4,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 10,
           "confidentRungs": 10
         },
         "rec_yds": {
-          "line": 46.9,
+          "line": 44.9,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 12,
@@ -296,26 +333,33 @@
       "kickoff": "26DEC03",
       "matchup": "KCLAR",
       "stats": {
+        "receptions": {
+          "line": 3.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
         "rec_yds": {
-          "line": 18.8,
+          "line": 21.1,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 8,
           "confidentRungs": 8
         },
         "rush_yds": {
-          "line": 38.4,
+          "line": 38.0,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 10,
           "confidentRungs": 10
         },
         "any_tds": {
-          "line": 0.45,
+          "line": 0.485,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 2,
-          "confidentRungs": 2
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -326,7 +370,7 @@
       "matchup": "KCLAR",
       "stats": {
         "any_tds": {
-          "line": 0.12,
+          "line": 0.125,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -341,14 +385,14 @@
       "matchup": "KCLAR",
       "stats": {
         "rush_yds": {
-          "line": 3.4,
+          "line": 2.0,
           "lineSource": "fitted",
           "expected": null,
           "rungs": 2,
           "confidentRungs": 2
         },
         "pass_yds": {
-          "line": 213.9,
+          "line": 215.9,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 8,
@@ -362,7 +406,7 @@
           "confidentRungs": 4
         },
         "any_tds": {
-          "line": 0.045,
+          "line": 0.035,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -377,21 +421,21 @@
       "matchup": "KCLAR",
       "stats": {
         "receptions": {
-          "line": 0.8,
+          "line": 0.9,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 4,
           "confidentRungs": 4
         },
         "rec_yds": {
-          "line": 5.4,
+          "line": 6.7,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 7,
           "confidentRungs": 7
         },
         "any_tds": {
-          "line": 0.06,
+          "line": 0.08,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -406,14 +450,14 @@
       "matchup": "KCLAR",
       "stats": {
         "receptions": {
-          "line": 1.6,
-          "lineSource": "interpolated",
+          "line": 1.5,
+          "lineSource": "fitted",
           "expected": null,
           "rungs": 5,
           "confidentRungs": 5
         },
         "rec_yds": {
-          "line": 12.4,
+          "line": 11.8,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 8,
@@ -435,14 +479,14 @@
       "matchup": "KCLAR",
       "stats": {
         "rush_yds": {
-          "line": 10.3,
+          "line": 10.8,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 7,
           "confidentRungs": 7
         },
         "pass_yds": {
-          "line": 244.9,
+          "line": 243.7,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 9,
@@ -473,19 +517,19 @@
         "receptions": {
           "line": 3.9,
           "lineSource": "interpolated",
-          "expected": 4.1,
+          "expected": null,
           "rungs": 9,
           "confidentRungs": 9
         },
         "rec_yds": {
-          "line": 44.5,
+          "line": 44.2,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 12,
           "confidentRungs": 12
         },
         "any_tds": {
-          "line": 0.31,
+          "line": 0.295,
           "lineSource": "expected",
           "expected": null,
           "rungs": 3,
@@ -502,19 +546,19 @@
         "receptions": {
           "line": 4.0,
           "lineSource": "interpolated",
-          "expected": 4.1,
+          "expected": 4.0,
           "rungs": 9,
           "confidentRungs": 9
         },
         "rec_yds": {
-          "line": 47.3,
+          "line": 47.2,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 12,
           "confidentRungs": 12
         },
         "any_tds": {
-          "line": 0.345,
+          "line": 0.315,
           "lineSource": "expected",
           "expected": null,
           "rungs": 3,
@@ -529,21 +573,50 @@
       "matchup": "KCLAR",
       "stats": {
         "receptions": {
-          "line": 1.0,
+          "line": 0.9,
           "lineSource": "fitted",
           "expected": null,
           "rungs": 4,
           "confidentRungs": 4
         },
         "rec_yds": {
-          "line": 10.7,
+          "line": 9.7,
           "lineSource": "fitted",
           "expected": null,
           "rungs": 9,
           "confidentRungs": 9
         },
         "any_tds": {
-          "line": 0.09,
+          "line": 0.08,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Tyler Higbee",
+      "game": "26DEC03:KCLAR",
+      "kickoff": "26DEC03",
+      "matchup": "KCLAR",
+      "stats": {
+        "receptions": {
+          "line": 3.2,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
+        "rec_yds": {
+          "line": 28.7,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.23,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -558,21 +631,21 @@
       "matchup": "KCLAR",
       "stats": {
         "receptions": {
-          "line": 0.9,
+          "line": 1.1,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 4,
           "confidentRungs": 4
         },
         "rec_yds": {
-          "line": 10.4,
-          "lineSource": "fitted",
+          "line": 9.7,
+          "lineSource": "interpolated",
           "expected": null,
           "rungs": 7,
           "confidentRungs": 7
         },
         "any_tds": {
-          "line": 0.1,
+          "line": 0.11,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -587,21 +660,21 @@
       "matchup": "KCLAR",
       "stats": {
         "receptions": {
-          "line": 2.1,
+          "line": 1.8,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 5,
           "confidentRungs": 5
         },
         "rec_yds": {
-          "line": 18.7,
+          "line": 19.1,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 9,
           "confidentRungs": 9
         },
         "any_tds": {
-          "line": 0.17,
+          "line": 0.16,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -616,7 +689,7 @@
       "matchup": "PHIARI",
       "stats": {
         "any_tds": {
-          "line": 0.085,
+          "line": 0.115,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -631,7 +704,7 @@
       "matchup": "DETATL",
       "stats": {
         "any_tds": {
-          "line": 0.085,
+          "line": 0.105,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -645,26 +718,48 @@
       "kickoff": "26DEC06",
       "matchup": "CARMIN",
       "stats": {
+        "receptions": {
+          "line": 1.5,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 4,
+          "confidentRungs": 4
+        },
         "rec_yds": {
-          "line": 8.4,
+          "line": 8.8,
           "lineSource": "fitted",
           "expected": null,
           "rungs": 6,
           "confidentRungs": 6
         },
         "rush_yds": {
-          "line": 36.6,
+          "line": 38.9,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 10,
           "confidentRungs": 10
         },
         "any_tds": {
-          "line": 0.455,
+          "line": 0.5,
           "lineSource": "expected",
           "expected": null,
           "rungs": 3,
           "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Adam Trautman",
+      "game": "26DEC06:MIADEN",
+      "kickoff": "26DEC06",
+      "matchup": "MIADEN",
+      "stats": {
+        "any_tds": {
+          "line": 0.085,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
         }
       }
     },
@@ -675,7 +770,7 @@
       "matchup": "GBNO",
       "stats": {
         "any_tds": {
-          "line": 0.125,
+          "line": 0.16,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -690,7 +785,7 @@
       "matchup": "JACCHI",
       "stats": {
         "any_tds": {
-          "line": 0.13,
+          "line": 0.175,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -704,19 +799,26 @@
       "kickoff": "26DEC06",
       "matchup": "DETATL",
       "stats": {
+        "receptions": {
+          "line": 6.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
         "rec_yds": {
-          "line": 75.2,
+          "line": 75.6,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 13,
           "confidentRungs": 13
         },
         "any_tds": {
-          "line": 0.7,
+          "line": 0.73,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 2,
-          "confidentRungs": 2
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -727,7 +829,7 @@
       "matchup": "CINCLE",
       "stats": {
         "any_tds": {
-          "line": 0.205,
+          "line": 0.19,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -742,7 +844,7 @@
       "matchup": "GBNO",
       "stats": {
         "any_tds": {
-          "line": 0.14,
+          "line": 0.16,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -757,7 +859,7 @@
       "matchup": "WASTEN",
       "stats": {
         "any_tds": {
-          "line": 0.255,
+          "line": 0.25,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -772,7 +874,7 @@
       "matchup": "DETATL",
       "stats": {
         "any_tds": {
-          "line": 0.06,
+          "line": 0.08,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -787,7 +889,7 @@
       "matchup": "BUFNE",
       "stats": {
         "any_tds": {
-          "line": 0.11,
+          "line": 0.135,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -802,7 +904,7 @@
       "matchup": "LACTB",
       "stats": {
         "rush_yds": {
-          "line": 10.8,
+          "line": 12.0,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 7,
@@ -816,7 +918,7 @@
           "confidentRungs": 4
         },
         "any_tds": {
-          "line": 0.125,
+          "line": 0.155,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -831,11 +933,11 @@
       "matchup": "DETATL",
       "stats": {
         "any_tds": {
-          "line": 0.07,
+          "line": 0.085,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 1,
-          "confidentRungs": 1
+          "rungs": 2,
+          "confidentRungs": 2
         }
       }
     },
@@ -846,7 +948,7 @@
       "matchup": "WASTEN",
       "stats": {
         "any_tds": {
-          "line": 0.07,
+          "line": 0.075,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -861,7 +963,7 @@
       "matchup": "CARMIN",
       "stats": {
         "any_tds": {
-          "line": 0.055,
+          "line": 0.06,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -875,26 +977,33 @@
       "kickoff": "26DEC06",
       "matchup": "DETATL",
       "stats": {
+        "receptions": {
+          "line": 3.6,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
         "rec_yds": {
-          "line": 29.8,
+          "line": 30.5,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 13,
           "confidentRungs": 13
         },
         "rush_yds": {
-          "line": 89.5,
+          "line": 89.0,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 13,
           "confidentRungs": 13
         },
         "any_tds": {
-          "line": 0.855,
+          "line": 1.02,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 2,
-          "confidentRungs": 2
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -905,11 +1014,11 @@
       "matchup": "CINCLE",
       "stats": {
         "any_tds": {
-          "line": 0.05,
+          "line": 0.09,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 1,
-          "confidentRungs": 1
+          "rungs": 2,
+          "confidentRungs": 2
         }
       }
     },
@@ -920,7 +1029,7 @@
       "matchup": "GBNO",
       "stats": {
         "any_tds": {
-          "line": 0.055,
+          "line": 0.065,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -934,15 +1043,29 @@
       "kickoff": "26DEC06",
       "matchup": "MIADEN",
       "stats": {
+        "rush_yds": {
+          "line": 9.1,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 6,
+          "confidentRungs": 6
+        },
+        "pass_yds": {
+          "line": 202.6,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
         "pass_tds": {
-          "line": 1.2,
+          "line": 1.4,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 4,
           "confidentRungs": 4
         },
         "any_tds": {
-          "line": 0.13,
+          "line": 0.15,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -956,12 +1079,41 @@
       "kickoff": "26DEC06",
       "matchup": "JACCHI",
       "stats": {
+        "receptions": {
+          "line": 1.8,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 5,
+          "confidentRungs": 5
+        },
+        "rec_yds": {
+          "line": 19.1,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
         "any_tds": {
-          "line": 0.215,
+          "line": 0.185,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
           "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Britain Covey",
+      "game": "26DEC06:PHIARI",
+      "kickoff": "26DEC06",
+      "matchup": "PHIARI",
+      "stats": {
+        "any_tds": {
+          "line": 0.04,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
         }
       }
     },
@@ -972,11 +1124,11 @@
       "matchup": "DETATL",
       "stats": {
         "any_tds": {
-          "line": 0.07,
+          "line": 0.09,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 1,
-          "confidentRungs": 1
+          "rungs": 2,
+          "confidentRungs": 2
         }
       }
     },
@@ -987,14 +1139,14 @@
       "matchup": "CARMIN",
       "stats": {
         "rush_yds": {
-          "line": 4.2,
+          "line": 5.0,
           "lineSource": "fitted",
           "expected": null,
           "rungs": 4,
           "confidentRungs": 4
         },
         "pass_yds": {
-          "line": 228.7,
+          "line": 223.6,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 8,
@@ -1008,7 +1160,7 @@
           "confidentRungs": 4
         },
         "any_tds": {
-          "line": 0.09,
+          "line": 0.115,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -1022,26 +1174,33 @@
       "kickoff": "26DEC06",
       "matchup": "LACTB",
       "stats": {
+        "receptions": {
+          "line": 2.9,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 7,
+          "confidentRungs": 7
+        },
         "rec_yds": {
-          "line": 15.0,
+          "line": 17.9,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 9,
           "confidentRungs": 9
         },
         "rush_yds": {
-          "line": 79.5,
+          "line": 89.0,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 14,
           "confidentRungs": 14
         },
         "any_tds": {
-          "line": 0.855,
+          "line": 0.97,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 2,
-          "confidentRungs": 2
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -1052,28 +1211,28 @@
       "matchup": "HOUPIT",
       "stats": {
         "rush_yds": {
-          "line": 13.3,
+          "line": 13.2,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 7,
           "confidentRungs": 7
         },
         "pass_yds": {
-          "line": 239.7,
+          "line": 218.7,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 10,
           "confidentRungs": 10
         },
         "pass_tds": {
-          "line": 1.3,
+          "line": 1.2,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 4,
           "confidentRungs": 4
         },
         "any_tds": {
-          "line": 0.09,
+          "line": 0.105,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -1088,7 +1247,7 @@
       "matchup": "CARMIN",
       "stats": {
         "any_tds": {
-          "line": 0.085,
+          "line": 0.115,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -1103,7 +1262,7 @@
       "matchup": "JACCHI",
       "stats": {
         "any_tds": {
-          "line": 0.105,
+          "line": 0.14,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -1118,7 +1277,7 @@
       "matchup": "CINCLE",
       "stats": {
         "any_tds": {
-          "line": 0.105,
+          "line": 0.145,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -1133,7 +1292,7 @@
       "matchup": "CINCLE",
       "stats": {
         "any_tds": {
-          "line": 0.09,
+          "line": 0.105,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -1147,8 +1306,87 @@
       "kickoff": "26DEC06",
       "matchup": "LACTB",
       "stats": {
+        "receptions": {
+          "line": 2.9,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 7,
+          "confidentRungs": 7
+        },
+        "rec_yds": {
+          "line": 23.2,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
         "any_tds": {
-          "line": 0.2,
+          "line": 0.215,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Caleb Douglas",
+      "game": "26DEC06:MIADEN",
+      "kickoff": "26DEC06",
+      "matchup": "MIADEN",
+      "stats": {
+        "receptions": {
+          "line": 3.2,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
+        "rec_yds": {
+          "line": 37.4,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.16,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Caleb Williams",
+      "game": "26DEC06:JACCHI",
+      "kickoff": "26DEC06",
+      "matchup": "JACCHI",
+      "stats": {
+        "rush_yds": {
+          "line": 18.3,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
+        "pass_yds": {
+          "line": 220.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 10,
+          "confidentRungs": 10
+        },
+        "pass_tds": {
+          "line": 1.3,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 4,
+          "confidentRungs": 4
+        },
+        "any_tds": {
+          "line": 0.19,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -1163,11 +1401,11 @@
       "matchup": "WASTEN",
       "stats": {
         "any_tds": {
-          "line": 0.07,
+          "line": 0.115,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 1,
-          "confidentRungs": 1
+          "rungs": 2,
+          "confidentRungs": 2
         }
       }
     },
@@ -1178,28 +1416,28 @@
       "matchup": "WASTEN",
       "stats": {
         "rush_yds": {
-          "line": 14.3,
+          "line": 15.1,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 7,
           "confidentRungs": 7
         },
         "pass_yds": {
-          "line": 198.7,
+          "line": 177.9,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 8,
           "confidentRungs": 8
         },
         "pass_tds": {
-          "line": 1.1,
+          "line": 1.0,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 4,
           "confidentRungs": 4
         },
         "any_tds": {
-          "line": 0.16,
+          "line": 0.17,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -1214,18 +1452,33 @@
       "matchup": "WASTEN",
       "stats": {
         "rec_yds": {
-          "line": 52.7,
+          "line": 51.2,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 12,
           "confidentRungs": 12
         },
         "any_tds": {
-          "line": 0.31,
+          "line": 0.3,
           "lineSource": "expected",
           "expected": null,
           "rungs": 3,
           "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Charlie Kolar",
+      "game": "26DEC06:LACTB",
+      "kickoff": "26DEC06",
+      "matchup": "LACTB",
+      "stats": {
+        "any_tds": {
+          "line": 0.11,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
         }
       }
     },
@@ -1236,7 +1489,7 @@
       "matchup": "DETATL",
       "stats": {
         "any_tds": {
-          "line": 0.11,
+          "line": 0.125,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -1250,19 +1503,33 @@
       "kickoff": "26DEC06",
       "matchup": "CINCLE",
       "stats": {
+        "receptions": {
+          "line": 3.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
+        "rec_yds": {
+          "line": 20.9,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
         "rush_yds": {
-          "line": 41.3,
+          "line": 39.2,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 10,
           "confidentRungs": 10
         },
         "any_tds": {
-          "line": 0.47,
+          "line": 0.48,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 2,
-          "confidentRungs": 2
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -1272,8 +1539,22 @@
       "kickoff": "26DEC06",
       "matchup": "WASTEN",
       "stats": {
+        "receptions": {
+          "line": 3.8,
+          "lineSource": "interpolated",
+          "expected": 3.9,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
+        "rec_yds": {
+          "line": 36.9,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
         "any_tds": {
-          "line": 0.27,
+          "line": 0.3,
           "lineSource": "expected",
           "expected": null,
           "rungs": 3,
@@ -1288,7 +1569,51 @@
       "matchup": "WASTEN",
       "stats": {
         "any_tds": {
-          "line": 0.18,
+          "line": 0.205,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Chris Bell",
+      "game": "26DEC06:MIADEN",
+      "kickoff": "26DEC06",
+      "matchup": "MIADEN",
+      "stats": {
+        "receptions": {
+          "line": 2.0,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 6,
+          "confidentRungs": 6
+        },
+        "rec_yds": {
+          "line": 17.8,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
+        "any_tds": {
+          "line": 0.08,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Chris Blair",
+      "game": "26DEC06:DETATL",
+      "kickoff": "26DEC06",
+      "matchup": "DETATL",
+      "stats": {
+        "any_tds": {
+          "line": 0.11,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -1303,7 +1628,7 @@
       "matchup": "GBNO",
       "stats": {
         "any_tds": {
-          "line": 0.09,
+          "line": 0.115,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -1317,8 +1642,22 @@
       "kickoff": "26DEC06",
       "matchup": "LACTB",
       "stats": {
+        "receptions": {
+          "line": 2.8,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 7,
+          "confidentRungs": 7
+        },
+        "rec_yds": {
+          "line": 22.6,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
         "any_tds": {
-          "line": 0.17,
+          "line": 0.195,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -1332,15 +1671,22 @@
       "kickoff": "26DEC06",
       "matchup": "GBNO",
       "stats": {
-        "rec_yds": {
-          "line": 51.5,
+        "receptions": {
+          "line": 5.4,
           "lineSource": "interpolated",
-          "expected": null,
+          "expected": 5.4,
+          "rungs": 10,
+          "confidentRungs": 10
+        },
+        "rec_yds": {
+          "line": 63.2,
+          "lineSource": "interpolated",
+          "expected": 63.6,
           "rungs": 13,
           "confidentRungs": 13
         },
         "any_tds": {
-          "line": 0.29,
+          "line": 0.32,
           "lineSource": "expected",
           "expected": null,
           "rungs": 3,
@@ -1355,11 +1701,11 @@
       "matchup": "JACCHI",
       "stats": {
         "any_tds": {
-          "line": 0.485,
+          "line": 0.56,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 2,
-          "confidentRungs": 2
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -1369,12 +1715,19 @@
       "kickoff": "26DEC06",
       "matchup": "SFNYG",
       "stats": {
+        "rush_yds": {
+          "line": 59.2,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 10,
+          "confidentRungs": 10
+        },
         "any_tds": {
-          "line": 0.645,
+          "line": 1.0,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 1,
-          "confidentRungs": 1
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -1384,22 +1737,29 @@
       "kickoff": "26DEC06",
       "matchup": "CARMIN",
       "stats": {
+        "receptions": {
+          "line": 2.8,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 7,
+          "confidentRungs": 7
+        },
         "rec_yds": {
-          "line": 18.5,
+          "line": 16.8,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 8,
           "confidentRungs": 8
         },
         "rush_yds": {
-          "line": 71.4,
+          "line": 67.6,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 13,
           "confidentRungs": 13
         },
         "any_tds": {
-          "line": 0.685,
+          "line": 0.705,
           "lineSource": "expected",
           "expected": null,
           "rungs": 3,
@@ -1414,7 +1774,7 @@
       "matchup": "CINCLE",
       "stats": {
         "any_tds": {
-          "line": 0.13,
+          "line": 0.115,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -1429,14 +1789,14 @@
       "matchup": "BUFNE",
       "stats": {
         "rush_yds": {
-          "line": 18.4,
+          "line": 14.3,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 9,
-          "confidentRungs": 8
+          "confidentRungs": 9
         },
         "any_tds": {
-          "line": 0.17,
+          "line": 0.155,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -1450,15 +1810,22 @@
       "kickoff": "26DEC06",
       "matchup": "MIADEN",
       "stats": {
+        "receptions": {
+          "line": 2.3,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 6,
+          "confidentRungs": 6
+        },
         "rec_yds": {
-          "line": 23.0,
+          "line": 23.7,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 10,
           "confidentRungs": 10
         },
         "any_tds": {
-          "line": 0.235,
+          "line": 0.26,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -1472,26 +1839,33 @@
       "kickoff": "26DEC06",
       "matchup": "JACCHI",
       "stats": {
+        "receptions": {
+          "line": 2.2,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 6,
+          "confidentRungs": 6
+        },
         "rec_yds": {
-          "line": 15.9,
+          "line": 16.3,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 9,
           "confidentRungs": 9
         },
         "rush_yds": {
-          "line": 43.1,
+          "line": 44.9,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 10,
           "confidentRungs": 10
         },
         "any_tds": {
-          "line": 0.655,
+          "line": 0.65,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 2,
-          "confidentRungs": 2
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -1502,7 +1876,7 @@
       "matchup": "MIADEN",
       "stats": {
         "any_tds": {
-          "line": 0.175,
+          "line": 0.18,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -1517,7 +1891,7 @@
       "matchup": "DETATL",
       "stats": {
         "any_tds": {
-          "line": 0.095,
+          "line": 0.15,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -1531,6 +1905,13 @@
       "kickoff": "26DEC06",
       "matchup": "BUFNE",
       "stats": {
+        "receptions": {
+          "line": 3.7,
+          "lineSource": "interpolated",
+          "expected": 3.8,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
         "rec_yds": {
           "line": 50.0,
           "lineSource": "interpolated",
@@ -1539,7 +1920,7 @@
           "confidentRungs": 13
         },
         "any_tds": {
-          "line": 0.305,
+          "line": 0.33,
           "lineSource": "expected",
           "expected": null,
           "rungs": 3,
@@ -1554,14 +1935,14 @@
       "matchup": "HOUPIT",
       "stats": {
         "rec_yds": {
-          "line": 36.2,
+          "line": 29.9,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 12,
           "confidentRungs": 12
         },
         "any_tds": {
-          "line": 0.2,
+          "line": 0.205,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -1575,15 +1956,22 @@
       "kickoff": "26DEC06",
       "matchup": "BUFNE",
       "stats": {
+        "receptions": {
+          "line": 3.1,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 7,
+          "confidentRungs": 7
+        },
         "rec_yds": {
-          "line": 31.1,
+          "line": 39.1,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 11,
           "confidentRungs": 11
         },
         "any_tds": {
-          "line": 0.2,
+          "line": 0.26,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -1598,14 +1986,14 @@
       "matchup": "HOUPIT",
       "stats": {
         "rec_yds": {
-          "line": 21.2,
+          "line": 20.5,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 10,
           "confidentRungs": 10
         },
         "any_tds": {
-          "line": 0.16,
+          "line": 0.17,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -1635,18 +2023,18 @@
       "matchup": "PHIARI",
       "stats": {
         "rec_yds": {
-          "line": 28.5,
+          "line": 27.6,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 11,
           "confidentRungs": 11
         },
         "any_tds": {
-          "line": 0.165,
+          "line": 0.205,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 1,
-          "confidentRungs": 1
+          "rungs": 2,
+          "confidentRungs": 2
         }
       }
     },
@@ -1656,19 +2044,26 @@
       "kickoff": "26DEC06",
       "matchup": "SFNYG",
       "stats": {
+        "receptions": {
+          "line": 1.5,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 4,
+          "confidentRungs": 4
+        },
         "rec_yds": {
-          "line": 14.0,
+          "line": 19.6,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 9,
           "confidentRungs": 9
         },
         "any_tds": {
-          "line": 0.105,
+          "line": 0.11,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 1,
-          "confidentRungs": 1
+          "rungs": 2,
+          "confidentRungs": 2
         }
       }
     },
@@ -1678,8 +2073,15 @@
       "kickoff": "26DEC06",
       "matchup": "HOUPIT",
       "stats": {
+        "rec_yds": {
+          "line": 12.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
         "any_tds": {
-          "line": 0.12,
+          "line": 0.16,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -1694,14 +2096,14 @@
       "matchup": "CARMIN",
       "stats": {
         "rec_yds": {
-          "line": 21.2,
+          "line": 22.1,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 9,
           "confidentRungs": 9
         },
         "any_tds": {
-          "line": 0.125,
+          "line": 0.16,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -1716,21 +2118,21 @@
       "matchup": "HOUPIT",
       "stats": {
         "rec_yds": {
-          "line": 9.5,
-          "lineSource": "interpolated",
+          "line": 10.3,
+          "lineSource": "fitted",
           "expected": null,
           "rungs": 7,
           "confidentRungs": 7
         },
         "rush_yds": {
-          "line": 41.8,
+          "line": 41.3,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 10,
           "confidentRungs": 10
         },
         "any_tds": {
-          "line": 0.36,
+          "line": 0.42,
           "lineSource": "expected",
           "expected": null,
           "rungs": 3,
@@ -1744,15 +2146,22 @@
       "kickoff": "26DEC06",
       "matchup": "BUFNE",
       "stats": {
-        "rec_yds": {
-          "line": 9.5,
+        "receptions": {
+          "line": 1.4,
           "lineSource": "fitted",
+          "expected": null,
+          "rungs": 4,
+          "confidentRungs": 4
+        },
+        "rec_yds": {
+          "line": 10.8,
+          "lineSource": "interpolated",
           "expected": null,
           "rungs": 7,
           "confidentRungs": 7
         },
         "any_tds": {
-          "line": 0.115,
+          "line": 0.145,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -1767,7 +2176,22 @@
       "matchup": "BUFNE",
       "stats": {
         "any_tds": {
-          "line": 0.13,
+          "line": 0.16,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Demarcus Robinson",
+      "game": "26DEC06:SFNYG",
+      "kickoff": "26DEC06",
+      "matchup": "SFNYG",
+      "stats": {
+        "any_tds": {
+          "line": 0.12,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -1781,19 +2205,41 @@
       "kickoff": "26DEC06",
       "matchup": "GBNO",
       "stats": {
+        "receptions": {
+          "line": 2.9,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
         "rec_yds": {
-          "line": 27.7,
+          "line": 24.9,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 11,
           "confidentRungs": 11
         },
         "any_tds": {
-          "line": 0.19,
+          "line": 0.215,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
           "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Devin Singletary",
+      "game": "26DEC06:SFNYG",
+      "kickoff": "26DEC06",
+      "matchup": "SFNYG",
+      "stats": {
+        "any_tds": {
+          "line": 0.31,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -1804,7 +2250,7 @@
       "matchup": "CINCLE",
       "stats": {
         "any_tds": {
-          "line": 0.135,
+          "line": 0.15,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -1818,19 +2264,26 @@
       "kickoff": "26DEC06",
       "matchup": "DETATL",
       "stats": {
+        "receptions": {
+          "line": 5.7,
+          "lineSource": "interpolated",
+          "expected": 5.7,
+          "rungs": 10,
+          "confidentRungs": 10
+        },
         "rec_yds": {
-          "line": 82.2,
+          "line": 84.0,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 16,
           "confidentRungs": 16
         },
         "any_tds": {
-          "line": 0.45,
+          "line": 0.525,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 2,
-          "confidentRungs": 2
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -1841,7 +2294,7 @@
       "matchup": "CINCLE",
       "stats": {
         "any_tds": {
-          "line": 0.075,
+          "line": 0.07,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -1855,15 +2308,29 @@
       "kickoff": "26DEC06",
       "matchup": "CINCLE",
       "stats": {
+        "receptions": {
+          "line": 3.0,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 7,
+          "confidentRungs": 7
+        },
+        "rec_yds": {
+          "line": 21.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
         "rush_yds": {
-          "line": 12.9,
+          "line": 13.7,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 6,
           "confidentRungs": 6
         },
         "any_tds": {
-          "line": 0.13,
+          "line": 0.16,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -1878,7 +2345,7 @@
       "matchup": "BUFNE",
       "stats": {
         "any_tds": {
-          "line": 0.065,
+          "line": 0.07,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -1892,15 +2359,37 @@
       "kickoff": "26DEC06",
       "matchup": "BUFNE",
       "stats": {
+        "receptions": {
+          "line": 2.2,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 6,
+          "confidentRungs": 6
+        },
         "rec_yds": {
-          "line": 20.3,
+          "line": 21.2,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 10,
           "confidentRungs": 10
         },
         "any_tds": {
-          "line": 0.14,
+          "line": 0.16,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Eli Stowers",
+      "game": "26DEC06:PHIARI",
+      "kickoff": "26DEC06",
+      "matchup": "PHIARI",
+      "stats": {
+        "any_tds": {
+          "line": 0.1,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -1915,11 +2404,55 @@
       "matchup": "WASTEN",
       "stats": {
         "any_tds": {
-          "line": 0.17,
+          "line": 0.19,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
           "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Elijah Higgins",
+      "game": "26DEC06:PHIARI",
+      "kickoff": "26DEC06",
+      "matchup": "PHIARI",
+      "stats": {
+        "receptions": {
+          "line": 1.3,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 4,
+          "confidentRungs": 4
+        },
+        "rec_yds": {
+          "line": 9.1,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 6,
+          "confidentRungs": 6
+        },
+        "any_tds": {
+          "line": 0.075,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Elijah Moore",
+      "game": "26DEC06:PHIARI",
+      "kickoff": "26DEC06",
+      "matchup": "PHIARI",
+      "stats": {
+        "any_tds": {
+          "line": 0.07,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
         }
       }
     },
@@ -1929,19 +2462,26 @@
       "kickoff": "26DEC06",
       "matchup": "LACTB",
       "stats": {
+        "receptions": {
+          "line": 3.7,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
         "rec_yds": {
-          "line": 43.8,
+          "line": 41.6,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 12,
           "confidentRungs": 12
         },
         "any_tds": {
-          "line": 0.355,
+          "line": 0.33,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 2,
-          "confidentRungs": 2
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -1951,8 +2491,37 @@
       "kickoff": "26DEC06",
       "matchup": "MIADEN",
       "stats": {
+        "receptions": {
+          "line": 1.9,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 5,
+          "confidentRungs": 5
+        },
+        "rec_yds": {
+          "line": 16.4,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
         "any_tds": {
-          "line": 0.14,
+          "line": 0.165,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Evan Hull",
+      "game": "26DEC06:PHIARI",
+      "kickoff": "26DEC06",
+      "matchup": "PHIARI",
+      "stats": {
+        "any_tds": {
+          "line": 0.09,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -1967,7 +2536,7 @@
       "matchup": "HOUPIT",
       "stats": {
         "any_tds": {
-          "line": 0.055,
+          "line": 0.06,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -1982,7 +2551,7 @@
       "matchup": "GBNO",
       "stats": {
         "any_tds": {
-          "line": 0.1,
+          "line": 0.155,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -1997,7 +2566,7 @@
       "matchup": "CARMIN",
       "stats": {
         "any_tds": {
-          "line": 0.075,
+          "line": 0.085,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -2012,11 +2581,11 @@
       "matchup": "SFNYG",
       "stats": {
         "any_tds": {
-          "line": 0.37,
+          "line": 0.435,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 1,
-          "confidentRungs": 1
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -2027,14 +2596,36 @@
       "matchup": "HOUPIT",
       "stats": {
         "rec_yds": {
-          "line": 26.4,
+          "line": 22.7,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 10,
           "confidentRungs": 10
         },
         "any_tds": {
-          "line": 0.17,
+          "line": 0.15,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Greg Dulcich",
+      "game": "26DEC06:MIADEN",
+      "kickoff": "26DEC06",
+      "matchup": "MIADEN",
+      "stats": {
+        "rec_yds": {
+          "line": 23.2,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
+        "any_tds": {
+          "line": 0.095,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -2048,15 +2639,22 @@
       "kickoff": "26DEC06",
       "matchup": "WASTEN",
       "stats": {
+        "receptions": {
+          "line": 2.4,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 6,
+          "confidentRungs": 6
+        },
         "rec_yds": {
-          "line": 19.5,
+          "line": 19.2,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 9,
           "confidentRungs": 9
         },
         "any_tds": {
-          "line": 0.16,
+          "line": 0.165,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -2071,7 +2669,7 @@
       "matchup": "HOUPIT",
       "stats": {
         "any_tds": {
-          "line": 0.1,
+          "line": 0.13,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -2086,7 +2684,7 @@
       "matchup": "CINCLE",
       "stats": {
         "any_tds": {
-          "line": 0.25,
+          "line": 0.245,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -2100,19 +2698,41 @@
       "kickoff": "26DEC06",
       "matchup": "BUFNE",
       "stats": {
+        "receptions": {
+          "line": 2.7,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 7,
+          "confidentRungs": 7
+        },
         "rec_yds": {
-          "line": 24.2,
+          "line": 24.8,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 10,
           "confidentRungs": 10
         },
         "any_tds": {
-          "line": 0.16,
+          "line": 0.19,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
           "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Hunter Long",
+      "game": "26DEC06:PHIARI",
+      "kickoff": "26DEC06",
+      "matchup": "PHIARI",
+      "stats": {
+        "any_tds": {
+          "line": 0.035,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
         }
       }
     },
@@ -2122,12 +2742,41 @@
       "kickoff": "26DEC06",
       "matchup": "DETATL",
       "stats": {
+        "receptions": {
+          "line": 1.3,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 4,
+          "confidentRungs": 4
+        },
+        "rec_yds": {
+          "line": 14.0,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
         "any_tds": {
-          "line": 0.185,
+          "line": 0.205,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
           "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Isaiah Bond",
+      "game": "26DEC06:CINCLE",
+      "kickoff": "26DEC06",
+      "matchup": "CINCLE",
+      "stats": {
+        "any_tds": {
+          "line": 0.055,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
         }
       }
     },
@@ -2137,19 +2786,26 @@
       "kickoff": "26DEC06",
       "matchup": "SFNYG",
       "stats": {
+        "receptions": {
+          "line": 4.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
         "rec_yds": {
-          "line": 46.2,
+          "line": 47.0,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 12,
           "confidentRungs": 12
         },
         "any_tds": {
-          "line": 0.26,
+          "line": 0.295,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 1,
-          "confidentRungs": 1
+          "rungs": 2,
+          "confidentRungs": 2
         }
       }
     },
@@ -2160,11 +2816,18 @@
       "matchup": "SFNYG",
       "stats": {
         "rush_yds": {
-          "line": 12.4,
+          "line": 13.0,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 7,
           "confidentRungs": 7
+        },
+        "pass_yds": {
+          "line": 214.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
         },
         "pass_tds": {
           "line": 1.1,
@@ -2174,11 +2837,11 @@
           "confidentRungs": 4
         },
         "any_tds": {
-          "line": 0.12,
+          "line": 0.135,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 1,
-          "confidentRungs": 1
+          "rungs": 2,
+          "confidentRungs": 2
         }
       }
     },
@@ -2189,7 +2852,7 @@
       "matchup": "JACCHI",
       "stats": {
         "any_tds": {
-          "line": 0.09,
+          "line": 0.12,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -2203,12 +2866,26 @@
       "kickoff": "26DEC06",
       "matchup": "CINCLE",
       "stats": {
+        "receptions": {
+          "line": 6.6,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 12,
+          "confidentRungs": 12
+        },
+        "rec_yds": {
+          "line": 79.0,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 14,
+          "confidentRungs": 14
+        },
         "any_tds": {
-          "line": 0.57,
+          "line": 0.575,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 2,
-          "confidentRungs": 2
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -2219,7 +2896,7 @@
       "matchup": "CINCLE",
       "stats": {
         "any_tds": {
-          "line": 0.12,
+          "line": 0.125,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -2243,27 +2920,49 @@
       }
     },
     {
+      "name": "Jacob Cowing",
+      "game": "26DEC06:SFNYG",
+      "kickoff": "26DEC06",
+      "matchup": "SFNYG",
+      "stats": {
+        "any_tds": {
+          "line": 0.08,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
       "name": "Jacory Croskey-Merritt",
       "game": "26DEC06:WASTEN",
       "kickoff": "26DEC06",
       "matchup": "WASTEN",
       "stats": {
+        "receptions": {
+          "line": 1.7,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 5,
+          "confidentRungs": 5
+        },
         "rec_yds": {
-          "line": 10.4,
+          "line": 10.1,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 8,
           "confidentRungs": 8
         },
         "rush_yds": {
-          "line": 55.1,
+          "line": 56.3,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 10,
           "confidentRungs": 10
         },
         "any_tds": {
-          "line": 0.675,
+          "line": 0.7,
           "lineSource": "expected",
           "expected": null,
           "rungs": 3,
@@ -2277,26 +2976,33 @@
       "kickoff": "26DEC06",
       "matchup": "DETATL",
       "stats": {
+        "receptions": {
+          "line": 4.0,
+          "lineSource": "interpolated",
+          "expected": 4.1,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
         "rec_yds": {
-          "line": 31.2,
+          "line": 32.7,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 11,
           "confidentRungs": 11
         },
         "rush_yds": {
-          "line": 102.8,
+          "line": 103.0,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 15,
           "confidentRungs": 15
         },
         "any_tds": {
-          "line": 1.165,
+          "line": 1.36,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 2,
-          "confidentRungs": 2
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -2321,15 +3027,22 @@
       "kickoff": "26DEC06",
       "matchup": "CARMIN",
       "stats": {
+        "receptions": {
+          "line": 3.7,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
         "rec_yds": {
-          "line": 45.4,
+          "line": 46.0,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 12,
           "confidentRungs": 12
         },
         "any_tds": {
-          "line": 0.2,
+          "line": 0.25,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -2344,21 +3057,21 @@
       "matchup": "BUFNE",
       "stats": {
         "rec_yds": {
-          "line": 7.9,
+          "line": 8.1,
           "lineSource": "fitted",
           "expected": null,
           "rungs": 7,
           "confidentRungs": 7
         },
         "rush_yds": {
-          "line": 90.3,
+          "line": 88.5,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 13,
           "confidentRungs": 13
         },
         "any_tds": {
-          "line": 0.805,
+          "line": 0.825,
           "lineSource": "expected",
           "expected": null,
           "rungs": 3,
@@ -2372,19 +3085,26 @@
       "kickoff": "26DEC06",
       "matchup": "DETATL",
       "stats": {
+        "receptions": {
+          "line": 3.6,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
         "rec_yds": {
-          "line": 55.0,
+          "line": 54.5,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 14,
           "confidentRungs": 14
         },
         "any_tds": {
-          "line": 0.425,
+          "line": 0.46,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 2,
-          "confidentRungs": 2
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -2395,28 +3115,28 @@
       "matchup": "DETATL",
       "stats": {
         "rush_yds": {
-          "line": 3.2,
+          "line": 3.7,
           "lineSource": "fitted",
           "expected": null,
           "rungs": 3,
           "confidentRungs": 3
         },
         "pass_yds": {
-          "line": 259.0,
+          "line": 257.5,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 10,
           "confidentRungs": 10
         },
         "pass_tds": {
-          "line": 2.1,
+          "line": 2.2,
           "lineSource": "interpolated",
           "expected": 2.2,
           "rungs": 5,
           "confidentRungs": 5
         },
         "any_tds": {
-          "line": 0.06,
+          "line": 0.075,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -2431,28 +3151,28 @@
       "matchup": "WASTEN",
       "stats": {
         "rush_yds": {
-          "line": 27.8,
+          "line": 29.8,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 8,
           "confidentRungs": 8
         },
         "pass_yds": {
-          "line": 209.2,
+          "line": 190.5,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 9,
           "confidentRungs": 9
         },
         "pass_tds": {
-          "line": 1.5,
+          "line": 1.3,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 5,
           "confidentRungs": 5
         },
         "any_tds": {
-          "line": 0.3,
+          "line": 0.29,
           "lineSource": "expected",
           "expected": null,
           "rungs": 3,
@@ -2466,15 +3186,22 @@
       "kickoff": "26DEC06",
       "matchup": "MIADEN",
       "stats": {
+        "receptions": {
+          "line": 3.2,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 7,
+          "confidentRungs": 7
+        },
         "rec_yds": {
-          "line": 42.7,
+          "line": 39.9,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 12,
           "confidentRungs": 12
         },
         "any_tds": {
-          "line": 0.345,
+          "line": 0.3,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -2489,25 +3216,40 @@
       "matchup": "HOUPIT",
       "stats": {
         "rec_yds": {
-          "line": 16.5,
+          "line": 15.5,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 8,
           "confidentRungs": 8
         },
         "rush_yds": {
-          "line": 59.5,
+          "line": 63.0,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 10,
           "confidentRungs": 10
         },
         "any_tds": {
-          "line": 0.49,
+          "line": 0.51,
           "lineSource": "expected",
           "expected": null,
           "rungs": 3,
           "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Jaylen Wright",
+      "game": "26DEC06:MIADEN",
+      "kickoff": "26DEC06",
+      "matchup": "MIADEN",
+      "stats": {
+        "any_tds": {
+          "line": 0.05,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
         }
       }
     },
@@ -2518,7 +3260,43 @@
       "matchup": "CINCLE",
       "stats": {
         "any_tds": {
-          "line": 0.175,
+          "line": 0.195,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Joe Burrow",
+      "game": "26DEC06:CINCLE",
+      "kickoff": "26DEC06",
+      "matchup": "CINCLE",
+      "stats": {
+        "rush_yds": {
+          "line": 9.0,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 6,
+          "confidentRungs": 6
+        },
+        "pass_yds": {
+          "line": 256.7,
+          "lineSource": "interpolated",
+          "expected": 242.4,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
+        "pass_tds": {
+          "line": 1.9,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 5,
+          "confidentRungs": 5
+        },
+        "any_tds": {
+          "line": 0.16,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -2533,7 +3311,14 @@
       "matchup": "PHIARI",
       "stats": {
         "rush_yds": {
-          "line": 25.2,
+          "line": 24.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
+        "pass_yds": {
+          "line": 209.5,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 9,
@@ -2547,11 +3332,11 @@
           "confidentRungs": 4
         },
         "any_tds": {
-          "line": 0.255,
+          "line": 0.31,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 1,
-          "confidentRungs": 1
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -2562,7 +3347,7 @@
       "matchup": "WASTEN",
       "stats": {
         "any_tds": {
-          "line": 0.06,
+          "line": 0.055,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -2577,7 +3362,7 @@
       "matchup": "CARMIN",
       "stats": {
         "any_tds": {
-          "line": 0.05,
+          "line": 0.065,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -2591,15 +3376,51 @@
       "kickoff": "26DEC06",
       "matchup": "MIADEN",
       "stats": {
+        "receptions": {
+          "line": 2.6,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
         "rec_yds": {
-          "line": 27.2,
+          "line": 16.8,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
+        "rush_yds": {
+          "line": 75.8,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 11,
           "confidentRungs": 11
         },
         "any_tds": {
-          "line": 0.895,
+          "line": 0.97,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Jonathon Brooks",
+      "game": "26DEC06:CARMIN",
+      "kickoff": "26DEC06",
+      "matchup": "CARMIN",
+      "stats": {
+        "rush_yds": {
+          "line": 9.5,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 6,
+          "confidentRungs": 6
+        },
+        "any_tds": {
+          "line": 0.12,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -2614,14 +3435,14 @@
       "matchup": "GBNO",
       "stats": {
         "rush_yds": {
-          "line": 4.6,
+          "line": 5.1,
           "lineSource": "fitted",
           "expected": null,
           "rungs": 5,
           "confidentRungs": 5
         },
         "pass_yds": {
-          "line": 260.2,
+          "line": 262.4,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 9,
@@ -2635,7 +3456,7 @@
           "confidentRungs": 5
         },
         "any_tds": {
-          "line": 0.065,
+          "line": 0.075,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -2649,22 +3470,29 @@
       "kickoff": "26DEC06",
       "matchup": "CARMIN",
       "stats": {
+        "receptions": {
+          "line": 0.8,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 5,
+          "confidentRungs": 5
+        },
         "rec_yds": {
-          "line": 3.7,
+          "line": 4.9,
           "lineSource": "fitted",
           "expected": null,
           "rungs": 6,
           "confidentRungs": 6
         },
         "rush_yds": {
-          "line": 51.0,
+          "line": 53.9,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 10,
           "confidentRungs": 10
         },
         "any_tds": {
-          "line": 0.415,
+          "line": 0.425,
           "lineSource": "expected",
           "expected": null,
           "rungs": 3,
@@ -2678,192 +3506,15 @@
       "kickoff": "26DEC06",
       "matchup": "GBNO",
       "stats": {
-        "rec_yds": {
-          "line": 31.3,
+        "receptions": {
+          "line": 3.9,
           "lineSource": "interpolated",
-          "expected": null,
-          "rungs": 12,
-          "confidentRungs": 12
-        },
-        "any_tds": {
-          "line": 0.19,
-          "lineSource": "expected",
-          "expected": null,
-          "rungs": 2,
-          "confidentRungs": 2
-        }
-      }
-    },
-    {
-      "name": "Josh Allen",
-      "game": "26DEC06:BUFNE",
-      "kickoff": "26DEC06",
-      "matchup": "BUFNE",
-      "stats": {
-        "rush_yds": {
-          "line": 16.3,
-          "lineSource": "interpolated",
-          "expected": null,
-          "rungs": 10,
-          "confidentRungs": 8
-        },
-        "pass_yds": {
-          "line": 227.8,
-          "lineSource": "interpolated",
-          "expected": null,
+          "expected": 4.0,
           "rungs": 9,
           "confidentRungs": 9
         },
-        "pass_tds": {
-          "line": 1.4,
-          "lineSource": "interpolated",
-          "expected": null,
-          "rungs": 5,
-          "confidentRungs": 4
-        },
-        "any_tds": {
-          "line": 0.735,
-          "lineSource": "expected",
-          "expected": null,
-          "rungs": 3,
-          "confidentRungs": 3
-        }
-      }
-    },
-    {
-      "name": "Josh Cameron",
-      "game": "26DEC06:JACCHI",
-      "kickoff": "26DEC06",
-      "matchup": "JACCHI",
-      "stats": {
-        "any_tds": {
-          "line": 0.25,
-          "lineSource": "expected",
-          "expected": null,
-          "rungs": 2,
-          "confidentRungs": 2
-        }
-      }
-    },
-    {
-      "name": "Justin Jefferson",
-      "game": "26DEC06:CARMIN",
-      "kickoff": "26DEC06",
-      "matchup": "CARMIN",
-      "stats": {
         "rec_yds": {
-          "line": 80.6,
-          "lineSource": "interpolated",
-          "expected": null,
-          "rungs": 14,
-          "confidentRungs": 14
-        },
-        "any_tds": {
-          "line": 0.635,
-          "lineSource": "expected",
-          "expected": null,
-          "rungs": 3,
-          "confidentRungs": 3
-        }
-      }
-    },
-    {
-      "name": "KC Concepcion Jr.",
-      "game": "26DEC06:CINCLE",
-      "kickoff": "26DEC06",
-      "matchup": "CINCLE",
-      "stats": {
-        "any_tds": {
-          "line": 0.28,
-          "lineSource": "expected",
-          "expected": null,
-          "rungs": 2,
-          "confidentRungs": 2
-        }
-      }
-    },
-    {
-      "name": "Kaleb Johnson",
-      "game": "26DEC06:GBNO",
-      "kickoff": "26DEC06",
-      "matchup": "GBNO",
-      "stats": {
-        "any_tds": {
-          "line": 0.195,
-          "lineSource": "expected",
-          "expected": null,
-          "rungs": 2,
-          "confidentRungs": 2
-        }
-      }
-    },
-    {
-      "name": "Kalif Raymond",
-      "game": "26DEC06:JACCHI",
-      "kickoff": "26DEC06",
-      "matchup": "JACCHI",
-      "stats": {
-        "rec_yds": {
-          "line": 21.5,
-          "lineSource": "interpolated",
-          "expected": null,
-          "rungs": 10,
-          "confidentRungs": 10
-        },
-        "any_tds": {
-          "line": 0.175,
-          "lineSource": "expected",
-          "expected": null,
-          "rungs": 2,
-          "confidentRungs": 2
-        }
-      }
-    },
-    {
-      "name": "Keon Coleman",
-      "game": "26DEC06:BUFNE",
-      "kickoff": "26DEC06",
-      "matchup": "BUFNE",
-      "stats": {
-        "rec_yds": {
-          "line": 17.4,
-          "lineSource": "interpolated",
-          "expected": null,
-          "rungs": 9,
-          "confidentRungs": 9
-        },
-        "any_tds": {
-          "line": 0.15,
-          "lineSource": "expected",
-          "expected": null,
-          "rungs": 2,
-          "confidentRungs": 2
-        }
-      }
-    },
-    {
-      "name": "Khalil Herbert",
-      "game": "26DEC06:DETATL",
-      "kickoff": "26DEC06",
-      "matchup": "DETATL",
-      "stats": {
-        "any_tds": {
-          "line": 0.075,
-          "lineSource": "expected",
-          "expected": null,
-          "rungs": 2,
-          "confidentRungs": 2
-        }
-      }
-    },
-    {
-      "name": "Khalil Shakir",
-      "game": "26DEC06:BUFNE",
-      "kickoff": "26DEC06",
-      "matchup": "BUFNE",
-      "stats": {
-        "rec_yds": {
-          "line": 34.5,
+          "line": 36.7,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 12,
@@ -2879,34 +3530,406 @@
       }
     },
     {
-      "name": "Kirk Cousins",
-      "game": "26DEC06:CARMIN",
+      "name": "Josh Allen",
+      "game": "26DEC06:BUFNE",
       "kickoff": "26DEC06",
-      "matchup": "CARMIN",
+      "matchup": "BUFNE",
       "stats": {
         "rush_yds": {
-          "line": 1.3,
-          "lineSource": "fitted",
-          "expected": null,
-          "rungs": 4,
-          "confidentRungs": 4
-        },
-        "pass_yds": {
-          "line": 235.3,
+          "line": 25.3,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 10,
           "confidentRungs": 10
         },
+        "pass_yds": {
+          "line": 227.9,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
         "pass_tds": {
-          "line": 1.6,
+          "line": 1.3,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 5,
           "confidentRungs": 5
         },
         "any_tds": {
+          "line": 0.74,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Josh Cameron",
+      "game": "26DEC06:JACCHI",
+      "kickoff": "26DEC06",
+      "matchup": "JACCHI",
+      "stats": {
+        "receptions": {
+          "line": 3.2,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
+        "rec_yds": {
+          "line": 39.9,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 12,
+          "confidentRungs": 12
+        },
+        "any_tds": {
+          "line": 0.255,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Justin Jefferson",
+      "game": "26DEC06:CARMIN",
+      "kickoff": "26DEC06",
+      "matchup": "CARMIN",
+      "stats": {
+        "receptions": {
+          "line": 6.8,
+          "lineSource": "interpolated",
+          "expected": 6.7,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
+        "rec_yds": {
+          "line": 82.1,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 14,
+          "confidentRungs": 14
+        },
+        "any_tds": {
+          "line": 0.63,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "KC Concepcion Jr.",
+      "game": "26DEC06:CINCLE",
+      "kickoff": "26DEC06",
+      "matchup": "CINCLE",
+      "stats": {
+        "any_tds": {
+          "line": 0.275,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Kaelon Black",
+      "game": "26DEC06:SFNYG",
+      "kickoff": "26DEC06",
+      "matchup": "SFNYG",
+      "stats": {
+        "rush_yds": {
+          "line": 29.1,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
+        "any_tds": {
+          "line": 0.185,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Kaleb Johnson",
+      "game": "26DEC06:GBNO",
+      "kickoff": "26DEC06",
+      "matchup": "GBNO",
+      "stats": {
+        "any_tds": {
+          "line": 0.17,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Kalif Raymond",
+      "game": "26DEC06:JACCHI",
+      "kickoff": "26DEC06",
+      "matchup": "JACCHI",
+      "stats": {
+        "receptions": {
+          "line": 2.6,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 6,
+          "confidentRungs": 6
+        },
+        "rec_yds": {
+          "line": 23.0,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 10,
+          "confidentRungs": 10
+        },
+        "any_tds": {
+          "line": 0.18,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Kedon Slovis",
+      "game": "26DEC06:PHIARI",
+      "kickoff": "26DEC06",
+      "matchup": "PHIARI",
+      "stats": {
+        "rush_yds": {
+          "line": 5.7,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 5,
+          "confidentRungs": 5
+        },
+        "pass_yds": {
+          "line": 176.6,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
+        "pass_tds": {
+          "line": 0.8,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        },
+        "any_tds": {
+          "line": 0.105,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Keenan Allen",
+      "game": "26DEC06:SFNYG",
+      "kickoff": "26DEC06",
+      "matchup": "SFNYG",
+      "stats": {
+        "any_tds": {
+          "line": 0.24,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Keon Coleman",
+      "game": "26DEC06:BUFNE",
+      "kickoff": "26DEC06",
+      "matchup": "BUFNE",
+      "stats": {
+        "receptions": {
+          "line": 1.7,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 5,
+          "confidentRungs": 5
+        },
+        "rec_yds": {
+          "line": 18.9,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
+        "any_tds": {
+          "line": 0.16,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Kevin Coleman Jr.",
+      "game": "26DEC06:MIADEN",
+      "kickoff": "26DEC06",
+      "matchup": "MIADEN",
+      "stats": {
+        "receptions": {
+          "line": 1.5,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 4,
+          "confidentRungs": 4
+        },
+        "rec_yds": {
+          "line": 11.4,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 7,
+          "confidentRungs": 7
+        },
+        "any_tds": {
           "line": 0.065,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Khalil Herbert",
+      "game": "26DEC06:DETATL",
+      "kickoff": "26DEC06",
+      "matchup": "DETATL",
+      "stats": {
+        "any_tds": {
+          "line": 0.09,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Khalil Shakir",
+      "game": "26DEC06:BUFNE",
+      "kickoff": "26DEC06",
+      "matchup": "BUFNE",
+      "stats": {
+        "receptions": {
+          "line": 3.3,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
+        "rec_yds": {
+          "line": 35.9,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 12,
+          "confidentRungs": 12
+        },
+        "any_tds": {
+          "line": 0.24,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Kirk Cousins",
+      "game": "26DEC06:CARMIN",
+      "kickoff": "26DEC06",
+      "matchup": "CARMIN",
+      "stats": {
+        "rush_yds": {
+          "line": 3.4,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 4,
+          "confidentRungs": 4
+        },
+        "pass_yds": {
+          "line": 238.3,
+          "lineSource": "interpolated",
+          "expected": 226.6,
+          "rungs": 10,
+          "confidentRungs": 10
+        },
+        "pass_tds": {
+          "line": 1.7,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 5,
+          "confidentRungs": 5
+        },
+        "any_tds": {
+          "line": 0.075,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Kyle Juszczyk",
+      "game": "26DEC06:SFNYG",
+      "kickoff": "26DEC06",
+      "matchup": "SFNYG",
+      "stats": {
+        "any_tds": {
+          "line": 0.075,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Kyle McCord",
+      "game": "26DEC06:MIADEN",
+      "kickoff": "26DEC06",
+      "matchup": "MIADEN",
+      "stats": {
+        "pass_yds": {
+          "line": 145.2,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 7,
+          "confidentRungs": 7
+        },
+        "pass_tds": {
+          "line": 0.4,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        },
+        "any_tds": {
+          "line": 0.055,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -2921,18 +3944,18 @@
       "matchup": "JACCHI",
       "stats": {
         "rush_yds": {
-          "line": 29.8,
+          "line": 31.1,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 10,
           "confidentRungs": 10
         },
         "any_tds": {
-          "line": 0.4,
+          "line": 0.38,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 2,
-          "confidentRungs": 2
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -2942,19 +3965,26 @@
       "kickoff": "26DEC06",
       "matchup": "DETATL",
       "stats": {
+        "receptions": {
+          "line": 3.6,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
         "rec_yds": {
-          "line": 37.1,
+          "line": 37.7,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 12,
           "confidentRungs": 12
         },
         "any_tds": {
-          "line": 0.315,
+          "line": 0.335,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 2,
-          "confidentRungs": 2
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -2965,7 +3995,7 @@
       "matchup": "BUFNE",
       "stats": {
         "any_tds": {
-          "line": 0.06,
+          "line": 0.07,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -2980,7 +4010,7 @@
       "matchup": "LACTB",
       "stats": {
         "any_tds": {
-          "line": 0.085,
+          "line": 0.115,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -2995,7 +4025,7 @@
       "matchup": "LACTB",
       "stats": {
         "any_tds": {
-          "line": 0.255,
+          "line": 0.23,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -3010,11 +4040,41 @@
       "matchup": "BUFNE",
       "stats": {
         "any_tds": {
-          "line": 0.045,
+          "line": 0.035,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
           "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Lil'Jordan Humphrey",
+      "game": "26DEC06:MIADEN",
+      "kickoff": "26DEC06",
+      "matchup": "MIADEN",
+      "stats": {
+        "any_tds": {
+          "line": 0.055,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Luke Farrell",
+      "game": "26DEC06:SFNYG",
+      "kickoff": "26DEC06",
+      "matchup": "SFNYG",
+      "stats": {
+        "any_tds": {
+          "line": 0.05,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
         }
       }
     },
@@ -3024,19 +4084,26 @@
       "kickoff": "26DEC06",
       "matchup": "JACCHI",
       "stats": {
+        "receptions": {
+          "line": 4.9,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 10,
+          "confidentRungs": 10
+        },
         "rec_yds": {
-          "line": 62.6,
+          "line": 61.0,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 15,
           "confidentRungs": 15
         },
         "any_tds": {
-          "line": 0.355,
+          "line": 0.36,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 2,
-          "confidentRungs": 2
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -3047,7 +4114,7 @@
       "matchup": "MIADEN",
       "stats": {
         "any_tds": {
-          "line": 0.075,
+          "line": 0.105,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -3062,7 +4129,7 @@
       "matchup": "CARMIN",
       "stats": {
         "any_tds": {
-          "line": 0.105,
+          "line": 0.165,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -3077,18 +4144,18 @@
       "matchup": "PHIARI",
       "stats": {
         "rec_yds": {
-          "line": 38.6,
+          "line": 39.5,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 12,
           "confidentRungs": 12
         },
         "any_tds": {
-          "line": 0.225,
+          "line": 0.3,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 1,
-          "confidentRungs": 1
+          "rungs": 2,
+          "confidentRungs": 2
         }
       }
     },
@@ -3098,19 +4165,26 @@
       "kickoff": "26DEC06",
       "matchup": "SFNYG",
       "stats": {
+        "receptions": {
+          "line": 2.8,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 7,
+          "confidentRungs": 5
+        },
         "rec_yds": {
-          "line": 35.5,
+          "line": 41.9,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 13,
-          "confidentRungs": 13
+          "confidentRungs": 11
         },
         "any_tds": {
           "line": 0.205,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 1,
-          "confidentRungs": 1
+          "rungs": 2,
+          "confidentRungs": 2
         }
       }
     },
@@ -3121,18 +4195,18 @@
       "matchup": "SFNYG",
       "stats": {
         "rec_yds": {
-          "line": 55.8,
+          "line": 61.8,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 13,
-          "confidentRungs": 13
+          "confidentRungs": 12
         },
         "any_tds": {
-          "line": 0.3,
+          "line": 0.36,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 1,
-          "confidentRungs": 1
+          "rungs": 2,
+          "confidentRungs": 2
         }
       }
     },
@@ -3143,7 +4217,7 @@
       "matchup": "GBNO",
       "stats": {
         "any_tds": {
-          "line": 0.085,
+          "line": 0.105,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -3173,14 +4247,29 @@
       "matchup": "HOUPIT",
       "stats": {
         "rec_yds": {
-          "line": 27.1,
+          "line": 22.6,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 11,
           "confidentRungs": 11
         },
         "any_tds": {
-          "line": 0.165,
+          "line": 0.17,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Marvin Mims Jr.",
+      "game": "26DEC06:MIADEN",
+      "kickoff": "26DEC06",
+      "matchup": "MIADEN",
+      "stats": {
+        "any_tds": {
+          "line": 0.095,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -3195,28 +4284,28 @@
       "matchup": "HOUPIT",
       "stats": {
         "rush_yds": {
-          "line": 3.2,
-          "lineSource": "fitted",
+          "line": 4.7,
+          "lineSource": "interpolated",
           "expected": null,
           "rungs": 5,
-          "confidentRungs": 4
+          "confidentRungs": 5
         },
         "pass_yds": {
-          "line": 185.0,
+          "line": 160.4,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 8,
           "confidentRungs": 8
         },
         "pass_tds": {
-          "line": 0.9,
+          "line": 0.8,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 3,
           "confidentRungs": 3
         },
         "any_tds": {
-          "line": 0.05,
+          "line": 0.075,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -3231,14 +4320,14 @@
       "matchup": "GBNO",
       "stats": {
         "rec_yds": {
-          "line": 70.5,
+          "line": 71.8,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 15,
           "confidentRungs": 15
         },
         "any_tds": {
-          "line": 0.5,
+          "line": 0.515,
           "lineSource": "expected",
           "expected": null,
           "rungs": 3,
@@ -3253,14 +4342,14 @@
       "matchup": "DETATL",
       "stats": {
         "rush_yds": {
-          "line": 10.1,
-          "lineSource": "fitted",
+          "line": 10.3,
+          "lineSource": "interpolated",
           "expected": null,
           "rungs": 6,
           "confidentRungs": 6
         },
         "pass_yds": {
-          "line": 229.1,
+          "line": 233.4,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 10,
@@ -3274,7 +4363,7 @@
           "confidentRungs": 4
         },
         "any_tds": {
-          "line": 0.085,
+          "line": 0.105,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -3289,7 +4378,7 @@
       "matchup": "HOUPIT",
       "stats": {
         "rec_yds": {
-          "line": 17.8,
+          "line": 15.3,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 9,
@@ -3311,7 +4400,7 @@
       "matchup": "SFNYG",
       "stats": {
         "any_tds": {
-          "line": 0.365,
+          "line": 0.345,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -3325,12 +4414,26 @@
       "kickoff": "26DEC06",
       "matchup": "CINCLE",
       "stats": {
+        "receptions": {
+          "line": 2.0,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 5,
+          "confidentRungs": 5
+        },
+        "rec_yds": {
+          "line": 20.9,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 10,
+          "confidentRungs": 10
+        },
         "any_tds": {
           "line": 0.28,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 2,
-          "confidentRungs": 2
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -3340,19 +4443,26 @@
       "kickoff": "26DEC06",
       "matchup": "CARMIN",
       "stats": {
+        "receptions": {
+          "line": 1.5,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 4,
+          "confidentRungs": 4
+        },
         "rec_yds": {
-          "line": 9.7,
+          "line": 10.6,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 7,
           "confidentRungs": 7
         },
         "any_tds": {
-          "line": 0.085,
+          "line": 0.11,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 1,
-          "confidentRungs": 1
+          "rungs": 2,
+          "confidentRungs": 2
         }
       }
     },
@@ -3363,14 +4473,14 @@
       "matchup": "CARMIN",
       "stats": {
         "rec_yds": {
-          "line": 15.7,
+          "line": 12.8,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 9,
           "confidentRungs": 9
         },
         "any_tds": {
-          "line": 0.165,
+          "line": 0.18,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -3385,7 +4495,7 @@
       "matchup": "BUFNE",
       "stats": {
         "any_tds": {
-          "line": 0.08,
+          "line": 0.1,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -3400,7 +4510,7 @@
       "matchup": "GBNO",
       "stats": {
         "any_tds": {
-          "line": 0.09,
+          "line": 0.125,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -3415,11 +4525,26 @@
       "matchup": "SFNYG",
       "stats": {
         "any_tds": {
-          "line": 0.085,
+          "line": 0.12,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
           "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Nate Adkins",
+      "game": "26DEC06:MIADEN",
+      "kickoff": "26DEC06",
+      "matchup": "MIADEN",
+      "stats": {
+        "any_tds": {
+          "line": 0.09,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
         }
       }
     },
@@ -3430,7 +4555,7 @@
       "matchup": "JACCHI",
       "stats": {
         "any_tds": {
-          "line": 0.21,
+          "line": 0.2,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -3445,7 +4570,7 @@
       "matchup": "WASTEN",
       "stats": {
         "any_tds": {
-          "line": 0.05,
+          "line": 0.055,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -3460,7 +4585,7 @@
       "matchup": "DETATL",
       "stats": {
         "any_tds": {
-          "line": 0.045,
+          "line": 0.04,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -3475,7 +4600,7 @@
       "matchup": "HOUPIT",
       "stats": {
         "rec_yds": {
-          "line": 62.7,
+          "line": 58.2,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 13,
@@ -3497,7 +4622,7 @@
       "matchup": "GBNO",
       "stats": {
         "any_tds": {
-          "line": 0.125,
+          "line": 0.16,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -3512,7 +4637,36 @@
       "matchup": "DETATL",
       "stats": {
         "any_tds": {
-          "line": 0.14,
+          "line": 0.16,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Ollie Gordon II",
+      "game": "26DEC06:MIADEN",
+      "kickoff": "26DEC06",
+      "matchup": "MIADEN",
+      "stats": {
+        "rec_yds": {
+          "line": 13.8,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 7,
+          "confidentRungs": 7
+        },
+        "rush_yds": {
+          "line": 49.2,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.31,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -3530,6 +4684,21 @@
           "line": 0.51,
           "lineSource": "expected",
           "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Oronde Gadsden",
+      "game": "26DEC06:LACTB",
+      "kickoff": "26DEC06",
+      "matchup": "LACTB",
+      "stats": {
+        "any_tds": {
+          "line": 0.1,
+          "lineSource": "expected",
+          "expected": null,
           "rungs": 2,
           "confidentRungs": 2
         }
@@ -3542,7 +4711,7 @@
       "matchup": "GBNO",
       "stats": {
         "any_tds": {
-          "line": 0.06,
+          "line": 0.075,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -3557,7 +4726,7 @@
       "matchup": "PHIARI",
       "stats": {
         "any_tds": {
-          "line": 0.105,
+          "line": 0.135,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -3572,7 +4741,7 @@
       "matchup": "HOUPIT",
       "stats": {
         "any_tds": {
-          "line": 0.09,
+          "line": 0.145,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -3586,15 +4755,22 @@
       "kickoff": "26DEC06",
       "matchup": "MIADEN",
       "stats": {
+        "receptions": {
+          "line": 2.3,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 6,
+          "confidentRungs": 6
+        },
         "rec_yds": {
-          "line": 25.9,
+          "line": 26.4,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 11,
           "confidentRungs": 11
         },
         "any_tds": {
-          "line": 0.165,
+          "line": 0.195,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -3609,14 +4785,29 @@
       "matchup": "HOUPIT",
       "stats": {
         "rec_yds": {
-          "line": 16.9,
+          "line": 15.2,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 9,
           "confidentRungs": 9
         },
         "any_tds": {
-          "line": 0.12,
+          "line": 0.16,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Quentin Johnston",
+      "game": "26DEC06:LACTB",
+      "kickoff": "26DEC06",
+      "matchup": "LACTB",
+      "stats": {
+        "any_tds": {
+          "line": 0.115,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -3630,19 +4821,33 @@
       "kickoff": "26DEC06",
       "matchup": "CINCLE",
       "stats": {
+        "receptions": {
+          "line": 1.4,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 4,
+          "confidentRungs": 4
+        },
+        "rec_yds": {
+          "line": 8.2,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 6,
+          "confidentRungs": 6
+        },
         "rush_yds": {
-          "line": 45.5,
+          "line": 44.8,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 10,
           "confidentRungs": 10
         },
         "any_tds": {
-          "line": 0.42,
+          "line": 0.425,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 2,
-          "confidentRungs": 2
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -3653,7 +4858,7 @@
       "matchup": "JACCHI",
       "stats": {
         "any_tds": {
-          "line": 0.065,
+          "line": 0.06,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -3668,7 +4873,7 @@
       "matchup": "WASTEN",
       "stats": {
         "any_tds": {
-          "line": 0.17,
+          "line": 0.265,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -3683,11 +4888,11 @@
       "matchup": "BUFNE",
       "stats": {
         "any_tds": {
-          "line": 0.06,
+          "line": 0.095,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 1,
-          "confidentRungs": 1
+          "rungs": 2,
+          "confidentRungs": 2
         }
       }
     },
@@ -3697,22 +4902,29 @@
       "kickoff": "26DEC06",
       "matchup": "BUFNE",
       "stats": {
+        "receptions": {
+          "line": 3.0,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 7,
+          "confidentRungs": 7
+        },
         "rec_yds": {
-          "line": 17.4,
+          "line": 17.8,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 9,
           "confidentRungs": 9
         },
         "rush_yds": {
-          "line": 52.0,
+          "line": 53.6,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 11,
-          "confidentRungs": 10
+          "confidentRungs": 11
         },
         "any_tds": {
-          "line": 0.56,
+          "line": 0.615,
           "lineSource": "expected",
           "expected": null,
           "rungs": 3,
@@ -3727,21 +4939,21 @@
       "matchup": "HOUPIT",
       "stats": {
         "rec_yds": {
-          "line": 8.5,
+          "line": 9.4,
           "lineSource": "fitted",
           "expected": null,
           "rungs": 6,
           "confidentRungs": 6
         },
         "rush_yds": {
-          "line": 32.3,
+          "line": 38.1,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 10,
           "confidentRungs": 10
         },
         "any_tds": {
-          "line": 0.305,
+          "line": 0.315,
           "lineSource": "expected",
           "expected": null,
           "rungs": 3,
@@ -3756,7 +4968,7 @@
       "matchup": "HOUPIT",
       "stats": {
         "any_tds": {
-          "line": 0.05,
+          "line": 0.055,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -3770,19 +4982,26 @@
       "kickoff": "26DEC06",
       "matchup": "JACCHI",
       "stats": {
+        "receptions": {
+          "line": 3.4,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
         "rec_yds": {
-          "line": 50.8,
+          "line": 49.9,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 15,
-          "confidentRungs": 14
+          "confidentRungs": 15
         },
         "any_tds": {
-          "line": 0.33,
+          "line": 0.305,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 2,
-          "confidentRungs": 2
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -3793,7 +5012,22 @@
       "matchup": "SFNYG",
       "stats": {
         "any_tds": {
-          "line": 0.12,
+          "line": 0.155,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Salvon Ahmed",
+      "game": "26DEC06:JACCHI",
+      "kickoff": "26DEC06",
+      "matchup": "JACCHI",
+      "stats": {
+        "any_tds": {
+          "line": 0.065,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -3807,19 +5041,26 @@
       "kickoff": "26DEC06",
       "matchup": "DETATL",
       "stats": {
+        "receptions": {
+          "line": 3.6,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
         "rec_yds": {
-          "line": 40.2,
+          "line": 39.9,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 12,
           "confidentRungs": 12
         },
         "any_tds": {
-          "line": 0.33,
+          "line": 0.385,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 2,
-          "confidentRungs": 2
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -3829,15 +5070,22 @@
       "kickoff": "26DEC06",
       "matchup": "JACCHI",
       "stats": {
+        "receptions": {
+          "line": 2.8,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 7,
+          "confidentRungs": 7
+        },
         "rec_yds": {
-          "line": 18.4,
+          "line": 22.4,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 10,
-          "confidentRungs": 9
+          "confidentRungs": 10
         },
         "any_tds": {
-          "line": 0.235,
+          "line": 0.25,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -3851,19 +5099,33 @@
       "kickoff": "26DEC06",
       "matchup": "CINCLE",
       "stats": {
+        "receptions": {
+          "line": 1.5,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 4,
+          "confidentRungs": 4
+        },
+        "rec_yds": {
+          "line": 9.2,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 7,
+          "confidentRungs": 7
+        },
         "rush_yds": {
-          "line": 23.2,
+          "line": 34.5,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 10,
-          "confidentRungs": 7
+          "confidentRungs": 10
         },
         "any_tds": {
-          "line": 0.285,
+          "line": 0.33,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 2,
-          "confidentRungs": 2
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -3873,6 +5135,20 @@
       "kickoff": "26DEC06",
       "matchup": "GBNO",
       "stats": {
+        "receptions": {
+          "line": 1.9,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 6,
+          "confidentRungs": 6
+        },
+        "rec_yds": {
+          "line": 17.0,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
         "any_tds": {
           "line": 0.165,
           "lineSource": "expected",
@@ -3889,7 +5165,7 @@
       "matchup": "LACTB",
       "stats": {
         "any_tds": {
-          "line": 0.105,
+          "line": 0.245,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -3904,14 +5180,14 @@
       "matchup": "CINCLE",
       "stats": {
         "rush_yds": {
-          "line": 18.6,
+          "line": 21.5,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 8,
           "confidentRungs": 8
         },
         "pass_yds": {
-          "line": 213.1,
+          "line": 198.7,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 9,
@@ -3934,13 +5210,42 @@
       }
     },
     {
+      "name": "Simi Fehoko",
+      "game": "26DEC06:PHIARI",
+      "kickoff": "26DEC06",
+      "matchup": "PHIARI",
+      "stats": {
+        "receptions": {
+          "line": 2.6,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 7,
+          "confidentRungs": 7
+        },
+        "rec_yds": {
+          "line": 29.2,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.14,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
       "name": "Sione Vaki",
       "game": "26DEC06:DETATL",
       "kickoff": "26DEC06",
       "matchup": "DETATL",
       "stats": {
         "any_tds": {
-          "line": 0.15,
+          "line": 0.16,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -3955,14 +5260,14 @@
       "matchup": "GBNO",
       "stats": {
         "rush_yds": {
-          "line": 14.9,
+          "line": 16.0,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 7,
           "confidentRungs": 7
         },
         "pass_yds": {
-          "line": 202.8,
+          "line": 202.1,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 9,
@@ -3976,7 +5281,7 @@
           "confidentRungs": 4
         },
         "any_tds": {
-          "line": 0.075,
+          "line": 0.105,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -3990,8 +5295,22 @@
       "kickoff": "26DEC06",
       "matchup": "WASTEN",
       "stats": {
+        "receptions": {
+          "line": 4.2,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
+        "rec_yds": {
+          "line": 48.3,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 12,
+          "confidentRungs": 12
+        },
         "any_tds": {
-          "line": 0.42,
+          "line": 0.4,
           "lineSource": "expected",
           "expected": null,
           "rungs": 3,
@@ -4005,8 +5324,15 @@
       "kickoff": "26DEC06",
       "matchup": "JACCHI",
       "stats": {
+        "receptions": {
+          "line": 1.2,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 4,
+          "confidentRungs": 4
+        },
         "rec_yds": {
-          "line": 9.3,
+          "line": 9.5,
           "lineSource": "fitted",
           "expected": null,
           "rungs": 8,
@@ -4027,15 +5353,22 @@
       "kickoff": "26DEC06",
       "matchup": "CARMIN",
       "stats": {
+        "receptions": {
+          "line": 4.4,
+          "lineSource": "interpolated",
+          "expected": 4.6,
+          "rungs": 10,
+          "confidentRungs": 10
+        },
         "rec_yds": {
-          "line": 47.1,
+          "line": 45.4,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 12,
           "confidentRungs": 12
         },
         "any_tds": {
-          "line": 0.355,
+          "line": 0.385,
           "lineSource": "expected",
           "expected": null,
           "rungs": 3,
@@ -4050,7 +5383,7 @@
       "matchup": "LACTB",
       "stats": {
         "any_tds": {
-          "line": 0.105,
+          "line": 0.15,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -4080,14 +5413,14 @@
       "matchup": "CARMIN",
       "stats": {
         "rec_yds": {
-          "line": 20.3,
+          "line": 20.6,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 10,
           "confidentRungs": 10
         },
         "any_tds": {
-          "line": 0.18,
+          "line": 0.19,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -4102,14 +5435,14 @@
       "matchup": "HOUPIT",
       "stats": {
         "rec_yds": {
-          "line": 32.5,
+          "line": 30.9,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 11,
           "confidentRungs": 11
         },
         "any_tds": {
-          "line": 0.215,
+          "line": 0.195,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -4124,7 +5457,7 @@
       "matchup": "JACCHI",
       "stats": {
         "any_tds": {
-          "line": 0.07,
+          "line": 0.065,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -4138,8 +5471,22 @@
       "kickoff": "26DEC06",
       "matchup": "LACTB",
       "stats": {
+        "receptions": {
+          "line": 2.0,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 5,
+          "confidentRungs": 5
+        },
+        "rec_yds": {
+          "line": 24.8,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
         "any_tds": {
-          "line": 0.18,
+          "line": 0.205,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -4153,15 +5500,22 @@
       "kickoff": "26DEC06",
       "matchup": "CARMIN",
       "stats": {
+        "receptions": {
+          "line": 4.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
         "rec_yds": {
-          "line": 59.5,
+          "line": 57.2,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 13,
           "confidentRungs": 13
         },
         "any_tds": {
-          "line": 0.28,
+          "line": 0.275,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -4176,11 +5530,41 @@
       "matchup": "LACTB",
       "stats": {
         "any_tds": {
-          "line": 0.105,
+          "line": 0.12,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
           "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Theo Johnson",
+      "game": "26DEC06:SFNYG",
+      "kickoff": "26DEC06",
+      "matchup": "SFNYG",
+      "stats": {
+        "any_tds": {
+          "line": 0.07,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Thomas Fidone II",
+      "game": "26DEC06:SFNYG",
+      "kickoff": "26DEC06",
+      "matchup": "SFNYG",
+      "stats": {
+        "any_tds": {
+          "line": 0.045,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
         }
       }
     },
@@ -4191,28 +5575,28 @@
       "matchup": "BUFNE",
       "stats": {
         "rush_yds": {
-          "line": 18.7,
+          "line": 18.5,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 7,
           "confidentRungs": 7
         },
         "pass_yds": {
-          "line": 166.4,
+          "line": 166.9,
           "lineSource": "interpolated",
-          "expected": 162.6,
+          "expected": null,
           "rungs": 8,
           "confidentRungs": 8
         },
         "pass_tds": {
-          "line": 0.8,
+          "line": 0.9,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 3,
           "confidentRungs": 3
         },
         "any_tds": {
-          "line": 0.085,
+          "line": 0.11,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -4227,14 +5611,14 @@
       "matchup": "CARMIN",
       "stats": {
         "rec_yds": {
-          "line": 15.7,
+          "line": 16.4,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 8,
           "confidentRungs": 8
         },
         "any_tds": {
-          "line": 0.115,
+          "line": 0.13,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -4248,22 +5632,29 @@
       "kickoff": "26DEC06",
       "matchup": "WASTEN",
       "stats": {
+        "receptions": {
+          "line": 3.0,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 7,
+          "confidentRungs": 7
+        },
         "rec_yds": {
-          "line": 16.8,
+          "line": 17.2,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 8,
           "confidentRungs": 8
         },
         "rush_yds": {
-          "line": 68.9,
+          "line": 79.9,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 12,
           "confidentRungs": 12
         },
         "any_tds": {
-          "line": 0.665,
+          "line": 0.675,
           "lineSource": "expected",
           "expected": null,
           "rungs": 3,
@@ -4277,22 +5668,29 @@
       "kickoff": "26DEC06",
       "matchup": "GBNO",
       "stats": {
+        "receptions": {
+          "line": 1.9,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 5,
+          "confidentRungs": 5
+        },
         "rec_yds": {
-          "line": 9.8,
+          "line": 10.4,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 7,
           "confidentRungs": 7
         },
         "rush_yds": {
-          "line": 44.5,
+          "line": 45.5,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 10,
           "confidentRungs": 10
         },
         "any_tds": {
-          "line": 0.345,
+          "line": 0.395,
           "lineSource": "expected",
           "expected": null,
           "rungs": 3,
@@ -4307,7 +5705,22 @@
       "matchup": "JACCHI",
       "stats": {
         "any_tds": {
-          "line": 0.13,
+          "line": 0.14,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Tre' Harris",
+      "game": "26DEC06:LACTB",
+      "kickoff": "26DEC06",
+      "matchup": "LACTB",
+      "stats": {
+        "any_tds": {
+          "line": 0.175,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -4322,21 +5735,21 @@
       "matchup": "JACCHI",
       "stats": {
         "rush_yds": {
-          "line": 10.5,
+          "line": 10.8,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 7,
           "confidentRungs": 7
         },
         "pass_yds": {
-          "line": 247.0,
+          "line": 219.0,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 10,
           "confidentRungs": 10
         },
         "pass_tds": {
-          "line": 1.3,
+          "line": 1.2,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 4,
@@ -4357,8 +5770,37 @@
       "kickoff": "26DEC06",
       "matchup": "PHIARI",
       "stats": {
+        "receptions": {
+          "line": 6.1,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
+        "rec_yds": {
+          "line": 51.8,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 13,
+          "confidentRungs": 13
+        },
         "any_tds": {
-          "line": 0.31,
+          "line": 0.345,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Troy Franklin",
+      "game": "26DEC06:MIADEN",
+      "kickoff": "26DEC06",
+      "matchup": "MIADEN",
+      "stats": {
+        "any_tds": {
+          "line": 0.06,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -4372,15 +5814,22 @@
       "kickoff": "26DEC06",
       "matchup": "GBNO",
       "stats": {
+        "receptions": {
+          "line": 3.6,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
         "rec_yds": {
-          "line": 35.3,
+          "line": 35.0,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 12,
           "confidentRungs": 12
         },
         "any_tds": {
-          "line": 0.345,
+          "line": 0.335,
           "lineSource": "expected",
           "expected": null,
           "rungs": 3,
@@ -4394,15 +5843,22 @@
       "kickoff": "26DEC06",
       "matchup": "BUFNE",
       "stats": {
+        "receptions": {
+          "line": 2.1,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 5,
+          "confidentRungs": 5
+        },
         "rec_yds": {
-          "line": 14.5,
+          "line": 16.2,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 8,
           "confidentRungs": 8
         },
         "any_tds": {
-          "line": 0.15,
+          "line": 0.16,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -4417,11 +5873,62 @@
       "matchup": "CINCLE",
       "stats": {
         "any_tds": {
+          "line": 0.105,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Tyler Allgeier",
+      "game": "26DEC06:PHIARI",
+      "kickoff": "26DEC06",
+      "matchup": "PHIARI",
+      "stats": {
+        "receptions": {
+          "line": 1.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 5,
+          "confidentRungs": 5
+        },
+        "rec_yds": {
+          "line": 9.2,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 6,
+          "confidentRungs": 6
+        },
+        "rush_yds": {
+          "line": 62.1,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.455,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Tyler Badie",
+      "game": "26DEC06:MIADEN",
+      "kickoff": "26DEC06",
+      "matchup": "MIADEN",
+      "stats": {
+        "any_tds": {
           "line": 0.06,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 1,
-          "confidentRungs": 1
+          "rungs": 2,
+          "confidentRungs": 2
         }
       }
     },
@@ -4447,7 +5954,7 @@
       "matchup": "BUFNE",
       "stats": {
         "any_tds": {
-          "line": 0.05,
+          "line": 0.04,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -4462,7 +5969,7 @@
       "matchup": "WASTEN",
       "stats": {
         "any_tds": {
-          "line": 0.13,
+          "line": 0.1,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -4477,7 +5984,7 @@
       "matchup": "WASTEN",
       "stats": {
         "any_tds": {
-          "line": 0.1,
+          "line": 0.12,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -4492,21 +5999,21 @@
       "matchup": "HOUPIT",
       "stats": {
         "rec_yds": {
-          "line": 12.1,
+          "line": 10.6,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 8,
           "confidentRungs": 8
         },
         "rush_yds": {
-          "line": 23.9,
+          "line": 23.7,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 8,
           "confidentRungs": 8
         },
         "any_tds": {
-          "line": 0.21,
+          "line": 0.23,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -4521,14 +6028,14 @@
       "matchup": "HOUPIT",
       "stats": {
         "rec_yds": {
-          "line": 23.8,
+          "line": 21.1,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 10,
           "confidentRungs": 10
         },
         "any_tds": {
-          "line": 0.17,
+          "line": 0.175,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -4543,7 +6050,37 @@
       "matchup": "WASTEN",
       "stats": {
         "any_tds": {
-          "line": 0.115,
+          "line": 0.1,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Zach Ertz",
+      "game": "26DEC06:PHIARI",
+      "kickoff": "26DEC06",
+      "matchup": "PHIARI",
+      "stats": {
+        "any_tds": {
+          "line": 0.165,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Zachariah Branch",
+      "game": "26DEC06:DETATL",
+      "kickoff": "26DEC06",
+      "matchup": "DETATL",
+      "stats": {
+        "any_tds": {
+          "line": 0.125,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -4558,11 +6095,444 @@
       "matchup": "JACCHI",
       "stats": {
         "any_tds": {
-          "line": 0.065,
+          "line": 0.07,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
           "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "AJ Barner",
+      "game": "26DEC07:DALSEA",
+      "kickoff": "26DEC07",
+      "matchup": "DALSEA",
+      "stats": {
+        "rec_yds": {
+          "line": 25.2,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.38,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Brevyn Spann-Ford",
+      "game": "26DEC07:DALSEA",
+      "kickoff": "26DEC07",
+      "matchup": "DALSEA",
+      "stats": {
+        "any_tds": {
+          "line": 0.16,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "CeeDee Lamb",
+      "game": "26DEC07:DALSEA",
+      "kickoff": "26DEC07",
+      "matchup": "DALSEA",
+      "stats": {
+        "rec_yds": {
+          "line": 80.6,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 13,
+          "confidentRungs": 13
+        },
+        "any_tds": {
+          "line": 0.545,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Cooper Kupp",
+      "game": "26DEC07:DALSEA",
+      "kickoff": "26DEC07",
+      "matchup": "DALSEA",
+      "stats": {
+        "rec_yds": {
+          "line": 23.3,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 10,
+          "confidentRungs": 10
+        },
+        "any_tds": {
+          "line": 0.26,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "DAL Cowboys D/ST",
+      "game": "26DEC07:DALSEA",
+      "kickoff": "26DEC07",
+      "matchup": "DALSEA",
+      "stats": {
+        "any_tds": {
+          "line": 0.105,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Dak Prescott",
+      "game": "26DEC07:DALSEA",
+      "kickoff": "26DEC07",
+      "matchup": "DALSEA",
+      "stats": {
+        "rush_yds": {
+          "line": 7.7,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 5,
+          "confidentRungs": 5
+        },
+        "pass_yds": {
+          "line": 252.6,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
+        "pass_tds": {
+          "line": 1.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 4,
+          "confidentRungs": 4
+        },
+        "any_tds": {
+          "line": 0.135,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Emanuel Wilson",
+      "game": "26DEC07:DALSEA",
+      "kickoff": "26DEC07",
+      "matchup": "DALSEA",
+      "stats": {
+        "any_tds": {
+          "line": 0.045,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Eric Saubert",
+      "game": "26DEC07:DALSEA",
+      "kickoff": "26DEC07",
+      "matchup": "DALSEA",
+      "stats": {
+        "any_tds": {
+          "line": 0.065,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "George Pickens",
+      "game": "26DEC07:DALSEA",
+      "kickoff": "26DEC07",
+      "matchup": "DALSEA",
+      "stats": {
+        "rec_yds": {
+          "line": 61.6,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 13,
+          "confidentRungs": 13
+        },
+        "any_tds": {
+          "line": 0.41,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Jadarian Price",
+      "game": "26DEC07:DALSEA",
+      "kickoff": "26DEC07",
+      "matchup": "DALSEA",
+      "stats": {
+        "rec_yds": {
+          "line": 8.7,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 7,
+          "confidentRungs": 7
+        },
+        "rush_yds": {
+          "line": 29.8,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
+        "any_tds": {
+          "line": 0.36,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Javonte Williams",
+      "game": "26DEC07:DALSEA",
+      "kickoff": "26DEC07",
+      "matchup": "DALSEA",
+      "stats": {
+        "rec_yds": {
+          "line": 10.2,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 7,
+          "confidentRungs": 7
+        },
+        "rush_yds": {
+          "line": 54.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.75,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Jaxon Smith-Njigba",
+      "game": "26DEC07:DALSEA",
+      "kickoff": "26DEC07",
+      "matchup": "DALSEA",
+      "stats": {
+        "rec_yds": {
+          "line": 110.9,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 15,
+          "confidentRungs": 15
+        },
+        "any_tds": {
+          "line": 0.91,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "KaVontae Turpin",
+      "game": "26DEC07:DALSEA",
+      "kickoff": "26DEC07",
+      "matchup": "DALSEA",
+      "stats": {
+        "any_tds": {
+          "line": 0.1,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Luke Schoonmaker",
+      "game": "26DEC07:DALSEA",
+      "kickoff": "26DEC07",
+      "matchup": "DALSEA",
+      "stats": {
+        "any_tds": {
+          "line": 0.05,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Rashid Shaheed",
+      "game": "26DEC07:DALSEA",
+      "kickoff": "26DEC07",
+      "matchup": "DALSEA",
+      "stats": {
+        "rec_yds": {
+          "line": 20.3,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 10,
+          "confidentRungs": 10
+        },
+        "any_tds": {
+          "line": 0.26,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Ryan Flournoy",
+      "game": "26DEC07:DALSEA",
+      "kickoff": "26DEC07",
+      "matchup": "DALSEA",
+      "stats": {
+        "rec_yds": {
+          "line": 21.3,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
+        "any_tds": {
+          "line": 0.175,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "SEA Seahawks D/ST",
+      "game": "26DEC07:DALSEA",
+      "kickoff": "26DEC07",
+      "matchup": "DALSEA",
+      "stats": {
+        "any_tds": {
+          "line": 0.135,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Sam Darnold",
+      "game": "26DEC07:DALSEA",
+      "kickoff": "26DEC07",
+      "matchup": "DALSEA",
+      "stats": {
+        "rush_yds": {
+          "line": 4.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 7,
+          "confidentRungs": 7
+        },
+        "pass_yds": {
+          "line": 246.9,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
+        "pass_tds": {
+          "line": 2.0,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 5,
+          "confidentRungs": 5
+        },
+        "any_tds": {
+          "line": 0.065,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Tory Horton",
+      "game": "26DEC07:DALSEA",
+      "kickoff": "26DEC07",
+      "matchup": "DALSEA",
+      "stats": {
+        "any_tds": {
+          "line": 0.145,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Zach Charbonnet",
+      "game": "26DEC07:DALSEA",
+      "kickoff": "26DEC07",
+      "matchup": "DALSEA",
+      "stats": {
+        "rec_yds": {
+          "line": 10.2,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 7,
+          "confidentRungs": 7
+        },
+        "rush_yds": {
+          "line": 65.4,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.835,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     }
