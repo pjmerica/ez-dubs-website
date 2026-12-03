@@ -205,10 +205,14 @@ mirrors the upstream JSON (twice daily, more Thu-Sun, hourly on Sundays as a
 backstop).
 
 **Pre-kickoff refreshes, every game day (2026-10-20; every day since
-2026-12-03).** Upstream refreshes lines *and the Sleeper injury map* 20 minutes
-before each kickoff window via AI_Agent_work's `nfl-kickoff-refresh.yml`, and
-this repo's `nfl-kickoff-mirror.yml` copies it about 17 minutes before, so
-Start/Sit is live with near-closing lines ~15 minutes before kickoff. Until
+2026-12-03).** Upstream refreshes lines *and the Sleeper injury map* 2 hours
+and again 20 minutes before each kickoff window via AI_Agent_work's
+`nfl-kickoff-refresh.yml` (`--lead 120,20`; the 2-hour one is the user's
+request, 2026-12-03), and this repo's `nfl-kickoff-mirror.yml` copies each 3
+minutes later (`--lead 117,17`), so Start/Sit is live ~1:55 and again ~0:15
+before kickoff. Each lead is its own target with its own already-served check
+in `kickoff_wait.py`, so the 2-hour refresh never stands in for the 20-minute
+one. Until
 2026-12-03 only Sunday started the chains; that Thursday GitHub dropped all
 four of upstream's Thursday scrape slots, the injury map was two days old at
 the Thursday night kickoff, and Start/Sit benched Kenneth Walker III (and ~35

@@ -13,14 +13,22 @@ change in November, a London game, a flexed Sunday-night game. Kickoffs within
 --cluster minutes share one refresh, timed to the earliest (4:05 and 4:25 ET
 are one refresh at 3:45).
 
+--lead is a comma-separated list of minutes before kickoff: "120,20" refreshes
+each kickoff twice, two hours before and twenty minutes before (2026-12-03;
+it was 20 alone). Each one is its own target.
+
 A target counts as already served when --fresh-file's lastUpdated is at or
-after kickoff minus --served-after minutes, so a duplicate chain, or a re-run,
-does not refresh twice.
+after the target minus (--served-after - the smallest lead) minutes; with one
+lead that is kickoff minus --served-after, as before. So a duplicate chain, or
+a re-run, does not refresh twice, and the two-hour refresh does not count for
+the twenty-minute one.
 
 --wait-upstream (the EZ Dubs mirror): after reaching the target, poll that URL
-until its lastUpdated shows the pre-kickoff refresh, or kickoff minus 3 min.
+until its lastUpdated shows the matching upstream refresh, or until 30 minutes
+after the target (kickoff minus 3 min at the latest), so a two-hour refresh
+that never appears cannot hold up the twenty-minute one.
 
-Writes run= / more= / kickoff= to $GITHUB_OUTPUT.
+Writes run= / more= / kickoff= / lead= to $GITHUB_OUTPUT.
 This file is kept identical in AI_Agent_work and ez-dubs-website.
 """
 from __future__ import annotations
@@ -59,8 +67,24 @@ def upstream_updated(url: str):
         return None
 
 
+def leads_of(lead):
+    """--lead as a list of minutes, largest first: 20 -> [20.0], "120,20" -> [120.0, 20.0]."""
+    if isinstance(lead, (int, float)):
+        return [float(lead)]
+    if isinstance(lead, str):
+        lead = [x for x in lead.split(",") if x.strip()]
+    return sorted({float(x) for x in lead}, reverse=True)
+
+
 def plan(kickoffs, now, lead, cluster, served_after, fresh):
-    """Pending (target, kickoff) pairs, earliest first. Pure, for tests."""
+    """Pending (target, kickoff) pairs, earliest target first. Pure, for tests.
+
+    lead: minutes before kickoff, one number or several (see leads_of).
+    """
+    leads = leads_of(lead)
+    # How long before its target a refresh still counts as that target's:
+    # 2 min upstream (lead 20, served-after 22), 8 for the mirror (17, 25).
+    slack = timedelta(minutes=served_after - min(leads))
     upcoming = sorted(k for k in set(kickoffs) if now + timedelta(minutes=3) < k <= now + timedelta(hours=20))
     starts = []
     for k in upcoming:
@@ -68,9 +92,12 @@ def plan(kickoffs, now, lead, cluster, served_after, fresh):
             starts.append(k)
     out = []
     for k in starts:
-        if fresh and fresh >= k - timedelta(minutes=served_after):
-            continue                       # this kickoff already got its refresh
-        out.append((k - timedelta(minutes=lead), k))
+        for m in leads:
+            t = k - timedelta(minutes=m)
+            if fresh and fresh >= t - slack:
+                continue                   # this target already got its refresh
+            out.append((t, k))
+    out.sort()
     return out
 
 
@@ -78,7 +105,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--gamelines", required=True)
     ap.add_argument("--fresh-file", required=True)
-    ap.add_argument("--lead", type=float, default=20, help="minutes before kickoff")
+    ap.add_argument("--lead", default="20",
+                    help="minutes before kickoff; comma-separated for several, e.g. 120,20")
     ap.add_argument("--served-after", type=float, default=22)
     ap.add_argument("--cluster", type=float, default=30)
     ap.add_argument("--max-wait", type=float, default=330, help="minutes; GitHub caps a job at 360")
@@ -110,12 +138,14 @@ def main() -> None:
     now = datetime.now(timezone.utc)
     pending = plan(kicks, now, args.lead, args.cluster, args.served_after,
                    last_updated(Path(args.fresh_file)))
-    print(f"now {now:%a %H:%M} UTC; pending kickoffs: "
-          + (", ".join(f"{k:%a %H:%M}" for _, k in pending) or "none"))
+    print(f"now {now:%a %H:%M} UTC; pending refreshes: "
+          + (", ".join(f"{t:%a %H:%M} for the {k:%H:%M} kickoff" for t, k in pending) or "none"))
     if not pending:
         return emit(run="false", more="false", kickoff="")
 
     target, kick = pending[0]
+    lead = (kick - target).total_seconds() / 60
+    slack = args.served_after - min(leads_of(args.lead))
     wait = (target - now).total_seconds()
     if wait > args.max_wait * 60:
         print(f"next target {target:%H:%M} UTC is {wait/3600:.1f} h away; "
@@ -125,23 +155,24 @@ def main() -> None:
 
     if wait > 0:
         print(f"sleeping {wait/60:.1f} min until {target:%H:%M} UTC "
-              f"({args.lead:.0f} min before the {kick:%H:%M} kickoff)")
+              f"({lead:.0f} min before the {kick:%H:%M} kickoff)")
         time.sleep(wait)
 
     if args.wait_upstream:
-        deadline = kick - timedelta(minutes=3)
-        want = kick - timedelta(minutes=args.served_after)
+        deadline = min(kick - timedelta(minutes=3), target + timedelta(minutes=30))
+        want = target - timedelta(minutes=slack)
         while True:
             up = upstream_updated(args.wait_upstream)
             if up and up >= want:
                 print(f"upstream refreshed at {up:%H:%M:%S} UTC")
                 break
             if datetime.now(timezone.utc) >= deadline:
-                print("upstream has not refreshed for this kickoff; mirroring what is there")
+                print("upstream has not refreshed for this target; mirroring what is there")
                 break
             time.sleep(30)
 
-    emit(run="true", more="true" if len(pending) > 1 else "false", kickoff=kick.isoformat())
+    emit(run="true", more="true" if len(pending) > 1 else "false", kickoff=kick.isoformat(),
+         lead=f"{lead:.0f}")
 
 
 if __name__ == "__main__":
