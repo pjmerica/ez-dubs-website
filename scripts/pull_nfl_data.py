@@ -47,7 +47,7 @@ FILES = [
     ("gamelines.json", False),        # spreads/totals -> kickers and defenses
     ("sleeper_players.json", True),   # player map + injury status
     ("clay.json", False),             # season projections, used as a fallback
-    ("data.json", False),             # FantasyPros consensus, thin fallback
+    ("data.json", False),             # Sleeper (RotoWire) season projections; FantasyPros until 2026-12-05
 ]
 
 TIMEOUT = 45

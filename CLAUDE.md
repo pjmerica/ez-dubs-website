@@ -130,8 +130,18 @@ touchdown-only players is dropped, and those players (277 of ~360 on a
 Tuesday) are hidden behind a checkbox. The user asked for DraftKings scoring
 too, then dropped it; don't add it back unasked. Positions come from an exact
 projection match, then Sleeper's map, then the loose initials match, because
-the pool's own position lookup misses ~84 lined players and calls CJ Williams
-a QB. Book Spread still uses the pool's lookup, so it silently skips those 84.
+the pool's own position lookup misses lined players neither projection file
+lists and once called CJ Williams a QB. Book Spread still uses the pool's
+lookup, so it silently skips those players.
+
+**`data.json` is Sleeper's (RotoWire) season projections since 2026-12-05**,
+not FantasyPros: FantasyPros now draws its table in the browser, and every
+scrape from 10-18 on came back empty, leaving a 40-row file. Same file name and
+schema, ~520 players. Start/Sit fills touchdown-only players from Clay first,
+then from it (the chip's tooltip names which), and the pool's positions now
+take exact name matches before loose ones in either file (the loose key had
+Kyle Williams at RB). 44 lined backups gained a position and three were
+corrected; 40 got a small fill they lacked.
 
 **A new NFL page needs its CSP added by hand once.** The port carries only the
 `<meta http-equiv>` tags a page already has, so a new page starts without a

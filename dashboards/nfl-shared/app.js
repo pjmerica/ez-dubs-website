@@ -879,8 +879,9 @@
       } else if (s.lineSource === "dk-td") {
         detail = `DraftKings ${s.odds}`;
       } else if (s.lineSource === "projected") {
-        detail = "Mike Clay season projection / 17. No book posted this " +
-          "market, so this is a neutral-matchup baseline, not a price.";
+        detail = (s.projFrom || "Mike Clay") + " season projection / 17. " +
+          "No book posted this market, so this is a neutral-matchup " +
+          "baseline, not a price.";
       } else {
         detail = `${s.rungs} strikes`;
       }
@@ -956,7 +957,9 @@
    * Wednesday board reads as a broken page.
    *
    * Mike Clay's season numbers cover 424 players, so a seventeenth of them is a
-   * defensible neutral-matchup baseline. It is NOT a market price and is
+   * defensible neutral-matchup baseline; Sleeper's RotoWire season projections
+   * (data.json, ~520 players) cover the ones his preseason PDF never listed,
+   * and the chip names which of the two it used. It is NOT a market price and is
    * labelled as such everywhere it surfaces: no book posted it, it ignores this
    * week's opponent, and it does not move when a book filter changes.
    */
@@ -1033,29 +1036,39 @@
                      p.stats.any_tds.line != null;
 
       // Fill usage from the season projection when the market priced only a
-      // touchdown. Clay first because it covers 424 players against the
-      // FantasyPros feed's 40 -- FantasyPros only serves a dozen rows per
-      // position without JavaScript, so that file is a thin fallback.
+      // touchdown. Clay first, as it always was; data.json (Sleeper's RotoWire
+      // season projections since 2026-12-05, ~520 players) fills the players
+      // Clay's preseason PDF never listed. Until then data.json was a 40-row
+      // FantasyPros remnant and filled almost nobody.
       let filled = false;
       if (tdOnly) {
         // Exact match only: a filled stat line is a number, and the loose
         // surname key is not safe for numbers.
-        const clayExact = lookupProjExact(clayLut, p.name);
-        const fpExact = lookupProjExact(fpLut, p.name);
-        const perGame = projPerGame(clayExact) || projPerGame(fpExact);
+        const clayGame = projPerGame(lookupProjExact(clayLut, p.name));
+        const perGame = clayGame || projPerGame(lookupProjExact(fpLut, p.name));
+        // Named on the chip's tooltip, so a fill says whose estimate it is.
+        const projFrom = clayGame ? "Mike Clay"
+          : ((cache["data"] || {}).source || "Season");
         if (perGame) {
           for (const [statKey, v] of Object.entries(perGame)) {
             if (p.stats[statKey] && p.stats[statKey].line != null) continue;
-            p.stats[statKey] = { line: v, lineSource: "projected" };
+            p.stats[statKey] = { line: v, lineSource: "projected", projFrom };
             filled = true;
           }
         }
       }
 
+      // Exact name matches first. The loose initial-plus-surname key called
+      // Kyle Williams an RB (Kyren Williams's row) and Josh Johnson a TE, and
+      // with ~520 rows in data.json a loose hit there must not outrank an
+      // exact one in Clay.
+      const posRow = lookupProjExact(clayLut, p.name) ||
+                     lookupProjExact(fpLut, p.name) || clay || fp;
+
       pool.set(key, {
         name: p.name,
         matchup: p.matchup || "",
-        position: (fp && fp.position) || (clay && clay.position) || null,
+        position: (posRow && posRow.position) || null,
         points: weeklyPoints(p.stats, "half"),
         stats: p.stats,
         // Still flagged as unpriced usage even once filled, so callers that
