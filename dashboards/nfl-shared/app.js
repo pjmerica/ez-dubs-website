@@ -1371,6 +1371,9 @@
         matchup: p.matchup,
         points: pts,
         stats: p.stats,
+        // Carried so the row is tagged and its number marked as the lineup's
+        // are, now that its chips show the projected stats.
+        projFilled: !!p.projFilled,
         special: p.special || null,
         upgrade: gain,
         replaces: dropped.length ? dropped[0] : null,
@@ -1411,19 +1414,27 @@
       "<th>Player</th><th>Pos</th><th class=\"game-col\">Game</th>" +
       '<th style="text-align:right">Proj</th>' +
       '<th style="text-align:right">Lineup gain</th>' +
-      "<th>Would bench</th></tr></thead><tbody>";
+      "<th>Would bench</th>" +
+      // The lines behind Proj, as the lineup table shows them (user's
+      // request, 2026-12-05): a pickup's number was the one projection on the
+      // page you could not check.
+      '<th class="col-markets">Market lines</th></tr></thead><tbody>';
+    const leagueScore = (stats, pos) => leaguePoints(stats, lg.scoring, pos);
     for (const f of gains) {
-      html += '<tr><td class="player-name">' + '<span class="pname">' + escapeHtml(f.name) + '</span>' + gameSub(gameLabel(f.matchup) || "-") + "</td>" +
+      html += '<tr><td class="player-name">' + '<span class="pname">' + escapeHtml(f.name) + '</span>' +
+        projTag(f) + gameSub(gameLabel(f.matchup) || "-") + "</td>" +
         '<td><span class="pos-badge pos-' + escapeHtml(f.position) + '">' +
         escapeHtml(f.position) + "</span></td>" +
         '<td class="weekly-game game-col">' + escapeHtml(gameLabel(f.matchup) || "-") + "</td>" +
-        '<td style="text-align:right">' + f.points.toFixed(1) + "</td>" +
+        '<td style="text-align:right">' + ptsHtml(f, leagueScore) + "</td>" +
         '<td style="text-align:right"><span class="c-good" style="font-weight:700">+' +
         f.upgrade.toFixed(1) + "</span></td>" +
         '<td class="weekly-game">' +
         (f.replaces ? escapeHtml(f.replaces.name) + " (" +
           f.replaces.points.toFixed(1) + ")"
           : '<span class="c-dim">fills an open slot</span>') +
+        "</td>" +
+        '<td class="col-markets">' + (f.stats ? weeklyChips(f) : specialChips(f)) +
         "</td></tr>";
     }
     html += "</tbody></table></div>";
