@@ -248,10 +248,13 @@ price up for an Out player that day); Kalshi and projection fills never count.
 On a fresh map it fires only for IR players the books expect to be activated.
 
 **Injury statuses are read live from Sleeper at sign-in (2026-12-09).** The
-mirrored `sleeper_players.json` is only rebuilt with upstream's props scrape
+mirrored `sleeper_players.json` was only rebuilt with upstream's props scrape
 and pre-kickoff refreshes, and midweek GitHub starts those hours late or drops
 them: on 12-09 the map was 28 hours old and 96 of 926 players differed from
-Sleeper. Start/Sit and Root For/Against now fetch Sleeper's weekly projections
+Sleeper. Upstream now also rebuilds it daily on its own (`nfl-player-map.yml`,
+10:00 UTC, mirrored by the 16:00 pull; user's OK, 2026-12-09), and the build
+refuses to replace the map with an empty or half-size one. Start/Sit and Root
+For/Against now fetch Sleeper's weekly projections
 feed (`api.sleeper.com/projections/nfl/<season>/<week>`, ~240 KB gzipped,
 CDN-cached 10 minutes, same statuses as the 15 MB player dictionary) beside the
 map and lay its statuses, teams and new signings over it (`loadPlayerMap` in
