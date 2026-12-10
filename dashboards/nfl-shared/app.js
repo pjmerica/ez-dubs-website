@@ -242,14 +242,54 @@
 
   /* Exact-name lookup, for when a wrong match would be worse than no match.
    *
-   * lookupProj falls back to an initial-plus-surname key, which is right for
-   * reading a position -- matching the wrong Williams still yields "QB" -- but
-   * wrong for copying numbers. It handed CJ Williams (0.045 expected TDs, a
-   * deep bench receiver) Caleb Williams's 16.7-point quarterback projection,
-   * and the same key collides A.J. Brown with Amon-Ra St. Brown.
+   * lookupProj falls back to an initial-plus-surname key, which is wrong for
+   * copying numbers: it handed CJ Williams (0.045 expected TDs, a deep bench
+   * receiver) Caleb Williams's 16.7-point quarterback projection, and the same
+   * key collides A.J. Brown with Amon-Ra St. Brown. It is not safe for a
+   * position either, which is what projPositionOf is for.
    */
   function lookupProjExact(lut, name) {
     return lut.byKey.get(normPlayerName(name)) || null;
+  }
+
+  /* Sleeper's position for a name, exact match only, or null.
+   *
+   * The leagues live on Sleeper, so it decides which slot a player can fill.
+   * A name two players share at different positions answers null rather than
+   * guessing.
+   */
+  let sleeperPosCache = { pm: null, map: new Map() };
+  function sleeperPositionOf(name) {
+    const pm = (cache["sleeperPlayers"] || {}).players || null;
+    if (!pm) return null;
+    if (sleeperPosCache.pm !== pm) {
+      const map = new Map();
+      for (const e of Object.values(pm)) {
+        if (!Array.isArray(e) || !["QB", "RB", "WR", "TE"].includes(e[1])) continue;
+        const k = normPlayerName(e[0]);
+        map.set(k, map.has(k) && map.get(k) !== e[1] ? "" : e[1]);
+      }
+      sleeperPosCache = { pm, map };
+    }
+    return sleeperPosCache.map.get(normPlayerName(name)) || null;
+  }
+
+  /* A player's position: an exact projection row, then Sleeper, then the
+   * loose initial-plus-surname match (2026-12-09).
+   *
+   * The pool used to skip Sleeper and fall straight to the loose match for
+   * players no projection lists, mostly backups priced only to score. That
+   * called CJ Williams a QB (Caleb Williams's row) and David Martin-Robinson,
+   * a Titans tight end, a WR; a free agent's position is the slot he is
+   * offered for. Vegas Projections already read Sleeper here.
+   */
+  function projPositionOf(name, clayLut, fpLut) {
+    const exact = lookupProjExact(clayLut, name) || lookupProjExact(fpLut, name);
+    if (exact && exact.position) return exact.position;
+    const s = sleeperPositionOf(name);
+    if (s) return s;
+    const loose = lookupProj(clayLut, name) || lookupProj(fpLut, name);
+    return (loose && loose.position) || null;
   }
 
   function lineUnderFilter(stat) {
@@ -1030,7 +1070,6 @@
     for (const [key, p] of merged) {
       const ko = kickoffOf.get((p.matchup || "").trim());
       if (ko && ko >= weekEnd) continue;
-      const fp = lookupProj(fpLut, p.name), clay = lookupProj(clayLut, p.name);
       const priced = Object.values(p.stats).filter((s) => s.line != null);
       const tdOnly = priced.length === 1 && p.stats.any_tds &&
                      p.stats.any_tds.line != null;
@@ -1058,17 +1097,13 @@
         }
       }
 
-      // Exact name matches first. The loose initial-plus-surname key called
-      // Kyle Williams an RB (Kyren Williams's row) and Josh Johnson a TE, and
-      // with ~520 rows in data.json a loose hit there must not outrank an
-      // exact one in Clay.
-      const posRow = lookupProjExact(clayLut, p.name) ||
-                     lookupProjExact(fpLut, p.name) || clay || fp;
-
+      // Exact name matches first, then Sleeper (see projPositionOf). The loose
+      // initial-plus-surname key called Kyle Williams an RB (Kyren Williams's
+      // row), Josh Johnson a TE and CJ Williams a QB.
       pool.set(key, {
         name: p.name,
         matchup: p.matchup || "",
-        position: (posRow && posRow.position) || null,
+        position: projPositionOf(p.name, clayLut, fpLut),
         points: weeklyPoints(p.stats, "half"),
         stats: p.stats,
         // Still flagged as unpriced usage even once filled, so callers that
@@ -2142,8 +2177,13 @@
 
     const $out = document.getElementById("sleeper-output");
     try {
-      // With Sleeper's live injury statuses (see liveSleeperStatuses).
-      await loadPlayerMap(true);
+      // The player map with Sleeper's live injury statuses, read alongside the
+      // account lookups below rather than before them: nothing needs it until
+      // the rosters are built. (The catch only keeps an early return from
+      // leaving a failure unhandled; it is awaited, and thrown, below.)
+      sleeperStatusBase = "";
+      const mapReady = loadPlayerMap(true);
+      mapReady.catch(() => {});
       // Sleeper returns 404 for an unknown username and, unhelpfully, 200 with
       // a null body in some cases — both mean "no such user".
       let user;
@@ -2194,12 +2234,13 @@
       sleeperStatus("Reading " + leagues.length + " league" +
                     (leagues.length === 1 ? "" : "s") + "…");
 
-      const pmap = (cache["sleeperPlayers"] || {}).players || {};
       const built = [];
       // Rosters are one request per league; a dozen leagues is still fast, and
       // a single league failing should not lose the others.
       const rosterSets = await Promise.all(leagues.map((lg) =>
         sleeperJson("/league/" + lg.league_id + "/rosters").catch(() => null)));
+      await mapReady;
+      const pmap = (cache["sleeperPlayers"] || {}).players || {};
 
       leagues.forEach((lg, i) => {
         const rosters = rosterSets[i];
@@ -2278,9 +2319,9 @@
       sleeperLeagueIdx = 0;
       try { localStorage.setItem(SLEEPER_LS_KEY, name); } catch (e) { /* private mode */ }
       syncSleeperForms();
-      sleeperStatus("Signed in as " + (user.display_name || name) +
-                    " · " + built.length + " league" + (built.length === 1 ? "" : "s") +
-                    injurySourceNote());
+      sleeperStatusBase = "Signed in as " + (user.display_name || name) +
+        " · " + built.length + " league" + (built.length === 1 ? "" : "s");
+      sleeperStatus(sleeperStatusBase + injurySourceNote());
       renderSleeperChips();
       renderSleeper();
       // Whichever tab signed in, the other one's view is now stale. This app
@@ -2574,15 +2615,19 @@
       let state = null;
       try { state = await sleeperJson("/state/nfl"); } catch (e) { /* the board's week */ }
       const season = String((state && state.season) || sleeperSeason());
-      const type = state && state.season_type === "post" ? "post" : "regular";
-      // Any week returns every player with his current status; the week only
-      // has to be one the feed knows.
-      const week = Math.max(1, Number(state && state.week) ||
-                               Number(cache["weekly"] && cache["weekly"].week) || 1);
+      // A status is the player's, not the week's: weeks 1, 14 and 18 gave the
+      // same 3,305 on 2026-12-09. So always the regular season, clamped to
+      // 1-18, which keeps the playoffs on a week the feed has.
+      const week = Math.min(18, Math.max(1, Number(state && state.week) ||
+                               Number(cache["weekly"] && cache["weekly"].week) || 1));
       const url = SLEEPER_PROJ_API + encodeURIComponent(season) + "/" + week +
-        "?season_type=" + type +
+        "?season_type=regular" +
         MAP_POSITIONS.map((p) => "&position%5B%5D=" + p).join("");
-      const res = await fetch(url, ctl ? { signal: ctl.signal } : undefined);
+      // no-cache: the feed sends stale-while-revalidate=600 and no max-age,
+      // so the browser could answer a refresh from its own copy and check
+      // Sleeper only afterwards. This always asks Sleeper's CDN (an ETag
+      // check, 304 when nothing changed).
+      const res = await fetch(url, { cache: "no-cache", ...(ctl ? { signal: ctl.signal } : {}) });
       if (!res.ok) return null;
       const rows = await res.json();
       // ~3,300 rows in season. A few hundred would be some other answer.
@@ -2630,30 +2675,81 @@
   }
 
   // The player map. With `live`, Sleeper's current statuses are laid over it,
-  // at most once per CDN cache period; without, the mirrored file alone.
+  // at most once per CDN cache period; without, the mirrored file alone. One
+  // load at a time: a refresh and a sign-in arriving together share it, so the
+  // sign-in cannot build rosters from the map the refresh is replacing.
+  let mapLoading = null;
   async function loadPlayerMap(live) {
+    while (mapLoading) await mapLoading.catch(() => {});
     const wantLive = !!live && Date.now() - liveStatusAt > LIVE_STATUS_TTL_MS;
     if (cache["sleeperPlayers"] && !wantLive) return cache["sleeperPlayers"];
     if (wantLive) liveStatusAt = Date.now();
-    const [map, statuses] = await Promise.all([
-      cache["sleeperPlayers"] || fetchJson("sleeper_players.json"),
-      wantLive ? liveSleeperStatuses() : null,
-    ]);
-    cache["sleeperPlayers"] = statuses ? overlayStatuses(map, statuses) : map;
-    return cache["sleeperPlayers"];
+    mapLoading = (async () => {
+      const [map, statuses] = await Promise.all([
+        cache["sleeperPlayers"] || fetchJson("sleeper_players.json"),
+        wantLive ? liveSleeperStatuses() : null,
+      ]);
+      cache["sleeperPlayers"] = statuses ? overlayStatuses(map, statuses) : map;
+      return cache["sleeperPlayers"];
+    })();
+    try { return await mapLoading; } finally { mapLoading = null; }
   }
 
-  // " · injuries live from Sleeper", or the map's age when that read failed.
+  const clock = (t, withDay) => new Date(t).toLocaleString("en-US",
+    withDay ? { weekday: "short", hour: "numeric", minute: "2-digit" }
+            : { hour: "numeric", minute: "2-digit" });
+
+  // " · injuries live from Sleeper (8:42 PM)", or the map's age when no live
+  // read has worked on this page.
   function injurySourceNote() {
     const sp = cache["sleeperPlayers"];
     if (!sp) return "";
-    if (sp.live) return " · injuries live from Sleeper";
+    if (sp.live) return " · injuries live from Sleeper (" + clock(sp.live.at) + ")";
     const t = Date.parse(sp.lastUpdated || "");
-    return isFinite(t)
-      ? " · injuries as of " + new Date(t).toLocaleString("en-US",
-          { weekday: "short", hour: "numeric", minute: "2-digit" })
-      : "";
+    return isFinite(t) ? " · injuries as of " + clock(t, true) : "";
   }
+
+  // Where a tag's status came from, for its tooltip.
+  function injurySourceLong() {
+    const sp = cache["sleeperPlayers"];
+    if (sp && sp.live) return "Read from Sleeper at " + clock(sp.live.at) + ".";
+    const t = Date.parse((sp && sp.lastUpdated) || "");
+    return "Sleeper's live feed did not answer, so this is the site's copy" +
+      (isFinite(t) ? " from " + clock(t, true) : "") + ".";
+  }
+
+  /* Re-read the statuses on a page left open (2026-12-09).
+   *
+   * Sign-in reads them once, and a tab opened on Sunday morning is often
+   * still open at 12:50, when the inactives land. When the tab is shown
+   * again, and each minute while it is in view, statuses older than the
+   * CDN's ten minutes are read again. If any changed, every roster's
+   * injuries are worked out again and the open view is redrawn; if none
+   * did, only the time in the status line moves.
+   */
+  let sleeperStatusBase = "";
+  async function refreshLiveStatuses() {
+    if (!sleeperLive || sleeperBusy || document.hidden) return;
+    if (Date.now() - liveStatusAt <= LIVE_STATUS_TTL_MS) return;
+    const before = cache["sleeperPlayers"];
+    try { await loadPlayerMap(true); } catch (e) { return; }
+    const after = cache["sleeperPlayers"];
+    if (!sleeperLive || sleeperBusy) return;    // signed out, or signing in again
+    if (sleeperStatusBase) sleeperStatus(sleeperStatusBase + injurySourceNote());
+    if (after === before || !after.live || !(after.live.changed || after.live.added)) return;
+    for (const lg of sleeperLive.leagues || []) {
+      for (const p of lg.roster || []) p.injury = injuryFor(p.playerId);
+    }
+    clearSwapCounts();
+    renderSleeperChips();
+    renderSleeper();
+    const $rt = document.getElementById("rooting-view");
+    if ($rt && !$rt.classList.contains("hidden")) renderRooting();
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) refreshLiveStatuses();
+  });
+  setInterval(refreshLiveStatuses, 60 * 1000);
 
   /* Flags a row whose usage is a projection, not a market price.
    *
@@ -2748,11 +2844,13 @@
   }
 
   function injuryTitle(inj) {
-    if (!inj || !inj.overruled) return "Sleeper injury status";
+    // Every tag says where its status came from and when (2026-12-09).
+    if (!inj || !inj.overruled) return "Sleeper injury status. " + injurySourceLong();
     return "Sleeper lists him as " + inj.status + ", but " + inj.overruled +
       " sportsbooks have posted his props for this game, which they do not do " +
       "for a player who is ruled out. The status is probably left over from an " +
-      "earlier report, or he is about to be activated. Check before kickoff.";
+      "earlier report, or he is about to be activated. Check before kickoff. " +
+      injurySourceLong();
   }
 
   function pmapEntry(pid) {
@@ -3202,6 +3300,10 @@
 
   async function showSpreadView() {
     await loadData();
+    // Sleeper's positions for players no projection lists (projPositionOf);
+    // without the map those were skipped here (2026-12-09).
+    try { await loadPlayerMap(false); }
+    catch (e) { /* positions fall back to the projections */ }
     renderSpread();
   }
 
@@ -3283,27 +3385,11 @@
   let projTdOnly = false, projStarted = false;
   let projSort = { key: "pts", desc: true };
 
-  /* A player's position.
-   *
-   * The pool takes it from the season projections, which miss players they do
-   * not project: 84 of 424 players with a line on 2026-11-17, mostly backups
-   * with only a touchdown price, who would vanish from this list. Their loose
-   * initial-plus-surname fallback also misnames a few (it calls CJ Williams a
-   * QB, from Caleb Williams's row). So: an exact projection match, then
-   * Sleeper's own position, then the loose match.
-   */
-  function projPosition(name, luts, sleeperBy) {
-    const exact = lookupProjExact(luts.clay, name) || lookupProjExact(luts.fp, name);
-    if (exact && exact.position) return exact.position;
-    const s = sleeperBy.get(normPlayerName(name));
-    if (s && s[1]) return s[1];
-    const loose = lookupProj(luts.clay, name) || lookupProj(luts.fp, name);
-    return (loose && loose.position) || null;
-  }
-
   function buildProjRows() {
+    // Positions are the pool's (projPositionOf): an exact projection match, then
+    // Sleeper, then the loose match. This view had that order first
+    // (2026-11-17); since 2026-12-09 the pool does, so they cannot disagree.
     const pool = buildSitStartPoolFull();
-    const luts = { clay: buildProjLookup(cache["clay"]), fp: buildProjLookup(cache["data"]) };
     const sleeperBy = new Map();
     for (const p of Object.values(((cache["sleeperPlayers"] || {}).players) || {})) {
       if (Array.isArray(p) && p[0]) sleeperBy.set(normPlayerName(p[0]), p);
@@ -3319,7 +3405,7 @@
       }
       const priced = Object.keys(lines);
       if (!priced.length) continue;
-      const position = projPosition(pp.name, luts, sleeperBy);
+      const position = pp.position;
       if (!PROJ_POS.has(position)) continue;     // team D/ST rows, unknown players
       const s = sleeperBy.get(normPlayerName(pp.name));
       rows.push({
@@ -3540,16 +3626,18 @@
   }
 
   async function loadData() {
-    for (const [key, file] of [["weekly", "weekly.json"],
-                               ["oddsapi", "oddsapi.json"],
-                               ["gamelines", "gamelines.json"],
-                               ["data", "data.json"],
-                               ["clay", "clay.json"]]) {
+    // In parallel: they are independent, and one after another cost five
+    // round trips before anything could render.
+    await Promise.all([["weekly", "weekly.json"],
+                       ["oddsapi", "oddsapi.json"],
+                       ["gamelines", "gamelines.json"],
+                       ["data", "data.json"],
+                       ["clay", "clay.json"]].map(async ([key, file]) => {
       if (!cache[key]) {
         try { cache[key] = await fetchJson(file); }
         catch (e) { cache[key] = null; }
       }
-    }
+    }));
     // weekly.json and oddsapi.json hold every price the page uses. When both
     // failed, the page used to look normal until a lookup came back with no
     // prices at all, and nothing said why (2026-10-21). A later call that

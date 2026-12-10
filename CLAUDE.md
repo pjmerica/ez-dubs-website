@@ -129,10 +129,12 @@ matches Start/Sit. Market lines only: Start/Sit's season-projection fill for
 touchdown-only players is dropped, and those players (277 of ~360 on a
 Tuesday) are hidden behind a checkbox. The user asked for DraftKings scoring
 too, then dropped it; don't add it back unasked. Positions come from an exact
-projection match, then Sleeper's map, then the loose initials match, because
-the pool's own position lookup misses lined players neither projection file
-lists and once called CJ Williams a QB. Book Spread still uses the pool's
-lookup, so it silently skips those players.
+projection match, then Sleeper's map, then the loose initials match
+(`projPositionOf`). Since 2026-12-09 that is the pool's own order, shared by
+Start/Sit, Book Spread (which now loads the map) and this page: the loose key
+alone had called CJ Williams a QB and David Martin-Robinson a WR, and left 46
+lined backups with no position, so none could be offered as a free agent.
+`tests/positions.test.js` and `apps_agree` (upstream) cover it.
 
 **`data.json` is Sleeper's (RotoWire) season projections since 2026-12-05**,
 not FantasyPros: FantasyPros now draws its table in the browser, and every
@@ -254,7 +256,13 @@ feed (`api.sleeper.com/projections/nfl/<season>/<week>`, ~240 KB gzipped,
 CDN-cached 10 minutes, same statuses as the 15 MB player dictionary) beside the
 map and lay its statuses, teams and new signings over it (`loadPlayerMap` in
 app.js). If it fails, the map is used and the status line says "injuries as of
-<time>" instead of "injuries live from Sleeper". That is why **those two pages'
+<time>" instead of "injuries live from Sleeper (<time>)"; each tag's tooltip
+says the same. A tab left open re-reads them when shown again or each minute
+in view, once they are over ten minutes old (`refreshLiveStatuses`), and
+redraws if any changed, so Sunday's inactives reach a page opened that
+morning. The read uses `cache: "no-cache"` (the feed's stale-while-revalidate
+would otherwise let the browser answer from its own copy) and gives up after
+8 s. That is why **those two pages'
 CSP `connect-src` names `https://api.sleeper.com`** (added by hand; the port
 keeps it). Don't strip it, and a new page that signs in needs it too.
 
