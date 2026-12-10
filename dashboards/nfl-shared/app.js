@@ -2142,9 +2142,8 @@
 
     const $out = document.getElementById("sleeper-output");
     try {
-      if (!cache["sleeperPlayers"]) {
-        cache["sleeperPlayers"] = await fetchJson("sleeper_players.json");
-      }
+      // With Sleeper's live injury statuses (see liveSleeperStatuses).
+      await loadPlayerMap(true);
       // Sleeper returns 404 for an unknown username and, unhelpfully, 200 with
       // a null body in some cases — both mean "no such user".
       let user;
@@ -2280,7 +2279,8 @@
       try { localStorage.setItem(SLEEPER_LS_KEY, name); } catch (e) { /* private mode */ }
       syncSleeperForms();
       sleeperStatus("Signed in as " + (user.display_name || name) +
-                    " · " + built.length + " league" + (built.length === 1 ? "" : "s"));
+                    " · " + built.length + " league" + (built.length === 1 ? "" : "s") +
+                    injurySourceNote());
       renderSleeperChips();
       renderSleeper();
       // Whichever tab signed in, the other one's view is now stale. This app
@@ -2542,6 +2542,117 @@
       // is what separates "he is not playing" from "he might not finish".
       sidelined: INJURY_SIDELINED.has(status),
     };
+  }
+
+  /* Injury statuses read live from Sleeper (2026-12-09).
+   *
+   * The map's statuses are only as fresh as its last rebuild, which rides on
+   * the props scrape and the pre-kickoff refreshes. Midweek GitHub starts the
+   * scrape hours late or drops it, and a day with no game has no pre-kickoff
+   * run: on Wednesday 2026-12-09 the map was 28 hours old and 96 of its 926
+   * players read differently from Sleeper. Last week's Out still benched Tee
+   * Higgins, Deebo Samuel and Dallas Goedert (Questionable on Wednesday's
+   * report), and Josh Jacobs, Joe Burrow and CeeDee Lamb carried no tag at
+   * all. Midweek is when statuses change most.
+   *
+   * Sleeper's weekly projections feed lists every QB/RB/WR/TE/K/DEF with his
+   * current status, the same values as its 15 MB player dictionary (all 3,305
+   * agreed that day), in ~240 KB gzipped, cached ten minutes on Sleeper's CDN
+   * and open to browsers. Sign-in reads it beside the map and lays its
+   * statuses, teams and anyone signed since the rebuild over the map. If it
+   * fails or comes back thin, the map is used as it was.
+   */
+  const SLEEPER_PROJ_API = "https://api.sleeper.com/projections/nfl/";
+  const MAP_POSITIONS = ["QB", "RB", "WR", "TE", "K", "DEF"];
+  const LIVE_STATUS_TTL_MS = 10 * 60 * 1000;   // the CDN's own cache time
+  let liveStatusAt = 0;                         // last attempt, success or not
+
+  async function liveSleeperStatuses() {
+    const ctl = typeof AbortController === "function" ? new AbortController() : null;
+    const timer = ctl ? setTimeout(() => ctl.abort(), 8000) : null;
+    try {
+      let state = null;
+      try { state = await sleeperJson("/state/nfl"); } catch (e) { /* the board's week */ }
+      const season = String((state && state.season) || sleeperSeason());
+      const type = state && state.season_type === "post" ? "post" : "regular";
+      // Any week returns every player with his current status; the week only
+      // has to be one the feed knows.
+      const week = Math.max(1, Number(state && state.week) ||
+                               Number(cache["weekly"] && cache["weekly"].week) || 1);
+      const url = SLEEPER_PROJ_API + encodeURIComponent(season) + "/" + week +
+        "?season_type=" + type +
+        MAP_POSITIONS.map((p) => "&position%5B%5D=" + p).join("");
+      const res = await fetch(url, ctl ? { signal: ctl.signal } : undefined);
+      if (!res.ok) return null;
+      const rows = await res.json();
+      // ~3,300 rows in season. A few hundred would be some other answer.
+      if (!Array.isArray(rows) || rows.length < 500) return null;
+      const out = new Map();
+      for (const r of rows) {
+        const p = r && r.player;
+        if (!p || r.player_id == null) continue;
+        // A two-way player is listed by his fantasy position, as in the map.
+        const pos = MAP_POSITIONS.includes(p.position) ? p.position
+          : (p.fantasy_positions || []).find((x) => MAP_POSITIONS.includes(x));
+        if (!pos) continue;
+        out.set(String(r.player_id), {
+          name: [p.first_name, p.last_name].filter(Boolean).join(" "),
+          pos,
+          team: p.team || r.team || null,
+          status: String(p.injury_status || "").trim(),
+          part: String(p.injury_body_part || "").trim(),
+        });
+      }
+      return out.size ? out : null;
+    } catch (e) {
+      console.warn("Live Sleeper injury statuses unavailable", e);
+      return null;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  // The map with Sleeper's live statuses in place of its own. Same entry
+  // shape: [name, pos, team] plus [status] or [status, bodyPart].
+  function overlayStatuses(map, live) {
+    const players = { ...((map && map.players) || {}) };
+    let changed = 0, added = 0;
+    for (const [pid, s] of live) {
+      const e = players[pid];
+      if (!e && !s.team) continue;   // a free agent, which the map leaves out too
+      const base = e ? [e[0], e[1], s.team || e[2]] : [s.name || pid, s.pos, s.team];
+      const next = s.status ? base.concat([s.status], s.part ? [s.part] : []) : base;
+      if (!e) added++;
+      else if (next.join("|") !== e.join("|")) changed++;
+      players[pid] = next;
+    }
+    return { ...map, players, live: { at: Date.now(), changed, added } };
+  }
+
+  // The player map. With `live`, Sleeper's current statuses are laid over it,
+  // at most once per CDN cache period; without, the mirrored file alone.
+  async function loadPlayerMap(live) {
+    const wantLive = !!live && Date.now() - liveStatusAt > LIVE_STATUS_TTL_MS;
+    if (cache["sleeperPlayers"] && !wantLive) return cache["sleeperPlayers"];
+    if (wantLive) liveStatusAt = Date.now();
+    const [map, statuses] = await Promise.all([
+      cache["sleeperPlayers"] || fetchJson("sleeper_players.json"),
+      wantLive ? liveSleeperStatuses() : null,
+    ]);
+    cache["sleeperPlayers"] = statuses ? overlayStatuses(map, statuses) : map;
+    return cache["sleeperPlayers"];
+  }
+
+  // " · injuries live from Sleeper", or the map's age when that read failed.
+  function injurySourceNote() {
+    const sp = cache["sleeperPlayers"];
+    if (!sp) return "";
+    if (sp.live) return " · injuries live from Sleeper";
+    const t = Date.parse(sp.lastUpdated || "");
+    return isFinite(t)
+      ? " · injuries as of " + new Date(t).toLocaleString("en-US",
+          { weekday: "short", hour: "numeric", minute: "2-digit" })
+      : "";
   }
 
   /* Flags a row whose usage is a projection, not a market price.
@@ -3365,10 +3476,9 @@
     // Sleeper's player map supplies positions the projections lack. Loaded
     // here as well as at sign-in, since this view needs no sign-in; without it
     // the view still works, a little shorter.
-    if (!cache["sleeperPlayers"]) {
-      try { cache["sleeperPlayers"] = await fetchJson("sleeper_players.json"); }
-      catch (e) { /* positions fall back to the projections */ }
-    }
+    // No live statuses: this view reads positions only.
+    try { await loadPlayerMap(false); }
+    catch (e) { /* positions fall back to the projections */ }
     renderProj();
   }
 

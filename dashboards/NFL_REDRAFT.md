@@ -54,7 +54,7 @@ shows only its own view; the nav links them together.
 | `weekly.json` | Kalshi per-game player props |
 | `oddsapi.json` | multi-book props (DraftKings, FanDuel, BetMGM, Bovada, …) |
 | `gamelines.json` | spreads and totals — this is what prices kickers and defenses |
-| `sleeper_players.json` | trimmed Sleeper player map, plus injury status |
+| `sleeper_players.json` | trimmed Sleeper player map, plus injury status (sign-in replaces the statuses with Sleeper's live ones since 2026-12-09; this file is the fallback) |
 | `clay.json`, `data.json` | season projections, used to fill in unpriced players: Mike Clay's preseason PDF (424 players) first, then Sleeper's RotoWire projections (data.json, ~520 players; FantasyPros until 2026-12-05). A filled stat's tooltip names which one |
 
 The other three pages point at this same directory, so the payload is stored and

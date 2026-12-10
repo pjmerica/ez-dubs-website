@@ -245,6 +245,19 @@ chip count and free agents). One book is not enough (a slow book left a TD
 price up for an Out player that day); Kalshi and projection fills never count.
 On a fresh map it fires only for IR players the books expect to be activated.
 
+**Injury statuses are read live from Sleeper at sign-in (2026-12-09).** The
+mirrored `sleeper_players.json` is only rebuilt with upstream's props scrape
+and pre-kickoff refreshes, and midweek GitHub starts those hours late or drops
+them: on 12-09 the map was 28 hours old and 96 of 926 players differed from
+Sleeper. Start/Sit and Root For/Against now fetch Sleeper's weekly projections
+feed (`api.sleeper.com/projections/nfl/<season>/<week>`, ~240 KB gzipped,
+CDN-cached 10 minutes, same statuses as the 15 MB player dictionary) beside the
+map and lay its statuses, teams and new signings over it (`loadPlayerMap` in
+app.js). If it fails, the map is used and the status line says "injuries as of
+<time>" instead of "injuries live from Sleeper". That is why **those two pages'
+CSP `connect-src` names `https://api.sleeper.com`** (added by hand; the port
+keeps it). Don't strip it, and a new page that signs in needs it too.
+
 Upstream freezes a game's lines at kickoff
 (`scripts/kickoff_lock.py` in AI_Agent_work), so a refresh during a game can't
 put live in-game numbers on the board; carried rows are marked `lockedAtKickoff`.

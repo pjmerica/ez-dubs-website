@@ -172,7 +172,9 @@ async function runPage(slug, expectView) {
   let sleeperOk = false, sleeperErr = "";
   window.fetch = async (u) => {
     const str = String(u);
-    if (str.includes("sleeper.app")) {
+    // api.sleeper.com too: sign-in reads live injury statuses from Sleeper's
+    // weekly projections feed there (2026-12-09).
+    if (str.includes("sleeper.app") || str.startsWith("https://api.sleeper.com/")) {
       try {
         const r = await fetch(str);
         let b = Buffer.from(await r.arrayBuffer());
