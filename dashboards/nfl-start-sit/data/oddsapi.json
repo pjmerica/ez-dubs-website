@@ -1,32 +1,32 @@
 {
-  "lastUpdated": "2026-12-13T23:20:03+00:00",
+  "lastUpdated": "2026-12-14T01:00:03+00:00",
   "season": "2026",
   "source": "The Odds API (per-game, multi-book)",
   "note": "Per-game player props aggregated across US sportsbooks. `line` is the median across books; min/max show the spread and `quotes` keeps each book's own number.",
   "region": "us",
   "eventCount": 14,
-  "playerGameCount": 443,
+  "playerGameCount": 442,
   "statCounts": {
-    "any_tds": 443,
-    "rec_yds": 180,
-    "receptions": 180,
-    "rush_yds": 82,
+    "any_tds": 442,
+    "rec_yds": 181,
+    "receptions": 181,
+    "rush_yds": 83,
     "pass_tds": 28,
     "pass_yds": 28
   },
   "bookCounts": {
-    "draftkings": 132,
+    "draftkings": 131,
     "williamhill_us": 127,
-    "fanduel": 131,
+    "fanduel": 133,
     "betonlineag": 124,
-    "betrivers": 120,
-    "betmgm": 110,
-    "bovada": 132,
-    "fanatics": 72,
+    "betrivers": 117,
+    "betmgm": 111,
+    "bovada": 131,
+    "fanatics": 70,
     "circasports": 49
   },
-  "quotaRemaining": "17233",
-  "quotaUsed": "2767",
+  "quotaRemaining": "17219",
+  "quotaUsed": "2781",
   "players": [
     {
       "name": "AJ Barner",
@@ -39998,25 +39998,25 @@
       "matchupLong": "Buffalo Bills @ Green Bay Packers",
       "stats": {
         "any_tds": {
-          "line": 0.0879,
+          "line": 0.06905,
           "books": 8,
-          "min": 0.0879,
+          "min": 0.0599,
           "max": 0.1407,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 0.0879,
-              "odds": 1000
+              "line": 0.064,
+              "odds": 1400
             },
             {
               "book": "williamhill_us",
-              "line": 0.0879,
-              "odds": 1000
+              "line": 0.0741,
+              "odds": 1200
             },
             {
               "book": "fanduel",
-              "line": 0.0879,
-              "odds": 1000
+              "line": 0.064,
+              "odds": 1400
             },
             {
               "book": "betonlineag",
@@ -40035,13 +40035,13 @@
             },
             {
               "book": "bovada",
-              "line": 0.0879,
-              "odds": 1000
+              "line": 0.0599,
+              "odds": 1500
             },
             {
               "book": "fanatics",
-              "line": 0.097,
-              "odds": 900
+              "line": 0.0599,
+              "odds": 1500
             }
           ]
         }
@@ -40057,7 +40057,7 @@
         "any_tds": {
           "line": 0.1655,
           "books": 3,
-          "min": 0.1585,
+          "min": 0.1521,
           "max": 0.1655,
           "quotes": [
             {
@@ -40072,8 +40072,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.1585,
-              "odds": 525
+              "line": 0.1521,
+              "odds": 550
             }
           ]
         }
@@ -40114,15 +40114,15 @@
       "matchupLong": "Buffalo Bills @ Green Bay Packers",
       "stats": {
         "any_tds": {
-          "line": 0.1082,
+          "line": 0.10525000000000001,
           "books": 8,
           "min": 0.097,
           "max": 0.1114,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 0.1082,
-              "odds": 800
+              "line": 0.097,
+              "odds": 900
             },
             {
               "book": "williamhill_us",
@@ -40131,8 +40131,8 @@
             },
             {
               "book": "fanduel",
-              "line": 0.097,
-              "odds": 900
+              "line": 0.1023,
+              "odds": 850
             },
             {
               "book": "betonlineag",
@@ -40141,8 +40141,8 @@
             },
             {
               "book": "betrivers",
-              "line": 0.1023,
-              "odds": 850
+              "line": 0.1082,
+              "odds": 800
             },
             {
               "book": "betmgm",
@@ -40151,13 +40151,46 @@
             },
             {
               "book": "bovada",
-              "line": 0.1082,
-              "odds": 800
+              "line": 0.097,
+              "odds": 900
             },
             {
               "book": "fanatics",
               "line": 0.097,
               "odds": 900
+            }
+          ]
+        },
+        "receptions": {
+          "line": 1.3305,
+          "books": 2,
+          "min": 1.321,
+          "max": 1.34,
+          "quotes": [
+            {
+              "book": "williamhill_us",
+              "line": 1.321,
+              "odds": 148,
+              "posted": 1.5
+            },
+            {
+              "book": "fanduel",
+              "line": 1.34,
+              "odds": 144,
+              "posted": 1.5
+            }
+          ]
+        },
+        "rec_yds": {
+          "line": 6.5,
+          "books": 1,
+          "min": 6.5,
+          "max": 6.5,
+          "quotes": [
+            {
+              "book": "fanduel",
+              "line": 6.5,
+              "odds": -113
             }
           ]
         }
@@ -40173,8 +40206,8 @@
         "any_tds": {
           "line": 0.5789,
           "books": 9,
-          "min": 0.4986,
-          "max": 0.5974,
+          "min": 0.5278,
+          "max": 0.6189,
           "quotes": [
             {
               "book": "draftkings",
@@ -40183,8 +40216,8 @@
             },
             {
               "book": "williamhill_us",
-              "line": 0.5504,
-              "odds": 108
+              "line": 0.5715,
+              "odds": 102
             },
             {
               "book": "fanduel",
@@ -40193,8 +40226,8 @@
             },
             {
               "book": "betonlineag",
-              "line": 0.5789,
-              "odds": 100
+              "line": 0.6189,
+              "odds": -111
             },
             {
               "book": "betrivers",
@@ -40218,26 +40251,26 @@
             },
             {
               "book": "circasports",
-              "line": 0.4986,
-              "odds": 125
+              "line": 0.5278,
+              "odds": 115
             }
           ]
         },
         "rec_yds": {
-          "line": 75.0,
+          "line": 75.5,
           "books": 8,
           "min": 72.5,
-          "max": 80.5,
+          "max": 77.5,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 75.5,
-              "odds": -112
+              "line": 76.5,
+              "odds": -114
             },
             {
               "book": "williamhill_us",
-              "line": 74.5,
-              "odds": -113
+              "line": 75.5,
+              "odds": -120
             },
             {
               "book": "fanduel",
@@ -40246,7 +40279,7 @@
             },
             {
               "book": "betonlineag",
-              "line": 75.5,
+              "line": 76.5,
               "odds": -114
             },
             {
@@ -40256,13 +40289,13 @@
             },
             {
               "book": "betmgm",
-              "line": 74.5,
+              "line": 75.5,
               "odds": -115
             },
             {
               "book": "bovada",
-              "line": 80.5,
-              "odds": 105
+              "line": 77.5,
+              "odds": -115
             },
             {
               "book": "circasports",
@@ -40272,21 +40305,21 @@
           ]
         },
         "receptions": {
-          "line": 4.738,
+          "line": 4.79,
           "books": 8,
-          "min": 4.702,
-          "max": 4.851,
+          "min": 4.726,
+          "max": 4.834,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 4.726,
-              "odds": -114,
+              "line": 4.796,
+              "odds": -120,
               "posted": 4.5
             },
             {
               "book": "williamhill_us",
-              "line": 4.702,
-              "odds": -112,
+              "line": 4.761,
+              "odds": -117,
               "posted": 4.5
             },
             {
@@ -40297,8 +40330,8 @@
             },
             {
               "book": "betonlineag",
-              "line": 4.773,
-              "odds": -118,
+              "line": 4.784,
+              "odds": -119,
               "posted": 4.5
             },
             {
@@ -40309,20 +40342,20 @@
             },
             {
               "book": "betmgm",
+              "line": 4.834,
+              "odds": 165,
+              "posted": 5.5
+            },
+            {
+              "book": "bovada",
               "line": 4.796,
               "odds": -120,
               "posted": 4.5
             },
             {
-              "book": "bovada",
-              "line": 4.738,
-              "odds": -115,
-              "posted": 4.5
-            },
-            {
               "book": "circasports",
-              "line": 4.851,
-              "odds": -125,
+              "line": 4.796,
+              "odds": -120,
               "posted": 4.5
             }
           ]
@@ -40337,15 +40370,15 @@
       "matchupLong": "Buffalo Bills @ Green Bay Packers",
       "stats": {
         "any_tds": {
-          "line": 0.0477,
+          "line": 0.0503,
           "books": 5,
           "min": 0.0477,
-          "max": 0.0563,
+          "max": 0.0517,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 0.0477,
-              "odds": 1900
+              "line": 0.0503,
+              "odds": 1800
             },
             {
               "book": "williamhill_us",
@@ -40354,13 +40387,13 @@
             },
             {
               "book": "fanduel",
-              "line": 0.0563,
-              "odds": 1600
+              "line": 0.0503,
+              "odds": 1800
             },
             {
               "book": "bovada",
-              "line": 0.0477,
-              "odds": 1900
+              "line": 0.0503,
+              "odds": 1800
             },
             {
               "book": "fanatics",
@@ -40379,20 +40412,20 @@
       "matchupLong": "Buffalo Bills @ Green Bay Packers",
       "stats": {
         "any_tds": {
-          "line": 0.3348,
+          "line": 0.3474,
           "books": 9,
-          "min": 0.3231,
+          "min": 0.3348,
           "max": 0.3681,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 0.3231,
-              "odds": 225
+              "line": 0.3474,
+              "odds": 205
             },
             {
               "book": "williamhill_us",
-              "line": 0.3409,
-              "odds": 210
+              "line": 0.3474,
+              "odds": 205
             },
             {
               "book": "fanduel",
@@ -40406,8 +40439,8 @@
             },
             {
               "book": "betrivers",
-              "line": 0.3288,
-              "odds": 220
+              "line": 0.3348,
+              "odds": 215
             },
             {
               "book": "betmgm",
@@ -40416,13 +40449,13 @@
             },
             {
               "book": "bovada",
-              "line": 0.3231,
-              "odds": 225
+              "line": 0.354,
+              "odds": 200
             },
             {
               "book": "fanatics",
-              "line": 0.3288,
-              "odds": 220
+              "line": 0.3409,
+              "odds": 210
             },
             {
               "book": "circasports",
@@ -40440,7 +40473,7 @@
             {
               "book": "draftkings",
               "line": 52.5,
-              "odds": -110
+              "odds": -112
             },
             {
               "book": "williamhill_us",
@@ -40454,13 +40487,13 @@
             },
             {
               "book": "betonlineag",
-              "line": 51.5,
-              "odds": -119
+              "line": 52.5,
+              "odds": -114
             },
             {
               "book": "betrivers",
-              "line": 50.5,
-              "odds": -115
+              "line": 51.5,
+              "odds": -114
             },
             {
               "book": "betmgm",
@@ -40475,25 +40508,25 @@
             {
               "book": "fanatics",
               "line": 50.5,
-              "odds": -115
+              "odds": -120
             },
             {
               "book": "circasports",
-              "line": 50.5,
+              "line": 52.5,
               "odds": -110
             }
           ]
         },
         "receptions": {
-          "line": 4.2455,
+          "line": 4.261,
           "books": 8,
-          "min": 3.992,
+          "min": 4.074,
           "max": 4.334,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 4.23,
-              "odds": 128,
+              "line": 4.25,
+              "odds": 126,
               "posted": 4.5
             },
             {
@@ -40516,26 +40549,26 @@
             },
             {
               "book": "betrivers",
-              "line": 4.281,
-              "odds": 123,
-              "posted": 4.5
-            },
-            {
-              "book": "betmgm",
               "line": 4.313,
               "odds": 120,
               "posted": 4.5
             },
             {
+              "book": "betmgm",
+              "line": 4.321,
+              "odds": -185,
+              "posted": 3.5
+            },
+            {
               "book": "bovada",
-              "line": 4.211,
-              "odds": 130,
+              "line": 4.261,
+              "odds": 125,
               "posted": 4.5
             },
             {
               "book": "circasports",
-              "line": 3.992,
-              "odds": 155,
+              "line": 4.074,
+              "odds": 145,
               "posted": 4.5
             }
           ]
@@ -40553,12 +40586,12 @@
           "line": 0.2793,
           "books": 9,
           "min": 0.2563,
-          "max": 0.2972,
+          "max": 0.2925,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 0.2836,
-              "odds": 265
+              "line": 0.2793,
+              "odds": 270
             },
             {
               "book": "williamhill_us",
@@ -40567,18 +40600,18 @@
             },
             {
               "book": "fanduel",
-              "line": 0.2712,
-              "odds": 280
+              "line": 0.2793,
+              "odds": 270
             },
             {
               "book": "betonlineag",
-              "line": 0.288,
-              "odds": 260
+              "line": 0.2793,
+              "odds": 270
             },
             {
               "book": "betrivers",
-              "line": 0.2972,
-              "odds": 250
+              "line": 0.2925,
+              "odds": 255
             },
             {
               "book": "betmgm",
@@ -40592,8 +40625,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.2673,
-              "odds": 285
+              "line": 0.2793,
+              "odds": 270
             },
             {
               "book": "circasports",
@@ -40603,20 +40636,20 @@
           ]
         },
         "rec_yds": {
-          "line": 36.5,
+          "line": 35.5,
           "books": 8,
           "min": 34.5,
           "max": 38.5,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 36.5,
-              "odds": -109
+              "line": 35.5,
+              "odds": -112
             },
             {
               "book": "williamhill_us",
               "line": 35.5,
-              "odds": -111
+              "odds": -107
             },
             {
               "book": "fanduel",
@@ -40625,13 +40658,13 @@
             },
             {
               "book": "betonlineag",
-              "line": 36.5,
-              "odds": -114
+              "line": 35.5,
+              "odds": -118
             },
             {
               "book": "betrivers",
               "line": 38.5,
-              "odds": -117
+              "odds": -118
             },
             {
               "book": "betmgm",
@@ -40640,8 +40673,8 @@
             },
             {
               "book": "bovada",
-              "line": 36.5,
-              "odds": -110
+              "line": 35.5,
+              "odds": -115
             },
             {
               "book": "circasports",
@@ -40651,15 +40684,15 @@
           ]
         },
         "receptions": {
-          "line": 3.31,
+          "line": 3.2755,
           "books": 8,
           "min": 3.189,
           "max": 3.356,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 3.301,
-              "odds": 126,
+              "line": 3.258,
+              "odds": 131,
               "posted": 3.5
             },
             {
@@ -40676,8 +40709,8 @@
             },
             {
               "book": "betonlineag",
-              "line": 3.319,
-              "odds": 124,
+              "line": 3.284,
+              "odds": 128,
               "posted": 3.5
             },
             {
@@ -40694,14 +40727,14 @@
             },
             {
               "book": "bovada",
-              "line": 3.31,
-              "odds": 125,
+              "line": 3.267,
+              "odds": 130,
               "posted": 3.5
             },
             {
               "book": "circasports",
-              "line": 3.267,
-              "odds": 130,
+              "line": 3.225,
+              "odds": 135,
               "posted": 3.5
             }
           ]
@@ -40716,10 +40749,10 @@
       "matchupLong": "Buffalo Bills @ Green Bay Packers",
       "stats": {
         "any_tds": {
-          "line": 0.13574999999999998,
+          "line": 0.1407,
           "books": 8,
-          "min": 0.1148,
-          "max": 0.1407,
+          "min": 0.1308,
+          "max": 0.1461,
           "quotes": [
             {
               "book": "draftkings",
@@ -40743,8 +40776,8 @@
             },
             {
               "book": "betrivers",
-              "line": 0.1148,
-              "odds": 750
+              "line": 0.1461,
+              "odds": 575
             },
             {
               "book": "betmgm",
@@ -40792,12 +40825,12 @@
             {
               "book": "betrivers",
               "line": 12.5,
-              "odds": -113
+              "odds": -117
             },
             {
               "book": "betmgm",
               "line": 11.5,
-              "odds": -115
+              "odds": -111
             },
             {
               "book": "bovada",
@@ -40814,8 +40847,8 @@
           "quotes": [
             {
               "book": "draftkings",
-              "line": 1.556,
-              "odds": 107,
+              "line": 1.528,
+              "odds": 111,
               "posted": 1.5
             },
             {
@@ -40838,8 +40871,8 @@
             },
             {
               "book": "betrivers",
-              "line": 1.508,
-              "odds": 114,
+              "line": 1.563,
+              "odds": 106,
               "posted": 1.5
             },
             {
@@ -40850,8 +40883,8 @@
             },
             {
               "book": "bovada",
-              "line": 1.57,
-              "odds": 105,
+              "line": 1.535,
+              "odds": 110,
               "posted": 1.5
             }
           ]
@@ -40866,10 +40899,10 @@
       "matchupLong": "Buffalo Bills @ Green Bay Packers",
       "stats": {
         "any_tds": {
-          "line": 0.1585,
+          "line": 0.1461,
           "books": 3,
           "min": 0.1407,
-          "max": 0.1585,
+          "max": 0.1461,
           "quotes": [
             {
               "book": "draftkings",
@@ -40878,13 +40911,13 @@
             },
             {
               "book": "betmgm",
-              "line": 0.1585,
-              "odds": 525
+              "line": 0.1461,
+              "odds": 575
             },
             {
               "book": "fanatics",
-              "line": 0.1585,
-              "odds": 525
+              "line": 0.1461,
+              "odds": 575
             }
           ]
         }
@@ -40925,20 +40958,20 @@
       "matchupLong": "Buffalo Bills @ Green Bay Packers",
       "stats": {
         "any_tds": {
-          "line": 0.03455,
+          "line": 0.0366,
           "books": 8,
-          "min": 0.0306,
+          "min": 0.0339,
           "max": 0.0477,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 0.0328,
-              "odds": 2800
+              "line": 0.0366,
+              "odds": 2500
             },
             {
               "book": "williamhill_us",
-              "line": 0.0352,
-              "odds": 2600
+              "line": 0.0397,
+              "odds": 2300
             },
             {
               "book": "fanduel",
@@ -40962,13 +40995,13 @@
             },
             {
               "book": "bovada",
-              "line": 0.0328,
-              "odds": 2800
+              "line": 0.0366,
+              "odds": 2500
             },
             {
               "book": "fanatics",
-              "line": 0.0306,
-              "odds": 3000
+              "line": 0.0366,
+              "odds": 2500
             }
           ]
         }
@@ -40982,35 +41015,35 @@
       "matchupLong": "Buffalo Bills @ Green Bay Packers",
       "stats": {
         "any_tds": {
-          "line": 0.0503,
+          "line": 0.0414,
           "books": 5,
-          "min": 0.0477,
-          "max": 0.0619,
+          "min": 0.0366,
+          "max": 0.0563,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 0.0503,
-              "odds": 1800
+              "line": 0.0414,
+              "odds": 2200
             },
             {
               "book": "fanduel",
+              "line": 0.0414,
+              "odds": 2200
+            },
+            {
+              "book": "betmgm",
               "line": 0.0563,
               "odds": 1600
             },
             {
-              "book": "betmgm",
-              "line": 0.0619,
-              "odds": 1450
-            },
-            {
               "book": "bovada",
-              "line": 0.0503,
-              "odds": 1800
+              "line": 0.0414,
+              "odds": 2200
             },
             {
               "book": "fanatics",
-              "line": 0.0477,
-              "odds": 1900
+              "line": 0.0366,
+              "odds": 2500
             }
           ]
         }
@@ -41024,25 +41057,25 @@
       "matchupLong": "Buffalo Bills @ Green Bay Packers",
       "stats": {
         "any_tds": {
-          "line": 0.047850000000000004,
+          "line": 0.0504,
           "books": 8,
-          "min": 0.0414,
-          "max": 0.0687,
+          "min": 0.0454,
+          "max": 0.0771,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 0.0414,
-              "odds": 2200
+              "line": 0.0454,
+              "odds": 2000
             },
             {
               "book": "williamhill_us",
-              "line": 0.0503,
-              "odds": 1800
+              "line": 0.0531,
+              "odds": 1700
             },
             {
               "book": "fanduel",
-              "line": 0.0503,
-              "odds": 1800
+              "line": 0.0531,
+              "odds": 1700
             },
             {
               "book": "betonlineag",
@@ -41051,8 +41084,8 @@
             },
             {
               "book": "betrivers",
-              "line": 0.0687,
-              "odds": 1300
+              "line": 0.0771,
+              "odds": 1150
             },
             {
               "book": "betmgm",
@@ -41061,13 +41094,13 @@
             },
             {
               "book": "bovada",
-              "line": 0.0414,
-              "odds": 2200
+              "line": 0.0454,
+              "odds": 2000
             },
             {
               "book": "fanatics",
-              "line": 0.0414,
-              "odds": 2200
+              "line": 0.0477,
+              "odds": 1900
             }
           ]
         }
@@ -41083,13 +41116,13 @@
         "any_tds": {
           "line": 0.7969,
           "books": 9,
-          "min": 0.7279,
+          "min": 0.7424,
           "max": 0.8703,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 0.7969,
-              "odds": -170
+              "line": 0.8098,
+              "odds": -175
             },
             {
               "book": "williamhill_us",
@@ -41118,18 +41151,18 @@
             },
             {
               "book": "bovada",
-              "line": 0.8047,
-              "odds": -173
+              "line": 0.8124,
+              "odds": -176
             },
             {
               "book": "fanatics",
-              "line": 0.8098,
-              "odds": -175
+              "line": 0.7969,
+              "odds": -170
             },
             {
               "book": "circasports",
-              "line": 0.7279,
-              "odds": -145
+              "line": 0.7565,
+              "odds": -155
             }
           ]
         },
@@ -41142,7 +41175,7 @@
             {
               "book": "draftkings",
               "line": 6.5,
-              "odds": -120
+              "odds": -115
             },
             {
               "book": "williamhill_us",
@@ -41157,17 +41190,17 @@
             {
               "book": "betonlineag",
               "line": 6.5,
-              "odds": -120
+              "odds": -119
             },
             {
               "book": "betrivers",
               "line": 7.5,
-              "odds": -110
+              "odds": -112
             },
             {
               "book": "betmgm",
               "line": 7.5,
-              "odds": -105
+              "odds": -110
             },
             {
               "book": "bovada",
@@ -41177,15 +41210,15 @@
           ]
         },
         "receptions": {
-          "line": 1.443,
+          "line": 1.4344999999999999,
           "books": 8,
           "min": 1.36,
           "max": 1.47,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 1.446,
-              "odds": 124,
+              "line": 1.429,
+              "odds": 127,
               "posted": 1.5
             },
             {
@@ -41220,8 +41253,8 @@
             },
             {
               "book": "bovada",
-              "line": 1.47,
-              "odds": 120,
+              "line": 1.44,
+              "odds": 125,
               "posted": 1.5
             },
             {
@@ -41235,17 +41268,17 @@
         "rush_yds": {
           "line": 94.5,
           "books": 9,
-          "min": 89.5,
-          "max": 96.5,
+          "min": 93.5,
+          "max": 108.5,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 96.5,
-              "odds": -110
+              "line": 97.5,
+              "odds": -113
             },
             {
               "book": "williamhill_us",
-              "line": 93.5,
+              "line": 94.5,
               "odds": -118
             },
             {
@@ -41255,13 +41288,13 @@
             },
             {
               "book": "betonlineag",
-              "line": 94.5,
+              "line": 95.5,
               "odds": -114
             },
             {
               "book": "betrivers",
               "line": 94.5,
-              "odds": -115
+              "odds": -117
             },
             {
               "book": "betmgm",
@@ -41270,17 +41303,17 @@
             },
             {
               "book": "bovada",
-              "line": 96.5,
-              "odds": -115
+              "line": 108.5,
+              "odds": 120
             },
             {
               "book": "fanatics",
-              "line": 90.5,
-              "odds": -135
+              "line": 95.5,
+              "odds": -120
             },
             {
               "book": "circasports",
-              "line": 89.5,
+              "line": 93.5,
               "odds": -110
             }
           ]
@@ -41295,10 +41328,10 @@
       "matchupLong": "Buffalo Bills @ Green Bay Packers",
       "stats": {
         "any_tds": {
-          "line": 0.03815,
+          "line": 0.04055,
           "books": 8,
           "min": 0.0328,
-          "max": 0.0771,
+          "max": 0.1082,
           "quotes": [
             {
               "book": "draftkings",
@@ -41322,8 +41355,8 @@
             },
             {
               "book": "betrivers",
-              "line": 0.0771,
-              "odds": 1150
+              "line": 0.1082,
+              "odds": 800
             },
             {
               "book": "betmgm",
@@ -41332,8 +41365,8 @@
             },
             {
               "book": "bovada",
-              "line": 0.0366,
-              "odds": 2500
+              "line": 0.0414,
+              "odds": 2200
             },
             {
               "book": "fanatics",
@@ -41352,15 +41385,15 @@
       "matchupLong": "Buffalo Bills @ Green Bay Packers",
       "stats": {
         "any_tds": {
-          "line": 0.0879,
+          "line": 0.0923,
           "books": 9,
-          "min": 0.084,
+          "min": 0.0804,
           "max": 0.097,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 0.0879,
-              "odds": 1000
+              "line": 0.0923,
+              "odds": 950
             },
             {
               "book": "williamhill_us",
@@ -41369,8 +41402,8 @@
             },
             {
               "book": "fanduel",
-              "line": 0.0879,
-              "odds": 1000
+              "line": 0.0804,
+              "odds": 1100
             },
             {
               "book": "betonlineag",
@@ -41389,13 +41422,13 @@
             },
             {
               "book": "bovada",
-              "line": 0.0879,
-              "odds": 1000
+              "line": 0.097,
+              "odds": 900
             },
             {
               "book": "fanatics",
-              "line": 0.097,
-              "odds": 900
+              "line": 0.0804,
+              "odds": 1100
             },
             {
               "book": "circasports",
@@ -41405,15 +41438,15 @@
           ]
         },
         "pass_tds": {
-          "line": 2.07,
+          "line": 2.075,
           "books": 9,
           "min": 1.996,
-          "max": 2.1,
+          "max": 2.124,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 2.07,
-              "odds": -174,
+              "line": 2.11,
+              "odds": -182,
               "posted": 1.5
             },
             {
@@ -41442,20 +41475,20 @@
             },
             {
               "book": "betmgm",
-              "line": 2.023,
-              "odds": -165,
+              "line": 2.075,
+              "odds": -175,
               "posted": 1.5
             },
             {
               "book": "bovada",
-              "line": 2.1,
-              "odds": -180,
+              "line": 2.124,
+              "odds": -185,
               "posted": 1.5
             },
             {
               "book": "fanatics",
-              "line": 2.1,
-              "odds": -180,
+              "line": 2.049,
+              "odds": -170,
               "posted": 1.5
             },
             {
@@ -41467,19 +41500,19 @@
           ]
         },
         "pass_yds": {
-          "line": 268.5,
+          "line": 271.0,
           "books": 8,
           "min": 263.5,
-          "max": 278.5,
+          "max": 281.5,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 268.5,
-              "odds": -112
+              "line": 271.5,
+              "odds": -113
             },
             {
               "book": "williamhill_us",
-              "line": 267.5,
+              "line": 268.5,
               "odds": -120
             },
             {
@@ -41489,27 +41522,27 @@
             },
             {
               "book": "betonlineag",
-              "line": 268.5,
-              "odds": -114
+              "line": 272.5,
+              "odds": -112
             },
             {
               "book": "betrivers",
-              "line": 269.5,
-              "odds": -114
+              "line": 268.5,
+              "odds": -117
             },
             {
               "book": "betmgm",
-              "line": 268.5,
+              "line": 271.5,
               "odds": -115
             },
             {
               "book": "bovada",
-              "line": 278.5,
+              "line": 281.5,
               "odds": 110
             },
             {
               "book": "circasports",
-              "line": 272.5,
+              "line": 270.5,
               "odds": -110
             }
           ]
@@ -41574,8 +41607,8 @@
             },
             {
               "book": "fanduel",
-              "line": 0.7565,
-              "odds": -155
+              "line": 0.7703,
+              "odds": -160
             },
             {
               "book": "betonlineag",
@@ -41584,8 +41617,8 @@
             },
             {
               "book": "betrivers",
-              "line": 0.7565,
-              "odds": -155
+              "line": 0.7424,
+              "odds": -150
             },
             {
               "book": "betmgm",
@@ -41599,8 +41632,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.7838,
-              "odds": -165
+              "line": 0.7565,
+              "odds": -155
             },
             {
               "book": "circasports",
@@ -41610,10 +41643,10 @@
           ]
         },
         "pass_tds": {
-          "line": 1.4729999999999999,
+          "line": 1.495,
           "books": 8,
-          "min": 1.44,
-          "max": 1.501,
+          "min": 1.47,
+          "max": 1.521,
           "quotes": [
             {
               "book": "draftkings",
@@ -41623,32 +41656,32 @@
             },
             {
               "book": "williamhill_us",
-              "line": 1.476,
-              "odds": 119,
+              "line": 1.514,
+              "odds": 113,
               "posted": 1.5
             },
             {
               "book": "fanduel",
-              "line": 1.458,
-              "odds": 122,
-              "posted": 1.5
-            },
-            {
-              "book": "betonlineag",
               "line": 1.482,
               "odds": 118,
               "posted": 1.5
             },
             {
+              "book": "betonlineag",
+              "line": 1.521,
+              "odds": 112,
+              "posted": 1.5
+            },
+            {
               "book": "betrivers",
-              "line": 1.44,
-              "odds": 125,
+              "line": 1.489,
+              "odds": 117,
               "posted": 1.5
             },
             {
               "book": "betmgm",
-              "line": 1.44,
-              "odds": 125,
+              "line": 1.501,
+              "odds": 115,
               "posted": 1.5
             },
             {
@@ -41666,7 +41699,7 @@
           ]
         },
         "pass_yds": {
-          "line": 226.5,
+          "line": 225.5,
           "books": 9,
           "min": 221.5,
           "max": 236.5,
@@ -41674,7 +41707,7 @@
             {
               "book": "draftkings",
               "line": 226.5,
-              "odds": -111
+              "odds": -112
             },
             {
               "book": "williamhill_us",
@@ -41688,13 +41721,13 @@
             },
             {
               "book": "betonlineag",
-              "line": 226.5,
-              "odds": -114
+              "line": 222.5,
+              "odds": -115
             },
             {
               "book": "betrivers",
-              "line": 227.5,
-              "odds": -115
+              "line": 228.5,
+              "odds": -117
             },
             {
               "book": "betmgm",
@@ -41719,15 +41752,15 @@
           ]
         },
         "rush_yds": {
-          "line": 32.0,
+          "line": 32.5,
           "books": 8,
           "min": 30.5,
-          "max": 32.5,
+          "max": 38.5,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 32.5,
-              "odds": -111
+              "line": 33.5,
+              "odds": -112
             },
             {
               "book": "williamhill_us",
@@ -41741,13 +41774,13 @@
             },
             {
               "book": "betonlineag",
-              "line": 32.5,
+              "line": 33.5,
               "odds": -114
             },
             {
               "book": "betrivers",
-              "line": 31.5,
-              "odds": -120
+              "line": 32.5,
+              "odds": -113
             },
             {
               "book": "betmgm",
@@ -41756,12 +41789,12 @@
             },
             {
               "book": "bovada",
-              "line": 32.5,
-              "odds": -115
+              "line": 38.5,
+              "odds": 115
             },
             {
               "book": "circasports",
-              "line": 30.5,
+              "line": 31.5,
               "odds": -110
             }
           ]
@@ -41803,8 +41836,8 @@
             },
             {
               "book": "betrivers",
-              "line": 0.701,
-              "odds": -136
+              "line": 0.6886,
+              "odds": -132
             },
             {
               "book": "betmgm",
@@ -41829,7 +41862,7 @@
           ]
         },
         "rec_yds": {
-          "line": 19.5,
+          "line": 19.0,
           "books": 8,
           "min": 16.5,
           "max": 20.5,
@@ -41837,12 +41870,12 @@
             {
               "book": "draftkings",
               "line": 18.5,
-              "odds": -115
+              "odds": -116
             },
             {
               "book": "williamhill_us",
               "line": 19.5,
-              "odds": -110
+              "odds": -115
             },
             {
               "book": "fanduel",
@@ -41851,23 +41884,23 @@
             },
             {
               "book": "betonlineag",
-              "line": 19.5,
-              "odds": -112
+              "line": 18.5,
+              "odds": -123
             },
             {
               "book": "betrivers",
               "line": 20.5,
-              "odds": -115
+              "odds": -118
             },
             {
               "book": "betmgm",
-              "line": 19.5,
-              "odds": -120
+              "line": 20.5,
+              "odds": -111
             },
             {
               "book": "bovada",
               "line": 18.5,
-              "odds": -120
+              "odds": -130
             },
             {
               "book": "circasports",
@@ -41884,8 +41917,8 @@
           "quotes": [
             {
               "book": "draftkings",
-              "line": 3.25,
-              "odds": 132,
+              "line": 3.284,
+              "odds": 128,
               "posted": 3.5
             },
             {
@@ -41896,9 +41929,9 @@
             },
             {
               "book": "fanduel",
-              "line": 3.356,
-              "odds": 120,
-              "posted": 3.5
+              "line": 3.318,
+              "odds": -200,
+              "posted": 2.5
             },
             {
               "book": "betonlineag",
@@ -41927,15 +41960,15 @@
           ]
         },
         "rush_yds": {
-          "line": 54.5,
+          "line": 54.0,
           "books": 8,
-          "min": 50.5,
-          "max": 57.5,
+          "min": 53.5,
+          "max": 56.5,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 54.5,
-              "odds": -112
+              "line": 53.5,
+              "odds": -115
             },
             {
               "book": "williamhill_us",
@@ -41949,27 +41982,27 @@
             },
             {
               "book": "betonlineag",
-              "line": 54.5,
-              "odds": -114
+              "line": 53.5,
+              "odds": -116
             },
             {
               "book": "betrivers",
-              "line": 57.5,
-              "odds": -117
+              "line": 56.5,
+              "odds": -118
             },
             {
               "book": "betmgm",
               "line": 55.5,
-              "odds": -115
+              "odds": -110
             },
             {
               "book": "bovada",
               "line": 54.5,
-              "odds": -115
+              "odds": -110
             },
             {
               "book": "circasports",
-              "line": 50.5,
+              "line": 53.5,
               "odds": -110
             }
           ]
@@ -41984,83 +42017,88 @@
       "matchupLong": "Buffalo Bills @ Green Bay Packers",
       "stats": {
         "any_tds": {
-          "line": 0.12655,
+          "line": 0.1185,
           "books": 8,
           "min": 0.1148,
-          "max": 0.1407,
+          "max": 0.1546,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 0.1223,
-              "odds": 700
+              "line": 0.1148,
+              "odds": 750
             },
             {
               "book": "williamhill_us",
-              "line": 0.1308,
-              "odds": 650
-            },
-            {
-              "book": "fanduel",
-              "line": 0.1308,
-              "odds": 650
-            },
-            {
-              "book": "betonlineag",
-              "line": 0.1308,
-              "odds": 650
-            },
-            {
-              "book": "betrivers",
-              "line": 0.1148,
-              "odds": 750
-            },
-            {
-              "book": "betmgm",
-              "line": 0.1148,
-              "odds": 750
-            },
-            {
-              "book": "bovada",
               "line": 0.1223,
               "odds": 700
             },
             {
+              "book": "fanduel",
+              "line": 0.1148,
+              "odds": 750
+            },
+            {
+              "book": "betonlineag",
+              "line": 0.1223,
+              "odds": 700
+            },
+            {
+              "book": "betrivers",
+              "line": 0.1546,
+              "odds": 540
+            },
+            {
+              "book": "betmgm",
+              "line": 0.1185,
+              "odds": 725
+            },
+            {
+              "book": "bovada",
+              "line": 0.1185,
+              "odds": 725
+            },
+            {
               "book": "fanatics",
-              "line": 0.1407,
-              "odds": 600
+              "line": 0.1148,
+              "odds": 750
             }
           ]
         },
         "rush_yds": {
-          "line": 6.5,
-          "books": 5,
-          "min": 6.5,
+          "line": 6.0,
+          "books": 6,
+          "min": 5.5,
           "max": 6.5,
           "quotes": [
             {
               "book": "draftkings",
               "line": 6.5,
-              "odds": -112
+              "odds": -113
             },
             {
               "book": "williamhill_us",
-              "line": 6.5,
-              "odds": -112
+              "line": 5.5,
+              "odds": -120
             },
             {
               "book": "fanduel",
-              "line": 6.5,
+              "line": 5.5,
               "odds": -113
             },
             {
               "book": "betonlineag",
-              "line": 6.5,
+              "line": 5.5,
               "odds": -114
+            },
+            {
+              "book": "betmgm",
+              "line": 6.5,
+              "odds": -110
             },
             {
               "book": "bovada",
               "line": 6.5,
-              "odds": -115
+              "odds": -110
             }
           ]
         }
@@ -42101,8 +42139,8 @@
             },
             {
               "book": "betrivers",
-              "line": 0.0366,
-              "odds": 2500
+              "line": 0.0454,
+              "odds": 2000
             },
             {
               "book": "betmgm",
@@ -42116,8 +42154,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0328,
-              "odds": 2800
+              "line": 0.0366,
+              "odds": 2500
             }
           ]
         }
@@ -42133,8 +42171,8 @@
         "any_tds": {
           "line": 0.1585,
           "books": 8,
-          "min": 0.1461,
-          "max": 0.2125,
+          "min": 0.1407,
+          "max": 0.22,
           "quotes": [
             {
               "book": "draftkings",
@@ -42158,13 +42196,13 @@
             },
             {
               "book": "betrivers",
-              "line": 0.2125,
-              "odds": 375
+              "line": 0.22,
+              "odds": 360
             },
             {
               "book": "betmgm",
-              "line": 0.1461,
-              "odds": 575
+              "line": 0.1585,
+              "odds": 525
             },
             {
               "book": "bovada",
@@ -42173,8 +42211,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.1585,
-              "odds": 525
+              "line": 0.1407,
+              "odds": 600
             }
           ]
         },
@@ -42187,7 +42225,7 @@
             {
               "book": "draftkings",
               "line": 14.5,
-              "odds": -114
+              "odds": -115
             },
             {
               "book": "williamhill_us",
@@ -42202,12 +42240,12 @@
             {
               "book": "betonlineag",
               "line": 14.5,
-              "odds": -114
+              "odds": -120
             },
             {
               "book": "betrivers",
               "line": 16.5,
-              "odds": -112
+              "odds": -113
             },
             {
               "book": "betmgm",
@@ -42217,26 +42255,26 @@
             {
               "book": "bovada",
               "line": 14.5,
-              "odds": -115
+              "odds": -120
             }
           ]
         },
         "receptions": {
-          "line": 1.608,
+          "line": 1.653,
           "books": 7,
-          "min": 1.528,
+          "min": 1.556,
           "max": 1.683,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 1.592,
-              "odds": 102,
+              "line": 1.653,
+              "odds": -106,
               "posted": 1.5
             },
             {
               "book": "williamhill_us",
-              "line": 1.528,
-              "odds": 111,
+              "line": 1.556,
+              "odds": 107,
               "posted": 1.5
             },
             {
@@ -42247,8 +42285,8 @@
             },
             {
               "book": "betonlineag",
-              "line": 1.623,
-              "odds": -102,
+              "line": 1.668,
+              "odds": -108,
               "posted": 1.5
             },
             {
@@ -42265,8 +42303,8 @@
             },
             {
               "book": "bovada",
-              "line": 1.608,
-              "odds": 100,
+              "line": 1.646,
+              "odds": -105,
               "posted": 1.5
             }
           ]
@@ -42283,33 +42321,33 @@
         "any_tds": {
           "line": 0.2563,
           "books": 9,
-          "min": 0.2253,
+          "min": 0.2367,
           "max": 0.2712,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 0.2635,
-              "odds": 290
-            },
-            {
-              "book": "williamhill_us",
               "line": 0.2563,
               "odds": 300
             },
             {
+              "book": "williamhill_us",
+              "line": 0.2528,
+              "odds": 305
+            },
+            {
               "book": "fanduel",
-              "line": 0.2367,
-              "odds": 330
+              "line": 0.2429,
+              "odds": 320
             },
             {
               "book": "betonlineag",
-              "line": 0.2712,
-              "odds": 280
+              "line": 0.2563,
+              "odds": 300
             },
             {
               "book": "betrivers",
-              "line": 0.2429,
-              "odds": 320
+              "line": 0.2563,
+              "odds": 300
             },
             {
               "book": "betmgm",
@@ -42318,18 +42356,18 @@
             },
             {
               "book": "bovada",
-              "line": 0.2673,
-              "odds": 285
+              "line": 0.2563,
+              "odds": 300
             },
             {
               "book": "fanatics",
-              "line": 0.2494,
-              "odds": 310
+              "line": 0.2367,
+              "odds": 330
             },
             {
               "book": "circasports",
-              "line": 0.2253,
-              "odds": 350
+              "line": 0.2598,
+              "odds": 295
             }
           ]
         },
@@ -42337,12 +42375,12 @@
           "line": 42.0,
           "books": 8,
           "min": 41.5,
-          "max": 50.5,
+          "max": 49.5,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 45.5,
-              "odds": -110
+              "line": 44.5,
+              "odds": -113
             },
             {
               "book": "williamhill_us",
@@ -42371,7 +42409,7 @@
             },
             {
               "book": "bovada",
-              "line": 50.5,
+              "line": 49.5,
               "odds": 110
             },
             {
@@ -42382,15 +42420,15 @@
           ]
         },
         "receptions": {
-          "line": 4.006,
+          "line": 4.014,
           "books": 7,
-          "min": 3.917,
-          "max": 4.014,
+          "min": 3.935,
+          "max": 4.098,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 3.988,
-              "odds": -142,
+              "line": 4.04,
+              "odds": -148,
               "posted": 3.5
             },
             {
@@ -42407,26 +42445,26 @@
             },
             {
               "book": "betonlineag",
-              "line": 3.997,
-              "odds": -143,
+              "line": 4.014,
+              "odds": -145,
               "posted": 3.5
             },
             {
               "book": "betrivers",
-              "line": 3.917,
-              "odds": -134,
+              "line": 3.935,
+              "odds": -136,
               "posted": 3.5
             },
             {
               "book": "betmgm",
-              "line": 4.014,
-              "odds": -145,
+              "line": 4.098,
+              "odds": -155,
               "posted": 3.5
             },
             {
               "book": "bovada",
-              "line": 4.014,
-              "odds": -145,
+              "line": 4.057,
+              "odds": -150,
               "posted": 3.5
             }
           ]
@@ -42441,43 +42479,13 @@
       "matchupLong": "Buffalo Bills @ Green Bay Packers",
       "stats": {
         "any_tds": {
-          "line": 0.097,
-          "books": 7,
-          "min": 0.0804,
+          "line": 0.1082,
+          "books": 1,
+          "min": 0.1082,
           "max": 0.1082,
           "quotes": [
             {
-              "book": "draftkings",
-              "line": 0.0804,
-              "odds": 1100
-            },
-            {
-              "book": "williamhill_us",
-              "line": 0.097,
-              "odds": 900
-            },
-            {
-              "book": "fanduel",
-              "line": 0.097,
-              "odds": 900
-            },
-            {
               "book": "betonlineag",
-              "line": 0.1082,
-              "odds": 800
-            },
-            {
-              "book": "betrivers",
-              "line": 0.0923,
-              "odds": 950
-            },
-            {
-              "book": "bovada",
-              "line": 0.0804,
-              "odds": 1100
-            },
-            {
-              "book": "fanatics",
               "line": 0.1082,
               "odds": 800
             }
@@ -42495,7 +42503,7 @@
         "any_tds": {
           "line": 0.0563,
           "books": 8,
-          "min": 0.0531,
+          "min": 0.0477,
           "max": 0.064,
           "quotes": [
             {
@@ -42535,8 +42543,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0531,
-              "odds": 1700
+              "line": 0.0477,
+              "odds": 1900
             }
           ]
         }
@@ -42550,10 +42558,10 @@
       "matchupLong": "Buffalo Bills @ Green Bay Packers",
       "stats": {
         "any_tds": {
-          "line": 0.5437,
+          "line": 0.5504,
           "books": 9,
-          "min": 0.5278,
-          "max": 0.5974,
+          "min": 0.5437,
+          "max": 0.5789,
           "quotes": [
             {
               "book": "draftkings",
@@ -42592,30 +42600,30 @@
             },
             {
               "book": "fanatics",
-              "line": 0.5974,
-              "odds": -105
+              "line": 0.5608,
+              "odds": 105
             },
             {
               "book": "circasports",
-              "line": 0.5278,
-              "odds": 115
+              "line": 0.5789,
+              "odds": 100
             }
           ]
         },
         "rec_yds": {
-          "line": 73.5,
+          "line": 74.5,
           "books": 8,
           "min": 71.5,
-          "max": 78.5,
+          "max": 79.5,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 73.5,
-              "odds": -110
+              "line": 74.5,
+              "odds": -111
             },
             {
               "book": "williamhill_us",
-              "line": 73.5,
+              "line": 74.5,
               "odds": -113
             },
             {
@@ -42625,7 +42633,7 @@
             },
             {
               "book": "betonlineag",
-              "line": 73.5,
+              "line": 74.5,
               "odds": -114
             },
             {
@@ -42635,23 +42643,23 @@
             },
             {
               "book": "betmgm",
-              "line": 74.5,
+              "line": 75.5,
               "odds": -115
             },
             {
               "book": "bovada",
-              "line": 78.5,
+              "line": 79.5,
               "odds": 105
             },
             {
               "book": "circasports",
-              "line": 71.5,
+              "line": 73.5,
               "odds": -110
             }
           ]
         },
         "receptions": {
-          "line": 5.386,
+          "line": 5.373,
           "books": 8,
           "min": 5.335,
           "max": 5.538,
@@ -42676,8 +42684,8 @@
             },
             {
               "book": "betonlineag",
-              "line": 5.399,
-              "odds": 110,
+              "line": 5.373,
+              "odds": 112,
               "posted": 5.5
             },
             {
@@ -42719,7 +42727,7 @@
           "line": 0.0454,
           "books": 8,
           "min": 0.0414,
-          "max": 0.0741,
+          "max": 0.0771,
           "quotes": [
             {
               "book": "draftkings",
@@ -42743,8 +42751,8 @@
             },
             {
               "book": "betrivers",
-              "line": 0.0741,
-              "odds": 1200
+              "line": 0.0771,
+              "odds": 1150
             },
             {
               "book": "betmgm",
@@ -42758,8 +42766,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0414,
-              "odds": 2200
+              "line": 0.0477,
+              "odds": 1900
             }
           ]
         },
@@ -42767,7 +42775,7 @@
           "line": 4.5,
           "books": 6,
           "min": 4.5,
-          "max": 4.5,
+          "max": 5.5,
           "quotes": [
             {
               "book": "draftkings",
@@ -42791,8 +42799,8 @@
             },
             {
               "book": "betmgm",
-              "line": 4.5,
-              "odds": -125
+              "line": 5.5,
+              "odds": -115
             },
             {
               "book": "bovada",
@@ -42811,15 +42819,15 @@
       "matchupLong": "Buffalo Bills @ Green Bay Packers",
       "stats": {
         "any_tds": {
-          "line": 0.1908,
+          "line": 0.187,
           "books": 8,
-          "min": 0.1731,
+          "min": 0.1655,
           "max": 0.2011,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 0.1908,
-              "odds": 425
+              "line": 0.1731,
+              "odds": 475
             },
             {
               "book": "williamhill_us",
@@ -42828,8 +42836,8 @@
             },
             {
               "book": "fanduel",
-              "line": 0.1815,
-              "odds": 450
+              "line": 0.1889,
+              "odds": 430
             },
             {
               "book": "betonlineag",
@@ -42843,31 +42851,31 @@
             },
             {
               "book": "betmgm",
-              "line": 0.1731,
-              "odds": 475
+              "line": 0.1655,
+              "odds": 500
             },
             {
               "book": "bovada",
-              "line": 0.1928,
-              "odds": 420
+              "line": 0.1851,
+              "odds": 440
             },
             {
               "book": "fanatics",
-              "line": 0.1928,
-              "odds": 420
+              "line": 0.1815,
+              "odds": 450
             }
           ]
         },
         "rec_yds": {
-          "line": 13.5,
+          "line": 14.5,
           "books": 7,
           "min": 13.5,
           "max": 15.5,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 13.5,
-              "odds": -116
+              "line": 14.5,
+              "odds": -111
             },
             {
               "book": "williamhill_us",
@@ -42881,30 +42889,30 @@
             },
             {
               "book": "betonlineag",
-              "line": 13.5,
-              "odds": -122
+              "line": 14.5,
+              "odds": -111
             },
             {
               "book": "betrivers",
               "line": 14.5,
-              "odds": -114
+              "odds": -117
             },
             {
               "book": "betmgm",
               "line": 15.5,
-              "odds": -105
+              "odds": -111
             },
             {
               "book": "bovada",
-              "line": 13.5,
-              "odds": -120
+              "line": 14.5,
+              "odds": -115
             }
           ]
         },
         "receptions": {
           "line": 1.806,
           "books": 7,
-          "min": 1.766,
+          "min": 1.78,
           "max": 1.85,
           "quotes": [
             {
@@ -42933,8 +42941,8 @@
             },
             {
               "book": "betrivers",
-              "line": 1.766,
-              "odds": -122,
+              "line": 1.78,
+              "odds": -124,
               "posted": 1.5
             },
             {
@@ -42960,7 +42968,7 @@
             {
               "book": "draftkings",
               "line": 3.5,
-              "odds": -116
+              "odds": -113
             },
             {
               "book": "williamhill_us",
@@ -42980,7 +42988,7 @@
             {
               "book": "bovada",
               "line": 3.5,
-              "odds": -120
+              "odds": -115
             }
           ]
         }
@@ -42994,67 +43002,15 @@
       "matchupLong": "Buffalo Bills @ Green Bay Packers",
       "stats": {
         "any_tds": {
-          "line": 0.064,
-          "books": 7,
-          "min": 0.0599,
-          "max": 0.0879,
+          "line": 0.0804,
+          "books": 1,
+          "min": 0.0804,
+          "max": 0.0804,
           "quotes": [
-            {
-              "book": "draftkings",
-              "line": 0.064,
-              "odds": 1400
-            },
-            {
-              "book": "williamhill_us",
-              "line": 0.0687,
-              "odds": 1300
-            },
-            {
-              "book": "fanduel",
-              "line": 0.064,
-              "odds": 1400
-            },
             {
               "book": "betonlineag",
               "line": 0.0804,
               "odds": 1100
-            },
-            {
-              "book": "betrivers",
-              "line": 0.0879,
-              "odds": 1000
-            },
-            {
-              "book": "bovada",
-              "line": 0.064,
-              "odds": 1400
-            },
-            {
-              "book": "fanatics",
-              "line": 0.0599,
-              "odds": 1500
-            }
-          ]
-        }
-      }
-    },
-    {
-      "name": "Skyy Moore",
-      "kickoff": "2026-12-14",
-      "kickoffTime": "2026-12-14T01:20:00Z",
-      "matchup": "BUFGB",
-      "matchupLong": "Buffalo Bills @ Green Bay Packers",
-      "stats": {
-        "any_tds": {
-          "line": 0.0477,
-          "books": 1,
-          "min": 0.0477,
-          "max": 0.0477,
-          "quotes": [
-            {
-              "book": "betrivers",
-              "line": 0.0477,
-              "odds": 1900
             }
           ]
         }
@@ -43070,13 +43026,13 @@
         "any_tds": {
           "line": 0.3176,
           "books": 9,
-          "min": 0.307,
+          "min": 0.3122,
           "max": 0.3288,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 0.3176,
-              "odds": 230
+              "line": 0.3288,
+              "odds": 220
             },
             {
               "book": "williamhill_us",
@@ -43095,23 +43051,23 @@
             },
             {
               "book": "betrivers",
-              "line": 0.3122,
-              "odds": 235
+              "line": 0.3176,
+              "odds": 230
             },
             {
               "book": "betmgm",
-              "line": 0.307,
-              "odds": 240
+              "line": 0.3176,
+              "odds": 230
             },
             {
               "book": "bovada",
-              "line": 0.3176,
-              "odds": 230
+              "line": 0.3288,
+              "odds": 220
             },
             {
               "book": "fanatics",
-              "line": 0.3176,
-              "odds": 230
+              "line": 0.3122,
+              "odds": 235
             },
             {
               "book": "circasports",
@@ -43123,13 +43079,13 @@
         "rec_yds": {
           "line": 32.5,
           "books": 8,
-          "min": 31.5,
+          "min": 32.5,
           "max": 34.5,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 31.5,
-              "odds": -109
+              "line": 32.5,
+              "odds": -108
             },
             {
               "book": "williamhill_us",
@@ -43144,7 +43100,7 @@
             {
               "book": "betonlineag",
               "line": 32.5,
-              "odds": -115
+              "odds": -112
             },
             {
               "book": "betrivers",
@@ -43158,26 +43114,26 @@
             },
             {
               "book": "bovada",
-              "line": 31.5,
+              "line": 32.5,
               "odds": -110
             },
             {
               "book": "circasports",
-              "line": 32.5,
+              "line": 33.5,
               "odds": -110
             }
           ]
         },
         "receptions": {
-          "line": 3.498,
+          "line": 3.52,
           "books": 7,
-          "min": 3.455,
+          "min": 3.476,
           "max": 3.566,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 3.466,
-              "odds": 109,
+              "line": 3.509,
+              "odds": 105,
               "posted": 3.5
             },
             {
@@ -43194,14 +43150,14 @@
             },
             {
               "book": "betonlineag",
-              "line": 3.498,
-              "odds": 106,
+              "line": 3.543,
+              "odds": 102,
               "posted": 3.5
             },
             {
               "book": "betrivers",
-              "line": 3.455,
-              "odds": 110,
+              "line": 3.476,
+              "odds": 108,
               "posted": 3.5
             },
             {
@@ -43212,8 +43168,8 @@
             },
             {
               "book": "bovada",
-              "line": 3.455,
-              "odds": 110,
+              "line": 3.509,
+              "odds": 105,
               "posted": 3.5
             }
           ]
@@ -43228,20 +43184,20 @@
       "matchupLong": "Buffalo Bills @ Green Bay Packers",
       "stats": {
         "any_tds": {
-          "line": 0.12655,
+          "line": 0.12245,
           "books": 8,
-          "min": 0.1082,
+          "min": 0.1148,
           "max": 0.1521,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 0.1223,
-              "odds": 700
+              "line": 0.1148,
+              "odds": 750
             },
             {
               "book": "williamhill_us",
-              "line": 0.1308,
-              "odds": 650
+              "line": 0.1264,
+              "odds": 675
             },
             {
               "book": "fanduel",
@@ -43255,8 +43211,8 @@
             },
             {
               "book": "betrivers",
-              "line": 0.1407,
-              "odds": 600
+              "line": 0.1521,
+              "odds": 550
             },
             {
               "book": "betmgm",
@@ -43265,13 +43221,13 @@
             },
             {
               "book": "bovada",
-              "line": 0.1223,
-              "odds": 700
+              "line": 0.1185,
+              "odds": 725
             },
             {
               "book": "fanatics",
-              "line": 0.1082,
-              "odds": 800
+              "line": 0.1148,
+              "odds": 750
             }
           ]
         },
@@ -43279,12 +43235,12 @@
           "line": 15.5,
           "books": 7,
           "min": 14.5,
-          "max": 15.5,
+          "max": 16.5,
           "quotes": [
             {
               "book": "draftkings",
               "line": 15.5,
-              "odds": -111
+              "odds": -109
             },
             {
               "book": "williamhill_us",
@@ -43299,12 +43255,12 @@
             {
               "book": "betonlineag",
               "line": 15.5,
-              "odds": -114
+              "odds": -112
             },
             {
               "book": "betrivers",
-              "line": 14.5,
-              "odds": -121
+              "line": 16.5,
+              "odds": -110
             },
             {
               "book": "betmgm",
@@ -43314,26 +43270,26 @@
             {
               "book": "bovada",
               "line": 15.5,
-              "odds": -115
+              "odds": -110
             }
           ]
         },
         "receptions": {
           "line": 2.148,
           "books": 7,
-          "min": 2.033,
-          "max": 2.231,
+          "min": 2.049,
+          "max": 2.238,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 2.1,
-              "odds": -180,
+              "line": 2.054,
+              "odds": -171,
               "posted": 1.5
             },
             {
               "book": "williamhill_us",
-              "line": 2.231,
-              "odds": 145,
+              "line": 2.238,
+              "odds": 144,
               "posted": 2.5
             },
             {
@@ -43344,14 +43300,14 @@
             },
             {
               "book": "betonlineag",
-              "line": 2.225,
-              "odds": 146,
+              "line": 2.189,
+              "odds": 152,
               "posted": 2.5
             },
             {
               "book": "betrivers",
-              "line": 2.033,
-              "odds": -167,
+              "line": 2.129,
+              "odds": -186,
               "posted": 1.5
             },
             {
@@ -43362,8 +43318,8 @@
             },
             {
               "book": "bovada",
-              "line": 2.124,
-              "odds": -185,
+              "line": 2.049,
+              "odds": -170,
               "posted": 1.5
             }
           ]
@@ -43371,28 +43327,28 @@
         "rush_yds": {
           "line": 2.5,
           "books": 4,
-          "min": 1.5,
+          "min": 0.5,
           "max": 2.5,
           "quotes": [
             {
               "book": "draftkings",
               "line": 2.5,
-              "odds": -105
+              "odds": 111
             },
             {
               "book": "williamhill_us",
-              "line": 1.5,
-              "odds": -115
+              "line": 0.5,
+              "odds": -120
             },
             {
               "book": "fanduel",
               "line": 2.5,
-              "odds": -102
+              "odds": 114
             },
             {
               "book": "bovada",
               "line": 2.5,
-              "odds": -110
+              "odds": 110
             }
           ]
         }
@@ -43406,15 +43362,15 @@
       "matchupLong": "Buffalo Bills @ Green Bay Packers",
       "stats": {
         "any_tds": {
-          "line": 0.06634999999999999,
+          "line": 0.06905,
           "books": 8,
-          "min": 0.0599,
+          "min": 0.0563,
           "max": 0.0879,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 0.064,
-              "odds": 1400
+              "line": 0.0563,
+              "odds": 1600
             },
             {
               "book": "williamhill_us",
@@ -43433,8 +43389,8 @@
             },
             {
               "book": "betrivers",
-              "line": 0.0687,
-              "odds": 1300
+              "line": 0.084,
+              "odds": 1050
             },
             {
               "book": "betmgm",
@@ -43443,8 +43399,8 @@
             },
             {
               "book": "bovada",
-              "line": 0.064,
-              "odds": 1400
+              "line": 0.0563,
+              "odds": 1600
             },
             {
               "book": "fanatics",
@@ -43463,25 +43419,25 @@
       "matchupLong": "Pittsburgh Steelers @ Jacksonville Jaguars",
       "stats": {
         "any_tds": {
-          "line": 0.30279999999999996,
+          "line": 0.1893,
           "books": 8,
-          "min": 0.2712,
+          "min": 0.1655,
           "max": 0.3409,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 0.288,
-              "odds": 260
+              "line": 0.1655,
+              "odds": 500
             },
             {
               "book": "williamhill_us",
-              "line": 0.3176,
-              "odds": 230
+              "line": 0.2055,
+              "odds": 390
             },
             {
               "book": "fanduel",
-              "line": 0.3288,
-              "odds": 220
+              "line": 0.1655,
+              "odds": 500
             },
             {
               "book": "betonlineag",
@@ -43500,13 +43456,13 @@
             },
             {
               "book": "fanatics",
-              "line": 0.3288,
-              "odds": 220
+              "line": 0.1731,
+              "odds": 475
             },
             {
               "book": "bovada",
-              "line": 0.288,
-              "odds": 260
+              "line": 0.1655,
+              "odds": 500
             }
           ]
         }
@@ -43520,15 +43476,15 @@
       "matchupLong": "Pittsburgh Steelers @ Jacksonville Jaguars",
       "stats": {
         "any_tds": {
-          "line": 0.5278,
-          "books": 7,
-          "min": 0.4282,
+          "line": 0.4385,
+          "books": 8,
+          "min": 0.4184,
           "max": 0.5789,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 0.5278,
-              "odds": 115
+              "line": 0.4385,
+              "odds": 150
             },
             {
               "book": "williamhill_us",
@@ -43536,9 +43492,14 @@
               "odds": 100
             },
             {
+              "book": "fanduel",
+              "line": 0.4282,
+              "odds": 155
+            },
+            {
               "book": "betonlineag",
-              "line": 0.5437,
-              "odds": 110
+              "line": 0.4607,
+              "odds": 140
             },
             {
               "book": "betrivers",
@@ -43552,13 +43513,41 @@
             },
             {
               "book": "fanatics",
-              "line": 0.5278,
-              "odds": 115
+              "line": 0.4184,
+              "odds": 160
             },
             {
               "book": "bovada",
-              "line": 0.5278,
-              "odds": 115
+              "line": 0.4385,
+              "odds": 150
+            }
+          ]
+        },
+        "rush_yds": {
+          "line": 49.5,
+          "books": 4,
+          "min": 48.5,
+          "max": 49.5,
+          "quotes": [
+            {
+              "book": "draftkings",
+              "line": 49.5,
+              "odds": -113
+            },
+            {
+              "book": "williamhill_us",
+              "line": 49.5,
+              "odds": -115
+            },
+            {
+              "book": "fanduel",
+              "line": 48.5,
+              "odds": -114
+            },
+            {
+              "book": "bovada",
+              "line": 49.5,
+              "odds": -115
             }
           ]
         }
@@ -43732,7 +43721,7 @@
       "matchupLong": "Pittsburgh Steelers @ Jacksonville Jaguars",
       "stats": {
         "any_tds": {
-          "line": 0.1585,
+          "line": 0.1553,
           "books": 8,
           "min": 0.1407,
           "max": 0.1815,
@@ -43744,13 +43733,13 @@
             },
             {
               "book": "williamhill_us",
-              "line": 0.1655,
-              "odds": 500
+              "line": 0.1585,
+              "odds": 525
             },
             {
               "book": "fanduel",
-              "line": 0.1655,
-              "odds": 500
+              "line": 0.1521,
+              "odds": 550
             },
             {
               "book": "betonlineag",
@@ -43769,8 +43758,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.1461,
-              "odds": 575
+              "line": 0.1521,
+              "odds": 550
             },
             {
               "book": "bovada",
@@ -43899,8 +43888,8 @@
             },
             {
               "book": "fanduel",
-              "line": 0.0503,
-              "odds": 1800
+              "line": 0.0531,
+              "odds": 1700
             },
             {
               "book": "betonlineag",
@@ -43934,25 +43923,25 @@
       "matchupLong": "Pittsburgh Steelers @ Jacksonville Jaguars",
       "stats": {
         "any_tds": {
-          "line": 0.2113,
+          "line": 0.1773,
           "books": 8,
-          "min": 0.1908,
+          "min": 0.1655,
           "max": 0.2398,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 0.1908,
-              "odds": 425
+              "line": 0.1655,
+              "odds": 500
             },
             {
               "book": "williamhill_us",
-              "line": 0.2125,
-              "odds": 375
+              "line": 0.1815,
+              "odds": 450
             },
             {
               "book": "fanduel",
-              "line": 0.2101,
-              "odds": 380
+              "line": 0.1655,
+              "odds": 500
             },
             {
               "book": "betonlineag",
@@ -43971,13 +43960,13 @@
             },
             {
               "book": "fanatics",
-              "line": 0.2149,
-              "odds": 370
+              "line": 0.1731,
+              "odds": 475
             },
             {
               "book": "bovada",
-              "line": 0.1928,
-              "odds": 420
+              "line": 0.1655,
+              "odds": 500
             }
           ]
         }
@@ -44028,8 +44017,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.2309,
-              "odds": 340
+              "line": 0.22,
+              "odds": 360
             },
             {
               "book": "circasports",
@@ -44047,12 +44036,12 @@
           "line": 41.5,
           "books": 9,
           "min": 40.5,
-          "max": 45.5,
+          "max": 42.5,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 40.5,
-              "odds": -115
+              "line": 41.5,
+              "odds": -109
             },
             {
               "book": "williamhill_us",
@@ -44082,7 +44071,7 @@
             {
               "book": "fanatics",
               "line": 40.5,
-              "odds": -115
+              "odds": -120
             },
             {
               "book": "circasports",
@@ -44091,13 +44080,13 @@
             },
             {
               "book": "bovada",
-              "line": 45.5,
-              "odds": 110
+              "line": 41.5,
+              "odds": -110
             }
           ]
         },
         "receptions": {
-          "line": 3.498,
+          "line": 3.5265,
           "books": 8,
           "min": 3.445,
           "max": 3.6,
@@ -44140,8 +44129,8 @@
             },
             {
               "book": "fanatics",
-              "line": 3.509,
-              "odds": 105,
+              "line": 3.566,
+              "odds": 100,
               "posted": 3.5
             },
             {
@@ -44162,7 +44151,7 @@
       "matchupLong": "Pittsburgh Steelers @ Jacksonville Jaguars",
       "stats": {
         "any_tds": {
-          "line": 0.1223,
+          "line": 0.12435000000000002,
           "books": 8,
           "min": 0.1148,
           "max": 0.1407,
@@ -44174,13 +44163,13 @@
             },
             {
               "book": "williamhill_us",
-              "line": 0.1308,
-              "odds": 650
+              "line": 0.1356,
+              "odds": 625
             },
             {
               "book": "fanduel",
-              "line": 0.1223,
-              "odds": 700
+              "line": 0.1308,
+              "odds": 650
             },
             {
               "book": "betonlineag",
@@ -44312,7 +44301,7 @@
       "matchupLong": "Pittsburgh Steelers @ Jacksonville Jaguars",
       "stats": {
         "any_tds": {
-          "line": 0.02185,
+          "line": 0.0208,
           "books": 6,
           "min": 0.0185,
           "max": 0.0271,
@@ -44339,8 +44328,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0206,
-              "odds": 4500
+              "line": 0.0185,
+              "odds": 5000
             },
             {
               "book": "bovada",
@@ -44359,7 +44348,7 @@
       "matchupLong": "Pittsburgh Steelers @ Jacksonville Jaguars",
       "stats": {
         "any_tds": {
-          "line": 0.1521,
+          "line": 0.1407,
           "books": 9,
           "min": 0.1407,
           "max": 0.1815,
@@ -44371,13 +44360,13 @@
             },
             {
               "book": "williamhill_us",
-              "line": 0.1585,
-              "odds": 525
+              "line": 0.1461,
+              "odds": 575
             },
             {
               "book": "fanduel",
-              "line": 0.1521,
-              "odds": 550
+              "line": 0.1407,
+              "odds": 600
             },
             {
               "book": "betonlineag",
@@ -44396,8 +44385,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.1521,
-              "odds": 550
+              "line": 0.1407,
+              "odds": 600
             },
             {
               "book": "circasports",
@@ -44519,7 +44508,7 @@
       "matchupLong": "Pittsburgh Steelers @ Jacksonville Jaguars",
       "stats": {
         "any_tds": {
-          "line": 0.1815,
+          "line": 0.1928,
           "books": 3,
           "min": 0.1815,
           "max": 0.2055,
@@ -44536,8 +44525,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.1815,
-              "odds": 450
+              "line": 0.1928,
+              "odds": 420
             }
           ]
         }
@@ -44615,8 +44604,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.3835,
-              "odds": 180
+              "line": 0.3916,
+              "odds": 175
             },
             {
               "book": "circasports",
@@ -44786,7 +44775,7 @@
           ]
         },
         "rec_yds": {
-          "line": 18.0,
+          "line": 17.5,
           "books": 6,
           "min": 17.5,
           "max": 18.5,
@@ -44798,8 +44787,8 @@
             },
             {
               "book": "williamhill_us",
-              "line": 18.5,
-              "odds": -110
+              "line": 17.5,
+              "odds": -118
             },
             {
               "book": "fanduel",
@@ -44915,20 +44904,20 @@
       "matchupLong": "Pittsburgh Steelers @ Jacksonville Jaguars",
       "stats": {
         "any_tds": {
-          "line": 0.2563,
+          "line": 0.2494,
           "books": 9,
           "min": 0.2367,
-          "max": 0.2598,
+          "max": 0.2563,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 0.2563,
-              "odds": 300
+              "line": 0.2494,
+              "odds": 310
             },
             {
               "book": "williamhill_us",
-              "line": 0.2598,
-              "odds": 295
+              "line": 0.2528,
+              "odds": 305
             },
             {
               "book": "fanduel",
@@ -44952,8 +44941,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.2494,
-              "odds": 310
+              "line": 0.2367,
+              "odds": 330
             },
             {
               "book": "circasports",
@@ -44962,8 +44951,8 @@
             },
             {
               "book": "bovada",
-              "line": 0.2563,
-              "odds": 300
+              "line": 0.2494,
+              "odds": 310
             }
           ]
         },
@@ -45127,9 +45116,9 @@
       "matchupLong": "Pittsburgh Steelers @ Jacksonville Jaguars",
       "stats": {
         "any_tds": {
-          "line": 0.0565,
+          "line": 0.0533,
           "books": 8,
-          "min": 0.0477,
+          "min": 0.0414,
           "max": 0.0804,
           "quotes": [
             {
@@ -45139,13 +45128,13 @@
             },
             {
               "book": "williamhill_us",
-              "line": 0.064,
-              "odds": 1400
+              "line": 0.0563,
+              "odds": 1600
             },
             {
               "book": "fanduel",
-              "line": 0.0599,
-              "odds": 1500
+              "line": 0.0563,
+              "odds": 1600
             },
             {
               "book": "betonlineag",
@@ -45164,8 +45153,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0531,
-              "odds": 1700
+              "line": 0.0414,
+              "odds": 2200
             },
             {
               "book": "bovada",
@@ -45186,7 +45175,7 @@
         "any_tds": {
           "line": 0.0177,
           "books": 8,
-          "min": 0.0155,
+          "min": 0.0133,
           "max": 0.1023,
           "quotes": [
             {
@@ -45221,8 +45210,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0155,
-              "odds": 6000
+              "line": 0.0133,
+              "odds": 7000
             },
             {
               "book": "bovada",
@@ -45512,7 +45501,7 @@
       "matchupLong": "Pittsburgh Steelers @ Jacksonville Jaguars",
       "stats": {
         "any_tds": {
-          "line": 0.1023,
+          "line": 0.1067,
           "books": 8,
           "min": 0.097,
           "max": 0.1308,
@@ -45524,8 +45513,8 @@
             },
             {
               "book": "williamhill_us",
-              "line": 0.1023,
-              "odds": 850
+              "line": 0.1082,
+              "odds": 800
             },
             {
               "book": "fanduel",
@@ -45549,8 +45538,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.097,
-              "odds": 900
+              "line": 0.1082,
+              "odds": 800
             },
             {
               "book": "bovada",
@@ -45699,8 +45688,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.1223,
-              "odds": 700
+              "line": 0.1308,
+              "odds": 650
             },
             {
               "book": "bovada",
@@ -45803,7 +45792,7 @@
         "any_tds": {
           "line": 0.1655,
           "books": 9,
-          "min": 0.1521,
+          "min": 0.1585,
           "max": 0.1815,
           "quotes": [
             {
@@ -45838,8 +45827,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.1521,
-              "odds": 550
+              "line": 0.1585,
+              "odds": 525
             },
             {
               "book": "circasports",
@@ -45964,7 +45953,7 @@
           "line": 0.1655,
           "books": 3,
           "min": 0.1461,
-          "max": 0.1655,
+          "max": 0.1731,
           "quotes": [
             {
               "book": "draftkings",
@@ -45978,8 +45967,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.1655,
-              "odds": 500
+              "line": 0.1731,
+              "odds": 475
             }
           ]
         }
@@ -46022,7 +46011,7 @@
         "any_tds": {
           "line": 0.0599,
           "books": 7,
-          "min": 0.0563,
+          "min": 0.0531,
           "max": 0.0804,
           "quotes": [
             {
@@ -46052,8 +46041,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0599,
-              "odds": 1500
+              "line": 0.0531,
+              "odds": 1700
             },
             {
               "book": "bovada",
@@ -46251,7 +46240,7 @@
         "any_tds": {
           "line": 0.02185,
           "books": 8,
-          "min": 0.0155,
+          "min": 0.0169,
           "max": 0.0271,
           "quotes": [
             {
@@ -46286,8 +46275,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0155,
-              "odds": 6000
+              "line": 0.0185,
+              "odds": 5000
             },
             {
               "book": "bovada",
@@ -46308,7 +46297,7 @@
         "any_tds": {
           "line": 0.0279,
           "books": 7,
-          "min": 0.0263,
+          "min": 0.0206,
           "max": 0.0328,
           "quotes": [
             {
@@ -46323,8 +46312,8 @@
             },
             {
               "book": "fanduel",
-              "line": 0.0279,
-              "odds": 3300
+              "line": 0.0263,
+              "odds": 3500
             },
             {
               "book": "betonlineag",
@@ -46338,8 +46327,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0263,
-              "odds": 3500
+              "line": 0.0206,
+              "odds": 4500
             },
             {
               "book": "bovada",
@@ -46474,7 +46463,7 @@
         "any_tds": {
           "line": 0.0162,
           "books": 8,
-          "min": 0.0133,
+          "min": 0.0155,
           "max": 0.0271,
           "quotes": [
             {
@@ -46509,8 +46498,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0133,
-              "odds": 7000
+              "line": 0.0155,
+              "odds": 6000
             },
             {
               "book": "bovada",
@@ -46531,7 +46520,7 @@
         "any_tds": {
           "line": 0.1655,
           "books": 8,
-          "min": 0.1585,
+          "min": 0.1521,
           "max": 0.1815,
           "quotes": [
             {
@@ -46546,8 +46535,8 @@
             },
             {
               "book": "fanduel",
-              "line": 0.1655,
-              "odds": 500
+              "line": 0.1521,
+              "odds": 550
             },
             {
               "book": "betonlineag",
@@ -46566,8 +46555,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.1585,
-              "odds": 525
+              "line": 0.1521,
+              "odds": 550
             },
             {
               "book": "bovada",
@@ -46600,7 +46589,7 @@
             {
               "book": "betonlineag",
               "line": 14.5,
-              "odds": -114
+              "odds": -115
             },
             {
               "book": "betrivers",
@@ -46681,7 +46670,7 @@
         "any_tds": {
           "line": 0.1655,
           "books": 9,
-          "min": 0.1655,
+          "min": 0.1585,
           "max": 0.1815,
           "quotes": [
             {
@@ -46716,8 +46705,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.1655,
-              "odds": 500
+              "line": 0.1585,
+              "odds": 525
             },
             {
               "book": "circasports",
@@ -46732,7 +46721,7 @@
           ]
         },
         "pass_tds": {
-          "line": 1.489,
+          "line": 1.501,
           "books": 9,
           "min": 1.452,
           "max": 1.501,
@@ -46751,8 +46740,8 @@
             },
             {
               "book": "fanduel",
-              "line": 1.47,
-              "odds": 120,
+              "line": 1.458,
+              "odds": 122,
               "posted": 1.5
             },
             {
@@ -46775,8 +46764,8 @@
             },
             {
               "book": "fanatics",
-              "line": 1.47,
-              "odds": 120,
+              "line": 1.501,
+              "odds": 115,
               "posted": 1.5
             },
             {
@@ -46794,7 +46783,7 @@
           ]
         },
         "pass_yds": {
-          "line": 227.5,
+          "line": 228.0,
           "books": 8,
           "min": 223.5,
           "max": 237.5,
@@ -46806,7 +46795,7 @@
             },
             {
               "book": "williamhill_us",
-              "line": 227.5,
+              "line": 228.5,
               "odds": -112
             },
             {
@@ -46817,7 +46806,7 @@
             {
               "book": "betonlineag",
               "line": 227.5,
-              "odds": -115
+              "odds": -114
             },
             {
               "book": "betrivers",
