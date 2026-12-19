@@ -1,10 +1,10 @@
 {
  "source": "The Odds API",
  "region": "us",
- "lastUpdated": "2026-12-19T21:40:06+00:00",
- "gameCount": 31,
- "quotaUsed": "3922",
- "quotaRemaining": "16078",
+ "lastUpdated": "2026-12-19T23:20:05+00:00",
+ "gameCount": 29,
+ "quotaUsed": "4008",
+ "quotaRemaining": "15992",
  "note": "Median spread and total across books. Implied team total = total/2 - spread/2. Used to score D/ST and K, which have no prop market.",
  "games": [
   {
@@ -28,7 +28,8 @@
      "oppImplied": 14.5
     }
    },
-   "bookCount": 12
+   "bookCount": 12,
+   "lockedAtKickoff": true
   },
   {
    "matchup": "CHIBUF",
@@ -314,17 +315,17 @@
    "awayName": "Detroit Lions",
    "kickoff": "2026-12-21T01:20:00Z",
    "total": 45.0,
-   "homeSpread": -4.25,
+   "homeSpread": -4.5,
    "teams": {
     "MIN": {
-     "implied": 24.62,
-     "spread": -4.25,
-     "oppImplied": 20.38
+     "implied": 24.75,
+     "spread": -4.5,
+     "oppImplied": 20.25
     },
     "DET": {
-     "implied": 20.38,
-     "spread": 4.25,
-     "oppImplied": 24.62
+     "implied": 20.25,
+     "spread": 4.5,
+     "oppImplied": 24.75
     }
    },
    "bookCount": 12
@@ -353,47 +354,24 @@
    "bookCount": 12
   },
   {
-   "matchup": "HOUPHI",
-   "home": "PHI",
-   "away": "HOU",
-   "homeName": "Philadelphia Eagles",
-   "awayName": "Houston Texans",
-   "kickoff": "2026-12-25T01:15:00Z",
-   "total": 41.0,
-   "homeSpread": 6.5,
-   "teams": {
-    "PHI": {
-     "implied": 17.25,
-     "spread": 6.5,
-     "oppImplied": 23.75
-    },
-    "HOU": {
-     "implied": 23.75,
-     "spread": -6.5,
-     "oppImplied": 17.25
-    }
-   },
-   "bookCount": 7
-  },
-  {
    "matchup": "GBCHI",
    "home": "CHI",
    "away": "GB",
    "homeName": "Chicago Bears",
    "awayName": "Green Bay Packers",
    "kickoff": "2026-12-25T18:00:00Z",
-   "total": 49.0,
+   "total": 49.5,
    "homeSpread": -4.5,
    "teams": {
     "CHI": {
-     "implied": 26.75,
+     "implied": 27.0,
      "spread": -4.5,
-     "oppImplied": 22.25
+     "oppImplied": 22.5
     },
     "GB": {
-     "implied": 22.25,
+     "implied": 22.5,
      "spread": 4.5,
-     "oppImplied": 26.75
+     "oppImplied": 27.0
     }
    },
    "bookCount": 7
@@ -417,29 +395,6 @@
      "implied": 25.0,
      "spread": -2.5,
      "oppImplied": 22.5
-    }
-   },
-   "bookCount": 7
-  },
-  {
-   "matchup": "LARSEA",
-   "home": "SEA",
-   "away": "LAR",
-   "homeName": "Seattle Seahawks",
-   "awayName": "Los Angeles Rams",
-   "kickoff": "2026-12-26T01:15:00Z",
-   "total": 40.5,
-   "homeSpread": -5.0,
-   "teams": {
-    "SEA": {
-     "implied": 22.75,
-     "spread": -5.0,
-     "oppImplied": 17.75
-    },
-    "LAR": {
-     "implied": 17.75,
-     "spread": 5.0,
-     "oppImplied": 22.75
     }
    },
    "bookCount": 7
@@ -612,18 +567,18 @@
    "homeName": "Miami Dolphins",
    "awayName": "Los Angeles Chargers",
    "kickoff": "2026-12-27T18:00:00Z",
-   "total": 42.25,
+   "total": 42.5,
    "homeSpread": 3.5,
    "teams": {
     "MIA": {
-     "implied": 19.38,
+     "implied": 19.5,
      "spread": 3.5,
-     "oppImplied": 22.88
+     "oppImplied": 23.0
     },
     "LAC": {
-     "implied": 22.88,
+     "implied": 23.0,
      "spread": -3.5,
-     "oppImplied": 19.38
+     "oppImplied": 19.5
     }
    },
    "bookCount": 4
