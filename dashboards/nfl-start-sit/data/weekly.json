@@ -1,18 +1,20 @@
 {
-  "lastUpdated": "2026-12-20T19:05:01+00:00",
+  "lastUpdated": "2026-12-20T23:20:02+00:00",
   "season": "2026",
   "source": "Kalshi (per-game)",
   "note": "Per-game player props for the upcoming slate. Kalshi purges settled markets, so whatever is open is the next set of games -- there is no way to fetch a week that has already been played.",
   "week": 15,
   "kickoffs": [
     "26DEC20",
-    "26DEC21"
+    "26DEC21",
+    "26DEC24",
+    "26DEC25"
   ],
-  "gameCount": 13,
-  "playerGameCount": 257,
+  "gameCount": 16,
+  "playerGameCount": 295,
   "matchupConflicts": [],
   "statCounts": {
-    "any_tds": 183,
+    "any_tds": 295,
     "receptions": 161,
     "rec_yds": 165,
     "rush_yds": 76,
@@ -20,13 +22,30 @@
     "pass_tds": 23
   },
   "seriesMarketCounts": {
-    "KXNFLREC": 1067,
-    "KXNFLRECYDS": 1664,
-    "KXNFLRSHYDS": 695,
-    "KXNFLPASSYDS": 238,
-    "KXNFLPASSTDS": 93
+    "KXNFLREC": 386,
+    "KXNFLRECYDS": 652,
+    "KXNFLRSHYDS": 247,
+    "KXNFLPASSYDS": 87,
+    "KXNFLPASSTDS": 34,
+    "KXNFLTD": 216
   },
   "players": [
+    {
+      "name": "ARI Cardinals D/ST",
+      "game": "26DEC20:NYJARI",
+      "kickoff": "26DEC20",
+      "matchup": "NYJARI",
+      "stats": {
+        "any_tds": {
+          "line": 0.11,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      },
+      "lockedAtKickoff": true
+    },
     {
       "name": "ATL Falcons D/ST",
       "game": "26DEC20:ATLWAS",
@@ -57,18 +76,25 @@
           "confidentRungs": 5
         },
         "rec_yds": {
-          "line": 14.5,
+          "line": 14.3,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 8,
           "confidentRungs": 8
         },
         "rush_yds": {
-          "line": 32.7,
+          "line": 32.1,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 10,
           "confidentRungs": 10
+        },
+        "any_tds": {
+          "line": 0.45,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -86,13 +112,21 @@
           "confidentRungs": 4
         },
         "rec_yds": {
-          "line": 8.4,
+          "line": 9.1,
           "lineSource": "fitted",
           "expected": null,
           "rungs": 7,
           "confidentRungs": 7
+        },
+        "any_tds": {
+          "line": 0.1,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Adonai Mitchell",
@@ -113,8 +147,16 @@
           "expected": null,
           "rungs": 15,
           "confidentRungs": 15
+        },
+        "any_tds": {
+          "line": 0.295,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Alvin Kamara",
@@ -157,16 +199,23 @@
         "receptions": {
           "line": 7.1,
           "lineSource": "interpolated",
-          "expected": 7.0,
+          "expected": null,
           "rungs": 11,
           "confidentRungs": 11
         },
         "rec_yds": {
-          "line": 73.6,
+          "line": 73.0,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 12,
           "confidentRungs": 12
+        },
+        "any_tds": {
+          "line": 0.495,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -196,6 +245,22 @@
           "expected": null,
           "rungs": 2,
           "confidentRungs": 2
+        }
+      },
+      "lockedAtKickoff": true
+    },
+    {
+      "name": "Andrew Beck",
+      "game": "26DEC20:NYJARI",
+      "kickoff": "26DEC20",
+      "matchup": "NYJARI",
+      "stats": {
+        "any_tds": {
+          "line": 0.065,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
         }
       },
       "lockedAtKickoff": true
@@ -385,13 +450,21 @@
           "confidentRungs": 11
         },
         "rush_yds": {
-          "line": 43.4,
+          "line": 43.8,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 11,
           "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.455,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Audric Estime",
@@ -527,13 +600,21 @@
       "matchup": "NYJARI",
       "stats": {
         "rush_yds": {
-          "line": 27.6,
+          "line": 29.1,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 11,
           "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.2,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Bauer Sharp",
@@ -581,11 +662,18 @@
           "confidentRungs": 4
         },
         "rec_yds": {
-          "line": 8.6,
+          "line": 8.8,
           "lineSource": "fitted",
           "expected": null,
           "rungs": 7,
           "confidentRungs": 7
+        },
+        "any_tds": {
+          "line": 0.085,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
         }
       }
     },
@@ -684,13 +772,21 @@
           "confidentRungs": 8
         },
         "rush_yds": {
-          "line": 95.6,
+          "line": 95.9,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 14,
           "confidentRungs": 14
+        },
+        "any_tds": {
+          "line": 1.045,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Bo Melton",
@@ -722,7 +818,7 @@
           "confidentRungs": 6
         },
         "pass_yds": {
-          "line": 237.4,
+          "line": 237.0,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 9,
@@ -734,8 +830,16 @@
           "expected": null,
           "rungs": 5,
           "confidentRungs": 5
+        },
+        "any_tds": {
+          "line": 0.205,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Braelon Allen",
@@ -751,20 +855,28 @@
           "confidentRungs": 4
         },
         "rec_yds": {
-          "line": 9.3,
+          "line": 9.4,
           "lineSource": "fitted",
           "expected": null,
           "rungs": 6,
           "confidentRungs": 6
         },
         "rush_yds": {
-          "line": 55.8,
+          "line": 55.1,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 11,
           "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.475,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Breece Hall",
@@ -780,7 +892,7 @@
           "confidentRungs": 7
         },
         "rec_yds": {
-          "line": 19.8,
+          "line": 20.2,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 9,
@@ -792,8 +904,16 @@
           "expected": null,
           "rungs": 11,
           "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.515,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Brenton Strange",
@@ -833,6 +953,22 @@
       "stats": {
         "any_tds": {
           "line": 0.05,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      },
+      "lockedAtKickoff": true
+    },
+    {
+      "name": "Brevyn Spann-Ford",
+      "game": "26DEC20:DALLAR",
+      "kickoff": "26DEC20",
+      "matchup": "DALLAR",
+      "stats": {
+        "any_tds": {
+          "line": 0.17,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -908,13 +1044,21 @@
           "confidentRungs": 11
         },
         "rec_yds": {
-          "line": 60.2,
+          "line": 60.0,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 13,
           "confidentRungs": 13
+        },
+        "any_tds": {
+          "line": 0.48,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Bryce Young",
@@ -1052,13 +1196,21 @@
           "confidentRungs": 3
         },
         "rec_yds": {
-          "line": 11.0,
+          "line": 11.2,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 8,
           "confidentRungs": 8
+        },
+        "any_tds": {
+          "line": 0.15,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "CLE Browns D/ST",
@@ -1293,9 +1445,9 @@
       "matchup": "DALLAR",
       "stats": {
         "receptions": {
-          "line": 7.1,
+          "line": 7.0,
           "lineSource": "interpolated",
-          "expected": 7.0,
+          "expected": 6.9,
           "rungs": 12,
           "confidentRungs": 12
         },
@@ -1305,8 +1457,16 @@
           "expected": null,
           "rungs": 15,
           "confidentRungs": 15
+        },
+        "any_tds": {
+          "line": 0.635,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Charlie Woerner",
@@ -1617,11 +1777,18 @@
           "confidentRungs": 4
         },
         "rec_yds": {
-          "line": 5.0,
+          "line": 4.6,
           "lineSource": "fitted",
           "expected": null,
           "rungs": 8,
           "confidentRungs": 8
+        },
+        "any_tds": {
+          "line": 0.08,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
         }
       }
     },
@@ -1660,8 +1827,16 @@
           "expected": null,
           "rungs": 11,
           "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.295,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Courtland Sutton",
@@ -1670,18 +1845,73 @@
       "matchup": "DENLV",
       "stats": {
         "receptions": {
-          "line": 2.1,
+          "line": 2.2,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 5,
           "confidentRungs": 5
         },
         "rec_yds": {
-          "line": 22.8,
+          "line": 22.6,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 10,
           "confidentRungs": 10
+        },
+        "any_tds": {
+          "line": 0.265,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      },
+      "lockedAtKickoff": true
+    },
+    {
+      "name": "DAL Cowboys D/ST",
+      "game": "26DEC20:DALLAR",
+      "kickoff": "26DEC20",
+      "matchup": "DALLAR",
+      "stats": {
+        "any_tds": {
+          "line": 0.125,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      },
+      "lockedAtKickoff": true
+    },
+    {
+      "name": "DEN Broncos D/ST",
+      "game": "26DEC20:DENLV",
+      "kickoff": "26DEC20",
+      "matchup": "DENLV",
+      "stats": {
+        "any_tds": {
+          "line": 0.145,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      },
+      "lockedAtKickoff": true
+    },
+    {
+      "name": "DET Lions D/ST",
+      "game": "26DEC20:DETMIN",
+      "kickoff": "26DEC20",
+      "matchup": "DETMIN",
+      "stats": {
+        "any_tds": {
+          "line": 0.13,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
         }
       }
     },
@@ -1738,7 +1968,7 @@
       "matchup": "DALLAR",
       "stats": {
         "rush_yds": {
-          "line": 10.5,
+          "line": 10.3,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 6,
@@ -1757,8 +1987,16 @@
           "expected": null,
           "rungs": 4,
           "confidentRungs": 4
+        },
+        "any_tds": {
+          "line": 0.125,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Dalton Schultz",
@@ -1816,6 +2054,22 @@
           "expected": null,
           "rungs": 2,
           "confidentRungs": 2
+        }
+      },
+      "lockedAtKickoff": true
+    },
+    {
+      "name": "Dareke Young",
+      "game": "26DEC20:DENLV",
+      "kickoff": "26DEC20",
+      "matchup": "DENLV",
+      "stats": {
+        "any_tds": {
+          "line": 0.045,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
         }
       },
       "lockedAtKickoff": true
@@ -1973,6 +2227,22 @@
           "expected": null,
           "rungs": 2,
           "confidentRungs": 2
+        }
+      },
+      "lockedAtKickoff": true
+    },
+    {
+      "name": "Deven Thompkins",
+      "game": "26DEC20:DENLV",
+      "kickoff": "26DEC20",
+      "matchup": "DENLV",
+      "stats": {
+        "any_tds": {
+          "line": 0.04,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
         }
       },
       "lockedAtKickoff": true
@@ -2136,13 +2406,21 @@
           "confidentRungs": 1
         },
         "rec_yds": {
-          "line": 8.9,
+          "line": 8.8,
           "lineSource": "fitted",
           "expected": null,
           "rungs": 7,
           "confidentRungs": 7
+        },
+        "any_tds": {
+          "line": 0.1,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Emari Demercado",
@@ -2209,8 +2487,32 @@
           "expected": null,
           "rungs": 9,
           "confidentRungs": 9
+        },
+        "any_tds": {
+          "line": 0.21,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
         }
-      }
+      },
+      "lockedAtKickoff": true
+    },
+    {
+      "name": "Evan Hull",
+      "game": "26DEC20:NYJARI",
+      "kickoff": "26DEC20",
+      "matchup": "NYJARI",
+      "stats": {
+        "any_tds": {
+          "line": 0.04,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Fernando Mendoza",
@@ -2219,16 +2521,16 @@
       "matchup": "DENLV",
       "stats": {
         "rush_yds": {
-          "line": 17.6,
+          "line": 17.8,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 7,
           "confidentRungs": 7
         },
         "pass_yds": {
-          "line": 196.8,
+          "line": 197.0,
           "lineSource": "interpolated",
-          "expected": 190.2,
+          "expected": 191.5,
           "rungs": 9,
           "confidentRungs": 9
         },
@@ -2238,8 +2540,16 @@
           "expected": null,
           "rungs": 4,
           "confidentRungs": 4
+        },
+        "any_tds": {
+          "line": 0.14,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Foster Moreau",
@@ -2287,13 +2597,21 @@
           "confidentRungs": 10
         },
         "rec_yds": {
-          "line": 59.9,
+          "line": 57.3,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 13,
           "confidentRungs": 13
+        },
+        "any_tds": {
+          "line": 0.44,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Geno Smith",
@@ -2309,7 +2627,7 @@
           "confidentRungs": 6
         },
         "pass_yds": {
-          "line": 228.7,
+          "line": 230.3,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 10,
@@ -2321,8 +2639,16 @@
           "expected": null,
           "rungs": 4,
           "confidentRungs": 4
+        },
+        "any_tds": {
+          "line": 0.075,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "George Pickens",
@@ -2343,8 +2669,16 @@
           "expected": null,
           "rungs": 14,
           "confidentRungs": 14
+        },
+        "any_tds": {
+          "line": 0.495,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Germie Bernard",
@@ -2496,13 +2830,37 @@
           "confidentRungs": 9
         },
         "rec_yds": {
-          "line": 47.0,
+          "line": 47.1,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 12,
           "confidentRungs": 12
+        },
+        "any_tds": {
+          "line": 0.24,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
         }
-      }
+      },
+      "lockedAtKickoff": true
+    },
+    {
+      "name": "Hunter Long",
+      "game": "26DEC20:NYJARI",
+      "kickoff": "26DEC20",
+      "matchup": "NYJARI",
+      "stats": {
+        "any_tds": {
+          "line": 0.04,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "IND Colts D/ST",
@@ -2512,6 +2870,22 @@
       "stats": {
         "any_tds": {
           "line": 0.105,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      },
+      "lockedAtKickoff": true
+    },
+    {
+      "name": "Ian Thomas",
+      "game": "26DEC20:DENLV",
+      "kickoff": "26DEC20",
+      "matchup": "DENLV",
+      "stats": {
+        "any_tds": {
+          "line": 0.025,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -2539,6 +2913,13 @@
           "expected": null,
           "rungs": 9,
           "confidentRungs": 9
+        },
+        "any_tds": {
+          "line": 0.13,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
         }
       }
     },
@@ -2568,6 +2949,22 @@
           "expected": null,
           "rungs": 3,
           "confidentRungs": 3
+        }
+      },
+      "lockedAtKickoff": true
+    },
+    {
+      "name": "Isaiah Williams",
+      "game": "26DEC20:NYJARI",
+      "kickoff": "26DEC20",
+      "matchup": "NYJARI",
+      "stats": {
+        "any_tds": {
+          "line": 0.065,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
         }
       },
       "lockedAtKickoff": true
@@ -2755,6 +3152,21 @@
       "lockedAtKickoff": true
     },
     {
+      "name": "Jacob Saylors",
+      "game": "26DEC20:DETMIN",
+      "kickoff": "26DEC20",
+      "matchup": "DETMIN",
+      "stats": {
+        "any_tds": {
+          "line": 0.07,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
       "name": "Jacoby Brissett",
       "game": "26DEC20:BALPIT",
       "kickoff": "26DEC20",
@@ -2872,18 +3284,25 @@
           "confidentRungs": 8
         },
         "rec_yds": {
-          "line": 26.8,
+          "line": 27.0,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 9,
           "confidentRungs": 9
         },
         "rush_yds": {
-          "line": 85.4,
+          "line": 85.0,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 14,
           "confidentRungs": 14
+        },
+        "any_tds": {
+          "line": 0.875,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -2978,6 +3397,22 @@
       "lockedAtKickoff": true
     },
     {
+      "name": "Jalen Nailor",
+      "game": "26DEC20:DENLV",
+      "kickoff": "26DEC20",
+      "matchup": "DENLV",
+      "stats": {
+        "any_tds": {
+          "line": 0.14,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      },
+      "lockedAtKickoff": true
+    },
+    {
       "name": "Jalen Tolbert",
       "game": "26DEC20:MIAGB",
       "kickoff": "26DEC20",
@@ -3053,11 +3488,18 @@
           "confidentRungs": 8
         },
         "rec_yds": {
-          "line": 48.0,
+          "line": 47.2,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 12,
           "confidentRungs": 12
+        },
+        "any_tds": {
+          "line": 0.295,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -3068,14 +3510,14 @@
       "matchup": "DETMIN",
       "stats": {
         "rush_yds": {
-          "line": 4.0,
+          "line": 4.6,
           "lineSource": "fitted",
           "expected": null,
           "rungs": 3,
           "confidentRungs": 3
         },
         "pass_yds": {
-          "line": 237.0,
+          "line": 236.0,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 9,
@@ -3087,6 +3529,13 @@
           "expected": null,
           "rungs": 4,
           "confidentRungs": 4
+        },
+        "any_tds": {
+          "line": 0.065,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
         }
       }
     },
@@ -3097,13 +3546,21 @@
       "matchup": "DALLAR",
       "stats": {
         "rush_yds": {
-          "line": 9.7,
+          "line": 9.8,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 7,
           "confidentRungs": 7
+        },
+        "any_tds": {
+          "line": 0.09,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Javonte Williams",
@@ -3112,27 +3569,35 @@
       "matchup": "DALLAR",
       "stats": {
         "receptions": {
-          "line": 2.2,
+          "line": 2.3,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 6,
           "confidentRungs": 6
         },
         "rec_yds": {
-          "line": 10.9,
+          "line": 10.8,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 8,
           "confidentRungs": 8
         },
         "rush_yds": {
-          "line": 61.1,
+          "line": 59.9,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 12,
           "confidentRungs": 12
+        },
+        "any_tds": {
+          "line": 0.815,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Jawhar Jordan",
@@ -3213,8 +3678,16 @@
           "expected": null,
           "rungs": 14,
           "confidentRungs": 14
+        },
+        "any_tds": {
+          "line": 0.32,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Jaylen Warren",
@@ -3286,6 +3759,22 @@
           "expected": null,
           "rungs": 2,
           "confidentRungs": 2
+        }
+      },
+      "lockedAtKickoff": true
+    },
+    {
+      "name": "Jeremy Ruckert",
+      "game": "26DEC20:NYJARI",
+      "kickoff": "26DEC20",
+      "matchup": "NYJARI",
+      "stats": {
+        "any_tds": {
+          "line": 0.04,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
         }
       },
       "lockedAtKickoff": true
@@ -3401,7 +3890,7 @@
           "confidentRungs": 4
         },
         "rec_yds": {
-          "line": 9.9,
+          "line": 10.1,
           "lineSource": "fitted",
           "expected": null,
           "rungs": 7,
@@ -3413,8 +3902,32 @@
           "expected": null,
           "rungs": 11,
           "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.78,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
         }
-      }
+      },
+      "lockedAtKickoff": true
+    },
+    {
+      "name": "Jonathan Mingo",
+      "game": "26DEC20:DALLAR",
+      "kickoff": "26DEC20",
+      "matchup": "DALLAR",
+      "stats": {
+        "any_tds": {
+          "line": 0.04,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Jonathan Taylor",
@@ -3534,11 +4047,18 @@
           "confidentRungs": 8
         },
         "rec_yds": {
-          "line": 44.7,
+          "line": 45.2,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 12,
           "confidentRungs": 12
+        },
+        "any_tds": {
+          "line": 0.325,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -3593,18 +4113,25 @@
           "confidentRungs": 4
         },
         "rec_yds": {
-          "line": 5.1,
+          "line": 5.3,
           "lineSource": "fitted",
           "expected": null,
           "rungs": 5,
           "confidentRungs": 5
         },
         "rush_yds": {
-          "line": 43.8,
+          "line": 44.1,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 10,
           "confidentRungs": 10
+        },
+        "any_tds": {
+          "line": 0.415,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -3839,11 +4366,18 @@
           "confidentRungs": 12
         },
         "rec_yds": {
-          "line": 90.0,
+          "line": 88.7,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 14,
           "confidentRungs": 14
+        },
+        "any_tds": {
+          "line": 0.73,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -3953,14 +4487,14 @@
       "matchup": "NYJARI",
       "stats": {
         "rush_yds": {
-          "line": 10.0,
+          "line": 9.1,
           "lineSource": "fitted",
           "expected": null,
           "rungs": 5,
           "confidentRungs": 5
         },
         "pass_yds": {
-          "line": 202.2,
+          "line": 198.7,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 9,
@@ -3972,8 +4506,16 @@
           "expected": null,
           "rungs": 4,
           "confidentRungs": 4
+        },
+        "any_tds": {
+          "line": 0.085,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Kenyon Sadiq",
@@ -3989,13 +4531,21 @@
           "confidentRungs": 5
         },
         "rec_yds": {
-          "line": 15.7,
+          "line": 15.1,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 8,
           "confidentRungs": 8
+        },
+        "any_tds": {
+          "line": 0.17,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Kevin Coleman Jr.",
@@ -4034,7 +4584,7 @@
       "matchup": "DETMIN",
       "stats": {
         "rush_yds": {
-          "line": 3.6,
+          "line": 4.2,
           "lineSource": "fitted",
           "expected": null,
           "rungs": 4,
@@ -4043,7 +4593,7 @@
         "pass_yds": {
           "line": 250.4,
           "lineSource": "interpolated",
-          "expected": 240.0,
+          "expected": 239.4,
           "rungs": 10,
           "confidentRungs": 10
         },
@@ -4053,6 +4603,13 @@
           "expected": null,
           "rungs": 5,
           "confidentRungs": 5
+        },
+        "any_tds": {
+          "line": 0.055,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
         }
       }
     },
@@ -4063,20 +4620,28 @@
       "matchup": "DALLAR",
       "stats": {
         "receptions": {
-          "line": 3.5,
+          "line": 3.6,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 8,
           "confidentRungs": 8
         },
         "rec_yds": {
-          "line": 51.6,
+          "line": 51.8,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 14,
           "confidentRungs": 14
+        },
+        "any_tds": {
+          "line": 0.35,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Kyle Pitts Sr.",
@@ -4129,13 +4694,53 @@
           "confidentRungs": 8
         },
         "rush_yds": {
-          "line": 37.6,
+          "line": 37.0,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 11,
           "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.585,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
         }
-      }
+      },
+      "lockedAtKickoff": true
+    },
+    {
+      "name": "LA Rams D/ST",
+      "game": "26DEC20:DALLAR",
+      "kickoff": "26DEC20",
+      "matchup": "DALLAR",
+      "stats": {
+        "any_tds": {
+          "line": 0.115,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      },
+      "lockedAtKickoff": true
+    },
+    {
+      "name": "LV Raiders D/ST",
+      "game": "26DEC20:DENLV",
+      "kickoff": "26DEC20",
+      "matchup": "DENLV",
+      "stats": {
+        "any_tds": {
+          "line": 0.115,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Laquon Treadwell",
@@ -4184,6 +4789,22 @@
       "lockedAtKickoff": true
     },
     {
+      "name": "Luke Schoonmaker",
+      "game": "26DEC20:DALLAR",
+      "kickoff": "26DEC20",
+      "matchup": "DALLAR",
+      "stats": {
+        "any_tds": {
+          "line": 0.045,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      },
+      "lockedAtKickoff": true
+    },
+    {
       "name": "MIA Dolphins D/ST",
       "game": "26DEC20:MIAGB",
       "kickoff": "26DEC20",
@@ -4198,6 +4819,21 @@
         }
       },
       "lockedAtKickoff": true
+    },
+    {
+      "name": "MIN Vikings D/ST",
+      "game": "26DEC20:DETMIN",
+      "kickoff": "26DEC20",
+      "matchup": "DETMIN",
+      "stats": {
+        "any_tds": {
+          "line": 0.125,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
     },
     {
       "name": "Malachi Fields",
@@ -4373,6 +5009,22 @@
       "lockedAtKickoff": true
     },
     {
+      "name": "Marvin Mims Jr.",
+      "game": "26DEC20:DENLV",
+      "kickoff": "26DEC20",
+      "matchup": "DENLV",
+      "stats": {
+        "any_tds": {
+          "line": 0.085,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      },
+      "lockedAtKickoff": true
+    },
+    {
       "name": "Mason Rudolph",
       "game": "26DEC20:BALPIT",
       "kickoff": "26DEC20",
@@ -4416,20 +5068,28 @@
       "matchup": "NYJARI",
       "stats": {
         "receptions": {
-          "line": 2.5,
+          "line": 2.6,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 7,
           "confidentRungs": 7
         },
         "rec_yds": {
-          "line": 22.8,
+          "line": 22.5,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 9,
           "confidentRungs": 9
+        },
+        "any_tds": {
+          "line": 0.21,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Matt Hibner",
@@ -4505,7 +5165,7 @@
           "confidentRungs": 3
         },
         "pass_yds": {
-          "line": 232.5,
+          "line": 231.2,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 10,
@@ -4517,8 +5177,16 @@
           "expected": null,
           "rungs": 5,
           "confidentRungs": 5
+        },
+        "any_tds": {
+          "line": 0.045,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Max Hurleman",
@@ -4550,13 +5218,21 @@
           "confidentRungs": 4
         },
         "rec_yds": {
-          "line": 8.8,
+          "line": 8.5,
           "lineSource": "fitted",
           "expected": null,
           "rungs": 7,
           "confidentRungs": 7
+        },
+        "any_tds": {
+          "line": 0.115,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Michael Mayer",
@@ -4565,20 +5241,28 @@
       "matchup": "DENLV",
       "stats": {
         "receptions": {
-          "line": 2.7,
+          "line": 2.6,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 7,
           "confidentRungs": 7
         },
         "rec_yds": {
-          "line": 22.5,
+          "line": 22.9,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 10,
           "confidentRungs": 10
+        },
+        "any_tds": {
+          "line": 0.18,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Michael Pittman Jr.",
@@ -4652,8 +5336,16 @@
           "expected": null,
           "rungs": 11,
           "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.17,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Mitchell Evans",
@@ -4686,6 +5378,21 @@
       "lockedAtKickoff": true
     },
     {
+      "name": "Myles Price",
+      "game": "26DEC20:DETMIN",
+      "kickoff": "26DEC20",
+      "matchup": "DETMIN",
+      "stats": {
+        "any_tds": {
+          "line": 0.075,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
       "name": "NO Saints D/ST",
       "game": "26DEC20:NOTB",
       "kickoff": "26DEC20",
@@ -4713,6 +5420,38 @@
           "expected": null,
           "rungs": 1,
           "confidentRungs": 1
+        }
+      },
+      "lockedAtKickoff": true
+    },
+    {
+      "name": "NY Jets D/ST",
+      "game": "26DEC20:NYJARI",
+      "kickoff": "26DEC20",
+      "matchup": "NYJARI",
+      "stats": {
+        "any_tds": {
+          "line": 0.13,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      },
+      "lockedAtKickoff": true
+    },
+    {
+      "name": "Nate Adkins",
+      "game": "26DEC20:DENLV",
+      "kickoff": "26DEC20",
+      "matchup": "DENLV",
+      "stats": {
+        "any_tds": {
+          "line": 0.11,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
         }
       },
       "lockedAtKickoff": true
@@ -4835,8 +5574,16 @@
           "expected": null,
           "rungs": 13,
           "confidentRungs": 13
+        },
+        "any_tds": {
+          "line": 0.24,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "PIT Steelers D/ST",
@@ -4903,8 +5650,16 @@
           "expected": null,
           "rungs": 12,
           "confidentRungs": 12
+        },
+        "any_tds": {
+          "line": 0.34,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Pat Freiermuth",
@@ -5019,20 +5774,28 @@
           "confidentRungs": 8
         },
         "rec_yds": {
-          "line": 27.8,
+          "line": 27.5,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 10,
           "confidentRungs": 10
         },
         "rush_yds": {
-          "line": 15.8,
+          "line": 16.2,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 8,
           "confidentRungs": 8
+        },
+        "any_tds": {
+          "line": 0.34,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Rachaad White",
@@ -5124,13 +5887,21 @@
           "confidentRungs": 4
         },
         "rec_yds": {
-          "line": 21.4,
+          "line": 21.3,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 10,
           "confidentRungs": 10
+        },
+        "any_tds": {
+          "line": 0.17,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Rico Dowdle",
@@ -5192,20 +5963,28 @@
       "matchup": "DALLAR",
       "stats": {
         "receptions": {
-          "line": 2.9,
+          "line": 2.8,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 7,
           "confidentRungs": 7
         },
         "rec_yds": {
-          "line": 30.6,
+          "line": 31.1,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 11,
           "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.2,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Sam LaPorta",
@@ -5221,11 +6000,18 @@
           "confidentRungs": 8
         },
         "rec_yds": {
-          "line": 36.5,
+          "line": 36.1,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 11,
           "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.24,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
         }
       }
     },
@@ -5414,13 +6200,21 @@
           "confidentRungs": 5
         },
         "rec_yds": {
-          "line": 18.8,
+          "line": 19.2,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 9,
           "confidentRungs": 9
+        },
+        "any_tds": {
+          "line": 0.17,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Skyy Moore",
@@ -5512,11 +6306,18 @@
       "matchup": "DETMIN",
       "stats": {
         "rec_yds": {
-          "line": 44.5,
+          "line": 43.6,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 14,
           "confidentRungs": 14
+        },
+        "any_tds": {
+          "line": 0.39,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
         }
       }
     },
@@ -5567,6 +6368,21 @@
         }
       },
       "lockedAtKickoff": true
+    },
+    {
+      "name": "Tai Felton",
+      "game": "26DEC20:DETMIN",
+      "kickoff": "26DEC20",
+      "matchup": "DETMIN",
+      "stats": {
+        "any_tds": {
+          "line": 0.045,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
     },
     {
       "name": "Tank Dell",
@@ -5903,8 +6719,16 @@
           "expected": null,
           "rungs": 11,
           "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.2,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Trevor Etienne",
@@ -5941,8 +6765,16 @@
           "expected": null,
           "rungs": 11,
           "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.48,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Treylon Burks",
@@ -5975,6 +6807,22 @@
       "lockedAtKickoff": true
     },
     {
+      "name": "Troy Franklin",
+      "game": "26DEC20:DENLV",
+      "kickoff": "26DEC20",
+      "matchup": "DENLV",
+      "stats": {
+        "any_tds": {
+          "line": 0.07,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      },
+      "lockedAtKickoff": true
+    },
+    {
       "name": "Tutu Atwell",
       "game": "26DEC20:DALLAR",
       "kickoff": "26DEC20",
@@ -5988,13 +6836,21 @@
           "confidentRungs": 4
         },
         "rec_yds": {
-          "line": 19.2,
+          "line": 18.6,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 11,
           "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.16,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Tylan Wallace",
@@ -6026,20 +6882,44 @@
           "confidentRungs": 5
         },
         "rec_yds": {
-          "line": 9.3,
+          "line": 9.7,
           "lineSource": "fitted",
           "expected": null,
           "rungs": 7,
           "confidentRungs": 7
         },
         "rush_yds": {
-          "line": 54.9,
+          "line": 54.0,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 12,
           "confidentRungs": 12
+        },
+        "any_tds": {
+          "line": 0.48,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
         }
-      }
+      },
+      "lockedAtKickoff": true
+    },
+    {
+      "name": "Tyler Badie",
+      "game": "26DEC20:DENLV",
+      "kickoff": "26DEC20",
+      "matchup": "DENLV",
+      "stats": {
+        "any_tds": {
+          "line": 0.055,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Tyler Higbee",
@@ -6060,8 +6940,16 @@
           "expected": null,
           "rungs": 12,
           "confidentRungs": 12
+        },
+        "any_tds": {
+          "line": 0.345,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Tyler Warren",
@@ -6306,6 +7194,22 @@
       "lockedAtKickoff": true
     },
     {
+      "name": "Xavier Smith",
+      "game": "26DEC20:DALLAR",
+      "kickoff": "26DEC20",
+      "matchup": "DALLAR",
+      "stats": {
+        "any_tds": {
+          "line": 0.13,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      },
+      "lockedAtKickoff": true
+    },
+    {
       "name": "Zachariah Branch",
       "game": "26DEC20:ATLWAS",
       "kickoff": "26DEC20",
@@ -6382,6 +7286,21 @@
       "lockedAtKickoff": true
     },
     {
+      "name": "Corey Kiner",
+      "game": "26DEC21:NEKC",
+      "kickoff": "26DEC21",
+      "matchup": "NEKC",
+      "stats": {
+        "any_tds": {
+          "line": 0.1,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
       "name": "Cyrus Allen",
       "game": "26DEC21:NEKC",
       "kickoff": "26DEC21",
@@ -6400,6 +7319,13 @@
           "expected": null,
           "rungs": 10,
           "confidentRungs": 10
+        },
+        "any_tds": {
+          "line": 0.15,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
         }
       }
     },
@@ -6410,11 +7336,18 @@
       "matchup": "NEKC",
       "stats": {
         "rec_yds": {
-          "line": 22.0,
+          "line": 22.3,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 10,
           "confidentRungs": 10
+        },
+        "any_tds": {
+          "line": 0.085,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
         }
       }
     },
@@ -6432,11 +7365,18 @@
           "confidentRungs": 6
         },
         "rec_yds": {
-          "line": 16.6,
+          "line": 16.2,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 9,
           "confidentRungs": 9
+        },
+        "any_tds": {
+          "line": 0.095,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
         }
       }
     },
@@ -6454,18 +7394,25 @@
           "confidentRungs": 5
         },
         "rec_yds": {
-          "line": 12.8,
+          "line": 12.5,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 8,
           "confidentRungs": 8
         },
         "rush_yds": {
-          "line": 11.9,
+          "line": 11.6,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 8,
           "confidentRungs": 8
+        },
+        "any_tds": {
+          "line": 0.18,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
         }
       }
     },
@@ -6476,18 +7423,25 @@
       "matchup": "NEKC",
       "stats": {
         "receptions": {
-          "line": 2.7,
+          "line": 2.6,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 7,
           "confidentRungs": 7
         },
         "rec_yds": {
-          "line": 26.9,
+          "line": 26.7,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 11,
           "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.14,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
         }
       }
     },
@@ -6505,11 +7459,33 @@
           "confidentRungs": 8
         },
         "rec_yds": {
-          "line": 42.8,
+          "line": 41.3,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 12,
           "confidentRungs": 12
+        },
+        "any_tds": {
+          "line": 0.315,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "KC Chiefs D/ST",
+      "game": "26DEC21:NEKC",
+      "kickoff": "26DEC21",
+      "matchup": "NEKC",
+      "stats": {
+        "any_tds": {
+          "line": 0.12,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
         }
       }
     },
@@ -6527,18 +7503,40 @@
           "confidentRungs": 7
         },
         "rec_yds": {
-          "line": 16.6,
+          "line": 16.7,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 9,
           "confidentRungs": 9
         },
         "rush_yds": {
-          "line": 86.9,
+          "line": 85.9,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 11,
           "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.855,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Lan Larison",
+      "game": "26DEC21:NEKC",
+      "kickoff": "26DEC21",
+      "matchup": "NEKC",
+      "stats": {
+        "any_tds": {
+          "line": 0.05,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
         }
       }
     },
@@ -6549,18 +7547,40 @@
       "matchup": "NEKC",
       "stats": {
         "receptions": {
-          "line": 2.8,
+          "line": 2.7,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 7,
           "confidentRungs": 7
         },
         "rec_yds": {
-          "line": 28.6,
+          "line": 27.6,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 11,
           "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.15,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "NE Patriots D/ST",
+      "game": "26DEC21:NEKC",
+      "kickoff": "26DEC21",
+      "matchup": "NEKC",
+      "stats": {
+        "any_tds": {
+          "line": 0.115,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
         }
       }
     },
@@ -6578,11 +7598,18 @@
           "confidentRungs": 4
         },
         "rec_yds": {
-          "line": 11.5,
+          "line": 10.6,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 7,
           "confidentRungs": 7
+        },
+        "any_tds": {
+          "line": 0.125,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
         }
       }
     },
@@ -6607,11 +7634,18 @@
           "confidentRungs": 9
         },
         "pass_tds": {
-          "line": 1.5,
+          "line": 1.4,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 4,
           "confidentRungs": 4
+        },
+        "any_tds": {
+          "line": 0.12,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
         }
       }
     },
@@ -6629,11 +7663,18 @@
           "confidentRungs": 7
         },
         "rec_yds": {
-          "line": 33.5,
+          "line": 32.5,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 12,
           "confidentRungs": 12
+        },
+        "any_tds": {
+          "line": 0.275,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
         }
       }
     },
@@ -6651,18 +7692,25 @@
           "confidentRungs": 7
         },
         "rec_yds": {
-          "line": 19.3,
+          "line": 18.6,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 8,
           "confidentRungs": 8
         },
         "rush_yds": {
-          "line": 44.3,
+          "line": 50.4,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 10,
           "confidentRungs": 10
+        },
+        "any_tds": {
+          "line": 0.395,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -6680,11 +7728,18 @@
           "confidentRungs": 7
         },
         "rec_yds": {
-          "line": 27.0,
+          "line": 27.4,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 11,
           "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.13,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
         }
       }
     },
@@ -6702,11 +7757,18 @@
           "confidentRungs": 8
         },
         "rec_yds": {
-          "line": 40.8,
+          "line": 40.7,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 12,
           "confidentRungs": 12
+        },
+        "any_tds": {
+          "line": 0.34,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -6724,11 +7786,108 @@
           "confidentRungs": 4
         },
         "rec_yds": {
-          "line": 13.9,
+          "line": 14.2,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 9,
           "confidentRungs": 9
+        },
+        "any_tds": {
+          "line": 0.135,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "HOU Texans D/ST",
+      "game": "26DEC24:HOUPHI",
+      "kickoff": "26DEC24",
+      "matchup": "HOUPHI",
+      "stats": {
+        "any_tds": {
+          "line": 0.125,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "PHI Eagles D/ST",
+      "game": "26DEC24:HOUPHI",
+      "kickoff": "26DEC24",
+      "matchup": "HOUPHI",
+      "stats": {
+        "any_tds": {
+          "line": 0.115,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "BUF Bills D/ST",
+      "game": "26DEC25:BUFDEN",
+      "kickoff": "26DEC25",
+      "matchup": "BUFDEN",
+      "stats": {
+        "any_tds": {
+          "line": 0.47,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 0
+        }
+      }
+    },
+    {
+      "name": "CHI Bears D/ST",
+      "game": "26DEC25:GBCHI",
+      "kickoff": "26DEC25",
+      "matchup": "GBCHI",
+      "stats": {
+        "any_tds": {
+          "line": 0.105,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "DEN Broncos D/ST",
+      "game": "26DEC25:BUFDEN",
+      "kickoff": "26DEC25",
+      "matchup": "BUFDEN",
+      "stats": {
+        "any_tds": {
+          "line": 0.475,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 0
+        }
+      }
+    },
+    {
+      "name": "GB Packers D/ST",
+      "game": "26DEC25:GBCHI",
+      "kickoff": "26DEC25",
+      "matchup": "GBCHI",
+      "stats": {
+        "any_tds": {
+          "line": 0.085,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
         }
       }
     }
