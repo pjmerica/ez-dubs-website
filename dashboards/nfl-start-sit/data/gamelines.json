@@ -1,10 +1,10 @@
 {
  "source": "The Odds API",
  "region": "us",
- "lastUpdated": "2026-12-25T00:55:07+00:00",
- "gameCount": 32,
- "quotaUsed": "6213",
- "quotaRemaining": "13787",
+ "lastUpdated": "2026-12-25T02:51:38+00:00",
+ "gameCount": 30,
+ "quotaUsed": "6305",
+ "quotaRemaining": "13695",
  "note": "Median spread and total across books. Implied team total = total/2 - spread/2. Used to score D/ST and K, which have no prop market.",
  "games": [
   {
@@ -28,7 +28,8 @@
      "oppImplied": 14.5
     }
    },
-   "bookCount": 12
+   "bookCount": 12,
+   "lockedAtKickoff": true
   },
   {
    "matchup": "GBCHI",
@@ -106,18 +107,18 @@
    "homeName": "Indianapolis Colts",
    "awayName": "Cincinnati Bengals",
    "kickoff": "2026-12-26T21:30:00Z",
-   "total": 53.5,
+   "total": 53.75,
    "homeSpread": 7.5,
    "teams": {
     "IND": {
-     "implied": 23.0,
+     "implied": 23.12,
      "spread": 7.5,
-     "oppImplied": 30.5
+     "oppImplied": 30.62
     },
     "CIN": {
-     "implied": 30.5,
+     "implied": 30.62,
      "spread": -7.5,
-     "oppImplied": 23.0
+     "oppImplied": 23.12
     }
    },
    "bookCount": 12
@@ -652,29 +653,6 @@
    "bookCount": 8
   },
   {
-   "matchup": "PHISF",
-   "home": "SF",
-   "away": "PHI",
-   "homeName": "San Francisco 49ers",
-   "awayName": "Philadelphia Eagles",
-   "kickoff": "2027-01-03T21:05:00Z",
-   "total": 45.5,
-   "homeSpread": -16.5,
-   "teams": {
-    "SF": {
-     "implied": 31.0,
-     "spread": -16.5,
-     "oppImplied": 14.5
-    },
-    "PHI": {
-     "implied": 14.5,
-     "spread": 16.5,
-     "oppImplied": 31.0
-    }
-   },
-   "bookCount": 8
-  },
-  {
    "matchup": "DETCHI",
    "home": "CHI",
    "away": "DET",
@@ -716,29 +694,6 @@
      "implied": 21.25,
      "spread": -3.5,
      "oppImplied": 17.75
-    }
-   },
-   "bookCount": 8
-  },
-  {
-   "matchup": "HOUGB",
-   "home": "GB",
-   "away": "HOU",
-   "homeName": "Green Bay Packers",
-   "awayName": "Houston Texans",
-   "kickoff": "2027-01-05T01:15:00Z",
-   "total": 46.5,
-   "homeSpread": -4.5,
-   "teams": {
-    "GB": {
-     "implied": 25.5,
-     "spread": -4.5,
-     "oppImplied": 21.0
-    },
-    "HOU": {
-     "implied": 21.0,
-     "spread": 4.5,
-     "oppImplied": 25.5
     }
    },
    "bookCount": 8
