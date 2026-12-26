@@ -3139,6 +3139,47 @@
   const SPREAD_LIMIT = 40;
   const SPREAD_POS = new Set(["QB", "RB", "WR", "TE"]);
   let spreadPos = "ALL", spreadBook = "", spreadNumbers = false, spreadAll = false;
+  // The headers sort, as on Vegas Projections (2026-12-26). Gap, biggest
+  // first, is where the view opens: it is what the page is for.
+  let spreadSort = { key: "gap", desc: true };
+
+  function spreadSortValue(r, key) {
+    if (key === "name") return r.name.toLowerCase();
+    if (key === "position") return r.position;
+    if (key === "game") return gameLabel(r.matchup) || "";
+    if (key === "cons") return r.cons;
+    if (key === "low") return r.low.pts;
+    if (key === "high") return r.high.pts;
+    return r.gap;
+  }
+
+  // The chosen column, then the opening order (gap, then projection), so
+  // ties keep a stable, meaningful order.
+  function sortSpreadRows(rows) {
+    const { key, desc } = spreadSort;
+    return rows.sort((a, b) => {
+      const va = spreadSortValue(a, key), vb = spreadSortValue(b, key);
+      if (va !== vb) {
+        const c = typeof va === "string" ? va.localeCompare(vb) : va - vb;
+        return desc ? -c : c;
+      }
+      return b.gap - a.gap || b.cons - a.cons;
+    });
+  }
+
+  function spreadSortBtn(key, label) {
+    const on = spreadSort.key === key;
+    return '<button type="button" class="proj-sort" data-key="' + key + '">' + label +
+      '<span class="proj-arrow" aria-hidden="true">' +
+      (on ? (spreadSort.desc ? "&#9660;" : "&#9650;") : "") + "</span></button>";
+  }
+
+  function spreadTh(key, label, cls, style) {
+    const on = spreadSort.key === key;
+    return '<th scope="col" aria-sort="' + (on ? (spreadSort.desc ? "descending" : "ascending") : "none") + '"' +
+      (cls ? ' class="' + cls + '"' : "") + (style ? ' style="' + style + '"' : "") + ">" +
+      spreadSortBtn(key, label) + "</th>";
+  }
 
   function sourceLabel(id) {
     return id === "kalshi" ? "Kalshi" : (BOOK_LABEL[id] || id);
@@ -3243,7 +3284,7 @@
         '<option value="' + escapeHtml(id) + '"' + (id === spreadBook ? " selected" : "") +
         ">" + escapeHtml(sourceLabel(id)) + "</option>").join("");
     }
-    const rows = all.filter((r) => spreadPos === "ALL" || r.position === spreadPos);
+    const rows = sortSpreadRows(all.filter((r) => spreadPos === "ALL" || r.position === spreadPos));
     if (!rows.length) {
       $out.innerHTML = '<div class="empty">No player has lines from three or more ' +
         "sources in a game that has not kicked off. Lines for the coming week " +
@@ -3262,13 +3303,18 @@
       "</span> &middot; <span" + hl(r.high) + ">" + name(r.high) + " " +
       r.high.pts.toFixed(1) + "</span>";
     let html = '<div class="table-wrap" tabindex="0"><table class="slot-table spread-table">' +
-      "<thead><tr><th>Player</th><th>Pos</th>" +
-      '<th class="game-col">Game</th>' +
-      '<th style="text-align:right">Proj</th><th style="text-align:right">Gap</th>' +
+      "<thead><tr>" + spreadTh("name", "Player") + spreadTh("position", "Pos") +
+      spreadTh("game", "Game", "game-col") +
+      spreadTh("cons", "Proj", "", "text-align:right") + spreadTh("gap", "Gap", "", "text-align:right") +
       '<th class="spread-strip">' + (spreadNumbers ? "Each source, half-PPR"
         : '<span class="spread-axis"><span>&minus;' + half + "</span><span>consensus</span>" +
           "<span>+" + half + " pts</span></span>") + "</th>" +
-      '<th class="spread-ends-h">Low &middot; High</th></tr></thead><tbody>';
+      // One header, two sorts: the lowest book's number or the highest's.
+      '<th scope="col" class="spread-ends-h" aria-sort="' +
+        (spreadSort.key === "low" || spreadSort.key === "high"
+          ? (spreadSort.desc ? "descending" : "ascending") : "none") + '">' +
+        spreadSortBtn("low", "Low") + " &middot; " + spreadSortBtn("high", "High") +
+      "</th></tr></thead><tbody>";
     for (const r of shown) {
       const strip = spreadNumbers
         ? '<div class="spread-nums">' + r.dots.map((d) =>
@@ -3341,6 +3387,17 @@
       });
       $out.addEventListener("pointerleave", () => { $tip.hidden = true; });
       $out.addEventListener("click", (e) => {
+        const b = e.target && e.target.closest ? e.target.closest(".proj-sort") : null;
+        if (b) {
+          const k = b.dataset.key;
+          // Numbers open biggest first, words A to Z; a second click flips it.
+          spreadSort = spreadSort.key === k ? { key: k, desc: !spreadSort.desc }
+            : { key: k, desc: !["name", "position", "game"].includes(k) };
+          renderSpread();
+          const again = $out.querySelector('.proj-sort[data-key="' + k + '"]');
+          if (again) again.focus();
+          return;
+        }
         const g = dotOf(e);
         if (!g) { $tip.hidden = true; return; }
         const r = g.querySelector(".sp-dot").getBoundingClientRect();
