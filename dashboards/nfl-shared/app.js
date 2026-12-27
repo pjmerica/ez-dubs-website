@@ -739,23 +739,6 @@
     };
   }
 
-  // How many players in the pool are carrying a projected fill rather than a
-  // posted line. Stated alongside the coverage count, since the two together
-  // are the honest picture of a midweek board.
-  // Counted over this week's games only (`games`, from coverageState): the
-  // pool also holds next week's early ladders, which inflated the number.
-  function projFillCount(games) {
-    try {
-      const pool = buildSitStartPoolFull();
-      let n = 0;
-      pool.forEach((p) => {
-        if (p.projFilled && (!games || games.has(shortMatchup(p.matchup)))) n++;
-      });
-      return n;
-    } catch (e) {
-      return 0;
-    }
-  }
 
 
   /* Is the prop data describing a slate that has already been played?
@@ -899,14 +882,6 @@
         : "Still waiting on: " + names + ". Players in those games are listed " +
           "under <em>No market projection</em> rather than ranked.") +
       (early ? " Waiting on " + names + "." : "") +
-      (function () {
-        const n = projFillCount(c.games);
-        if (!n) return "";
-        return " <span class=\"coverage-sub\">" + n + " player" +
-          (n === 1 ? " is" : "s are") + " ranked on a season projection " +
-          "(marked ≈) because the market priced only a touchdown for " +
-          "them: a baseline, not a price.</span>";
-      })() +
       "</div>";
   }
 
@@ -963,14 +938,10 @@
       if (!s || s.line == null) continue;
       const dec = k === "any_tds" ? 2
                 : (k.endsWith("_tds") || k === "receptions") ? 1 : 0;
-      const cls = s.lineSource === "projected" ? "src-proj"
-                : s.lineSource === "fitted" ? "src-fit"
+      const cls = s.lineSource === "fitted" ? "src-fit"
                 : s.lineSource === "books" ? "src-fanduel"
                 : s.lineSource === "dk-td" ? "src-bovada" : "src-kalshi";
-      // A projected fill carries a distinct mark so it never reads as a
-      // posted line at a glance.
-      const mark = s.lineSource === "projected" ? "≈"
-                 : s.lineSource === "fitted" ? "~" : "";
+      const mark = s.lineSource === "fitted" ? "~" : "";
       // Name each book and the number it posted, so a consensus is auditable
       // rather than a black box. Books that agree collapse to one line; the
       // interesting case is the one that disagrees.
@@ -986,10 +957,6 @@
         if (s.min !== s.max) detail += `\nspread ${s.min}–${s.max}`;
       } else if (s.lineSource === "dk-td") {
         detail = `DraftKings ${s.odds}`;
-      } else if (s.lineSource === "projected") {
-        detail = (s.projFrom || "Mike Clay") + " season projection / 17. " +
-          "No book posted this market, so this is a neutral-matchup " +
-          "baseline, not a price.";
       } else {
         detail = `${s.rungs} strikes`;
       }
@@ -1077,40 +1044,17 @@
     clearSwapCounts();
   }
 
-  /* Per-game baseline from a season projection.
+  /* A player with only a touchdown line is scored on that line alone.
    *
-   * 198 of 297 players on the week 3 board had a touchdown line and nothing
-   * else, which the tdOnly rule correctly refuses to rank -- 0.56 expected TDs
-   * is 3.4 points, and that is not a Jonathan Taylor projection. But dropping
-   * him entirely is worse than showing a floor: it emptied lineup slots while a
-   * genuine starter sat in a "no market projection" list, which is how a thin
-   * Wednesday board reads as a broken page.
-   *
-   * Mike Clay's season numbers cover 424 players, so a seventeenth of them is a
-   * defensible neutral-matchup baseline; Sleeper's RotoWire season projections
-   * (data.json, ~520 players) cover the ones his preseason PDF never listed,
-   * and the chip names which of the two it used. It is NOT a market price and is
-   * labelled as such everywhere it surfaces: no book posted it, it ignores this
-   * week's opponent, and it does not move when a book filter changes.
+   * Until 2026-12-27 his yardage and receptions were filled from a season
+   * projection (Mike Clay's, then Sleeper's RotoWire), a seventeenth of the
+   * season, so a thin midweek board did not leave lineup slots empty. The
+   * owner's rule since then is that every projection is the betting lines
+   * translated to fantasy points and nothing else, so the fill is gone: such a
+   * player is ranked on his touchdown alone, tagged "Only TD priced", and
+   * rises when a book posts his yardage. The season files are still read, for
+   * positions only (projPositionOf).
    */
-  const GAMES_IN_SEASON = 17;
-
-  // Only stats the weekly board also carries, so a filled gap is comparable to
-  // a real line rather than introducing a category nothing else prices.
-  const PROJ_FILL_STATS = ["pass_yds", "pass_tds", "rush_yds", "rec_yds",
-                           "receptions"];
-
-  function projPerGame(proj) {
-    if (!proj || !proj.stats) return null;
-    const out = {};
-    for (const k of PROJ_FILL_STATS) {
-      const v = proj.stats[k];
-      if (typeof v === "number" && isFinite(v) && v > 0) {
-        out[k] = Math.round((v / GAMES_IN_SEASON) * 10) / 10;
-      }
-    }
-    return Object.keys(out).length ? out : null;
-  }
 
   function buildSitStartPoolFull() {
     const wk = cache["weekly"], oa = cache["oddsapi"];
@@ -1164,31 +1108,7 @@
       const ko = kickoffOf.get((p.matchup || "").trim());
       if (ko && ko >= weekEnd) continue;
       const priced = Object.values(p.stats).filter((s) => s.line != null);
-      const tdOnly = priced.length === 1 && p.stats.any_tds &&
-                     p.stats.any_tds.line != null;
-
-      // Fill usage from the season projection when the market priced only a
-      // touchdown. Clay first, as it always was; data.json (Sleeper's RotoWire
-      // season projections since 2026-12-05, ~520 players) fills the players
-      // Clay's preseason PDF never listed. Until then data.json was a 40-row
-      // FantasyPros remnant and filled almost nobody.
-      let filled = false;
-      if (tdOnly) {
-        // Exact match only: a filled stat line is a number, and the loose
-        // surname key is not safe for numbers.
-        const clayGame = projPerGame(lookupProjExact(clayLut, p.name));
-        const perGame = clayGame || projPerGame(lookupProjExact(fpLut, p.name));
-        // Named on the chip's tooltip, so a fill says whose estimate it is.
-        const projFrom = clayGame ? "Mike Clay"
-          : ((cache["data"] || {}).source || "Season");
-        if (perGame) {
-          for (const [statKey, v] of Object.entries(perGame)) {
-            if (p.stats[statKey] && p.stats[statKey].line != null) continue;
-            p.stats[statKey] = { line: v, lineSource: "projected", projFrom };
-            filled = true;
-          }
-        }
-      }
+      // A touchdown line alone is scored as it stands (see above).
 
       // Exact name matches first, then Sleeper (see projPositionOf). The loose
       // initial-plus-surname key called Kyle Williams an RB (Kyren Williams's
@@ -1199,10 +1119,6 @@
         position: projPositionOf(p.name, clayLut, fpLut),
         points: weeklyPoints(p.stats, "half"),
         stats: p.stats,
-        // Still flagged as unpriced usage even once filled, so callers that
-        // want market-only numbers can still tell the difference.
-        tdOnly: tdOnly && !filled,
-        projFilled: filled,
         statCount: priced.length,
       });
     }
@@ -1348,8 +1264,7 @@
     }
     if (total != null) {
       html += '<div class="sitstart-total">Projected lineup total: ' +
-              total.toFixed(1) + " half-PPR" +
-              totalEstNote(rows.map((r) => r.p), halfPts) + "</div>";
+              total.toFixed(1) + " half-PPR</div>";
     }
     if (bench && bench.length) {
       html += '<div class="sitstart-section" role="heading" aria-level="3">Bench</div><table class="slot-table"><tbody>';
@@ -1429,7 +1344,7 @@
     const sidelined = sidelinedNames();
     for (const [key, p] of pool) {
       if (rosteredKeys.has(key)) continue;
-      if (!p.position || p.tdOnly) continue;
+      if (!p.position) continue;
       // A ruled-out free agent is no more a start than a ruled-out starter,
       // unless the books contradict the status (see marketInjury).
       if (sidelined.has(key + "|" + p.position) && !booksPricingUpcoming(p.name)) continue;
@@ -1508,9 +1423,6 @@
         matchup: p.matchup,
         points: pts,
         stats: p.stats,
-        // Carried so the row is tagged and its number marked as the lineup's
-        // are, now that its chips show the projected stats.
-        projFilled: !!p.projFilled,
         special: p.special || null,
         upgrade: gain,
         replaces: dropped.length ? dropped[0] : null,
@@ -1707,7 +1619,7 @@
       if (playerHasKickedOff(p)) { started.push(p); continue; }
       // A player whose only market is a touchdown price has no usage priced,
       // so ranking him against a fully-priced player would mislead.
-      if (p.tdOnly || p.points <= 0 || !p.position) unpriced.push(p);
+      if (p.points <= 0 || !p.position) unpriced.push(p);
       else matched.push(p);
     }
 
@@ -1881,7 +1793,7 @@
       }
 
       const p = pool.get(normPlayerName(r.name));
-      if (!p || p.tdOnly || p.points <= 0 || !p.position) {
+      if (!p || p.points <= 0 || !p.position) {
         // No line and no remaining game: treat as done even without stats,
         // which covers a player who never took a snap.
         if (!teamIsLive(r.team)) played.push({ ...r, actual: null });
@@ -1895,7 +1807,6 @@
         points: leaguePoints(p.stats, lg.scoring, r.position || p.position),
         stats: p.stats,
         injury: r.injury,
-        projFilled: p.projFilled,
         wasStarter: r.starter,
       });
     }
@@ -2004,7 +1915,7 @@
         ? "Banked " + banked.toFixed(1) + " + projected " + best.total.toFixed(1) +
           " = " + (banked + best.total).toFixed(1)
         : "Projected starters: " + best.total.toFixed(1)) +
-      " pts" + totalEstNote(best.picks, leagueScore) + "</div>";
+      " pts</div>";
 
     if (bench.length) {
       html += '<div class="sitstart-section" role="heading" aria-level="3">Bench</div>' +
@@ -2204,7 +2115,7 @@
         const inj = marketInjury(r.injury, r.name);
         if (inj && inj.sidelined) continue;
         const p = pool.get(normPlayerName(r.name));
-        if (!p || p.tdOnly || p.points <= 0 || !p.position) continue;
+        if (!p || p.points <= 0 || !p.position) continue;
         const pts = leaguePoints(p.stats, lg.scoring, r.position || p.position);
         if (pts > 0) {
           scored.push({ name: r.name, position: r.position || p.position,
@@ -2672,7 +2583,7 @@
       const label = p ? p.name : key;
       // An unpriced player is chipped in amber rather than dropped, so it is
       // visible that he was added but cannot be ranked.
-      const unpriced = p && (p.tdOnly || p.points <= 0 || !p.position);
+      const unpriced = p && (p.points <= 0 || !p.position);
       parts.push('<span class="player-tag' + (unpriced ? " unpriced" : "") +
         '" data-key="' + escapeHtml(key) + '">' + escapeHtml(label) +
         (p && p.position
@@ -3159,88 +3070,31 @@
   });
   setInterval(refreshOpenTab, 60 * 1000);
 
-  /* Flags a row whose usage is a projection, not a market price.
-   *
-   * The individual stat chips already carry an approx sign, but that is easy to
-   * miss on a row whose total looks like every other total. Justin Jefferson in
-   * week 4 is the case that prompted this: 17.6 points, and every bit of the
-   * yardage and receptions behind it came from a season estimate divided by 17.
-   * The only thing a book priced was his touchdown.
-   *
-   * The label says WHAT was priced and where the rest came from, because that
-   * is the actionable part: the market has an opinion on whether he scores and
-   * none on how much he does. It used to read just "TD ONLY", which a reader
-   * could not decode without hovering for the tooltip, and a phone has no
-   * hover (2026-10-28). Checked against the board:
-   * all 136 filled players have exactly one market stat and it is always the
-   * touchdown, so the label is literally true rather than a generalisation. The
-   * fallback covers a future case where that stops holding.
+  /* "Only TD priced": a book priced this player's touchdown and nothing else,
+   * so his number is that touchdown alone, a few points (2026-12-27; it was
+   * "Only TD priced · rest projected" while a season projection filled his
+   * yardage). Read from the lines themselves, so every table that shows a
+   * player tags him the same way. Visible text, since phones have no hover.
    */
   function projTag(p) {
-    if (!p || !p.projFilled) return "";
-    const priced = Object.keys(p.stats || {}).filter((k) => {
-      const st = p.stats[k];
-      return st && st.line != null && st.lineSource !== "projected";
-    });
-    const tdOnlyPriced = priced.length === 1 && priced[0] === "any_tds";
-    const label = tdOnlyPriced ? "Only TD priced · rest projected"
-                               : "Partly projected";
-    const why = tdOnlyPriced
-      ? "A book priced his touchdown and nothing else. The yardage and " +
-        "receptions here are a season projection divided by 17, not a market " +
-        "price -- the market has an opinion on whether he scores, none on how " +
-        "much he does."
-      : "Usage is a season projection divided by 17, not a market price: no " +
-        "book has posted this player's yardage or receptions this week.";
-    return ' <span class="proj-tag" title="' + escapeHtml(why) + '">' +
-      label + "</span>";
+    if (!p || !p.stats) return "";
+    const priced = Object.keys(p.stats).filter((k) => p.stats[k] && p.stats[k].line != null);
+    if (!(priced.length === 1 && priced[0] === "any_tds")) return "";
+    const why = "A book priced his touchdown and nothing else, so these points " +
+      "are that touchdown alone: no yards or catches are counted until a book " +
+      "posts them, which most do by Sunday.";
+    return ' <span class="proj-tag" title="' + escapeHtml(why) + '">Only TD priced</span>';
   }
 
-  /* The projection number, marked when part of it is a season estimate.
-   *
-   * The TD ONLY tag sits by the name, but the number in the Proj column looked
-   * the same as a fully priced one, and that number is what the optimizer
-   * compares (2026-10-25). A filled projection now reads "≈14.3" with a dashed
-   * underline, and its tooltip says how much of it no book priced.
-   */
   // The manual Start/Sit view is fixed at half-PPR.
   const halfPts = (stats) => weeklyPoints(stats, "half");
 
-  function pricedStats(stats) {
-    const out = {};
-    for (const [k, v] of Object.entries(stats || {})) {
-      if (v && v.line != null && v.lineSource !== "projected") out[k] = v;
-    }
-    return out;
-  }
-  // Points that come from estimated stats. `score` is the caller's own scorer:
-  // league scoring on the Sleeper tab, half-PPR on the manual one.
-  function estimatedPart(p, score) {
-    if (!p || !p.projFilled || !p.stats) return 0;
-    return Math.max(0, p.points - score(pricedStats(p.stats), p.position));
-  }
+  // A row's projected points. `score` is unused since the season-projection
+  // fill went (2026-12-27); callers still pass it.
   function ptsHtml(p, score, strong) {
-    if (!p.projFilled) {
-      return strong
-        ? '<span class="market-pts">' + p.points.toFixed(1) + "</span>"
-        : p.points.toFixed(1);
-    }
-    const est = estimatedPart(p, score);
-    const title = "Estimated in part: " + est.toFixed(1) + " of these " +
-      p.points.toFixed(1) + " points come from a season projection, because no " +
-      "book has priced his yardage or receptions this week.";
-    return '<span class="' + (strong ? "market-pts " : "") + 'pts-est" title="' +
-      escapeHtml(title) + '">&asymp;' + p.points.toFixed(1) + "</span>";
-  }
-  // " (≈18.2 of it estimated)" after a lineup total, or nothing.
-  function totalEstNote(picks, score) {
-    const est = picks.filter(Boolean)
-      .reduce((t, p) => t + estimatedPart(p, score), 0);
-    return est >= 0.05
-      ? ' <span class="total-est" title="Points in this total that come from a ' +
-        "season projection, for starters whose yardage no book has priced " +
-        'yet.">(&asymp;' + est.toFixed(1) + " of it estimated)</span>"
-      : "";
+    return strong
+      ? '<span class="market-pts">' + p.points.toFixed(1) + "</span>"
+      : p.points.toFixed(1);
   }
 
   // One phrase for a row or a list: "IR (Hamstring)" or "Questionable (Thigh)".
@@ -3342,7 +3196,7 @@
             rec = {
               name: e[0], position: pos, team: e[2],
               proj: sp ? sp.points
-                : (p && !p.tdOnly ? leaguePoints(p.stats, lg.scoring, p.position || pos) : null),
+                : (p ? leaguePoints(p.stats, lg.scoring, p.position || pos) : null),
               matchup: sp ? sp.matchup : (p ? p.matchup : null),
               stats: p ? p.stats : null,
               special: sp,
@@ -3986,14 +3840,12 @@
    * points those lines score in PPR, half PPR or standard (2026-11-17, asked for
    * as "all players by their implied Vegas lines").
    *
-   * Market lines only. buildSitStartPoolFull fills a touchdown-only player's
-   * yardage from a season projection (lineSource "projected") so Start/Sit can
-   * rank him; that fill is dropped here, because this view is what the markets
-   * imply and nothing else. Lines are the raw consensus (stat.line), not the
-   * Start/Sit book filter: this view has no book picker, and a book unticked on
-   * another tab should not quietly change it. Scored by pointsFromLines, the
-   * same function as Start/Sit and Book Spread, so a fully priced player's
-   * half-PPR number here is the one Start/Sit shows.
+   * Market lines only, as Start/Sit is since 2026-12-27 (no season-projection
+   * fill). Lines are the raw consensus (stat.line), not the Start/Sit book
+   * filter: this view has no book picker, and a book unticked on another tab
+   * should not quietly change it. Scored by pointsFromLines, the same function
+   * as Start/Sit and Book Spread, so a player's half-PPR number here is the
+   * one Start/Sit shows.
    */
   const PROJ_LIMIT = 100;
   const PROJ_POS = new Set(["QB", "RB", "WR", "TE"]);

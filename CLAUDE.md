@@ -151,11 +151,19 @@ can leave touchdowns out. Detail in NFL_REDRAFT.md.
 **`data.json` is Sleeper's (RotoWire) season projections since 2026-12-05**,
 not FantasyPros: FantasyPros now draws its table in the browser, and every
 scrape from 10-18 on came back empty, leaving a 40-row file. Same file name and
-schema, ~520 players. Start/Sit fills touchdown-only players from Clay first,
-then from it (the chip's tooltip names which), and the pool's positions now
-take exact name matches before loose ones in either file (the loose key had
-Kyle Williams at RB). 44 lined backups gained a position and three were
-corrected; 40 got a small fill they lacked.
+schema, ~520 players. Since 2026-12-27 it and Clay are read for **positions
+only** (exact name matches before loose ones in either file; the loose key had
+Kyle Williams at RB).
+
+**No season-projection fill (user, 2026-12-27).** A player whose only priced
+stat is his touchdown is scored on that touchdown alone (Kamara's 0.14 TDs:
+0.84 points, not the 5.6 the Clay/RotoWire fill gave him) and tagged "Only TD
+priced". Don't bring the fill back. What the user chose to keep (same day):
+the estimates of stats a league scores that no market prices (carries,
+completions, interceptions from the yardage lines), the defense and kicker
+models, and Book Spread's touchdown-margin scaling. Upstream's board
+(nfl-props, not on this site) still has its own marked "P" fill in its This
+Week view.
 
 **A new NFL page needs its CSP added by hand once.** The port carries only the
 `<meta http-equiv>` tags a page already has, so a new page starts without a
@@ -218,11 +226,12 @@ Two things that look like mistakes and are not:
   fail contrast on paper). Lineup player names are wrapped in `span.pname`
   (2026-10-27) so the port's phone CSS can put the name on line one and its
   tags and team on line two.
-- **The projection tag reads "Only TD priced · rest projected"** (2026-10-28,
-  AI_Agent_work `0505d27`; it was "TD ONLY"). Only players whose touchdown
-  alone is priced get a season-projection fill; a player with no line at all
-  is left out of the lineup and listed under "No market projection". The
-  homepage dek says exactly that, so keep the two in step.
+- **The projection tag reads "Only TD priced"** (2026-12-27; "Only TD priced ·
+  rest projected" from 10-28 while a season projection filled the yardage,
+  "TD ONLY" before). It marks a player scored on his touchdown line alone; a
+  player with no line at all is left out of the lineup and listed under "No
+  market projection". The homepage dek says exactly that, so keep the two in
+  step.
 
 The data **auto-refreshes** via `.github/workflows/nfl-data-pull.yml`, which
 mirrors the upstream JSON (twice daily, more Thu-Sun, hourly on Sundays as a

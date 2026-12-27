@@ -55,7 +55,7 @@ shows only its own view; the nav links them together.
 | `oddsapi.json` | multi-book props (DraftKings, FanDuel, BetMGM, Bovada, …) |
 | `gamelines.json` | spreads and totals — this is what prices kickers and defenses |
 | `sleeper_players.json` | trimmed Sleeper player map, plus injury status (sign-in replaces the statuses with Sleeper's live ones since 2026-12-09; this file is the fallback) |
-| `clay.json`, `data.json` | season projections, used to fill in unpriced players: Mike Clay's preseason PDF (424 players) first, then Sleeper's RotoWire projections (data.json, ~520 players; FantasyPros until 2026-12-05). A filled stat's tooltip names which one |
+| `clay.json`, `data.json` | season projections, read only for player positions since 2026-12-27: Mike Clay's preseason PDF (424 players) first, then Sleeper's RotoWire projections (data.json, ~520 players; FantasyPros until 2026-12-05). They used to fill in the yardage of touchdown-only players; no projection is scored now (the lines-only rule) |
 
 The other three pages point at this same directory, so the payload is stored and
 fetched once.
@@ -247,13 +247,15 @@ Worth knowing to answer questions about them:
   with the views left up (both line files missing still hides them).
 - **Vegas Projections on a phone** scrolls in its own box with the headings and
   the player column pinned (2026-12-26).
-- **An "Only TD priced · rest projected" tag** means a book priced that
-  player's touchdown and nothing else, so his yardage is a season estimate rather
-  than a market price. 136 of 465 players were in that state in week 4, so the
-  tag is common by design. It read just `TD ONLY` until 2026-10-28; that needed
-  the hover tooltip to decode, and phones have no hover. A player with no line
-  at all is not projected: he is left out of the lineup and listed under "No
-  market projection".
+- **An "Only TD priced" tag** means a book priced that player's touchdown and
+  nothing else, so his points are that touchdown alone (Alvin Kamara's 0.14
+  expected touchdowns are 0.84 points). Until 2026-12-27 a season projection
+  filled his yardage and the tag read "Only TD priced · rest projected"; the
+  user dropped the fill (projections are the lines translated to points, and
+  nothing else). 136 of 465 players were in that state in week 4, so the tag is
+  common by design, mostly early in the week before books post yardage. A
+  player with no line at all is not projected: he is left out of the lineup and
+  listed under "No market projection".
 - **An injury tag** next to a player is Sleeper's own status. When a player has no
   line at all, the page says whether an injury explains it — "IR (Hamstring)" is a
   different instruction from "no book has priced him yet".
