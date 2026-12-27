@@ -441,10 +441,27 @@ def main() -> int:
         "sources":      source_meta,
         "arbs":         arbs,
     }
+    # Nothing but the run time changed: leave the file alone (2026-12-27).
+    # generated_at is new on every run, so every run committed (26 of 30 in
+    # the week to 12-27) though the workflow says it commits only on change.
+    # The page dates the prices by each source's updated_at, not this.
+    if _same_but_time(out):
+        print(f"No change since the last pull ({len(arbs)} arbs); arbs.json left as is.")
+        return 0
     DASHBOARD_DIR.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote {len(arbs)} arbs to {OUTPUT_PATH.relative_to(REPO_ROOT)}")
     return 0
+
+
+def _same_but_time(out: dict) -> bool:
+    """True when arbs.json already holds `out` apart from generated_at."""
+    try:
+        old = json.loads(OUTPUT_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    strip = lambda d: {k: v for k, v in d.items() if k != "generated_at"}
+    return isinstance(old, dict) and strip(old) == strip(json.loads(json.dumps(out)))
 
 
 if __name__ == "__main__":

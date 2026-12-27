@@ -623,7 +623,7 @@ Three implementations of this must stay in sync:
 
 ## The prediction-market arb pipeline
 
-`.github/workflows/daily-pred-arbs-pull.yml` runs every 2 hours at :45 on odd UTC hours (since 2026-07-05; it was daily at 14:00) and on `workflow_dispatch`:
+`.github/workflows/daily-pred-arbs-pull.yml` runs hourly at :41 (since 2026-12-27: GitHub dropped most of the two-hourly runs, leaving gaps of up to nine hours; every 2 hours at :45 on odd hours from 2026-07-05, daily at 14:00 before that) and on `workflow_dispatch`. A run whose data matches the file apart from `generated_at` writes and commits nothing (until 12-27 every run committed):
 
 1. `python scripts/pull_pred_arbs.py`:
    - Fetches `https://pjmerica.github.io/pred-arbitrage/arb_data.js` and `https://pjmerica.github.io/polling-agg-2026/arb_data.js` (both are JS files of the form `const ARB = {...};`).

@@ -2,12 +2,15 @@ name: Daily Pred-Mkt Arbs Pull
 
 on:
   schedule:
-    # Every 2h at :45 on odd UTC hours (2026-07-05; was daily at 14:00).
-    # polling-agg's market refresh runs at :30 on odd hours and pred-arb's
-    # daily crons at 00:30/12:30 — :45 catches each fresh upstream within
-    # 15 minutes. Arbs decay in hours; a daily pull was mostly serving
-    # stale opportunities. Idempotent: no commit when nothing changed.
-    - cron: '45 1,3,5,7,9,11,13,15,17,19,21,23 * * *'
+    # Hourly at :41 (2026-12-27; every 2h at :45 on odd hours from
+    # 2026-07-05, daily at 14:00 before that). GitHub dropped most of the
+    # two-hourly runs: on 12-26/27 they ran 16:58, 21:04, 01:00, 07:46 and
+    # 16:37, so a fresh upstream scan could wait nine hours to reach the
+    # site. pred-arbitrage re-prices hourly at :17 (and is dropped as often),
+    # so an hourly pull at an off-peak minute catches each one it does run.
+    # Arbs decay in hours. A run that finds nothing new writes nothing and
+    # commits nothing (pull_pred_arbs.py ignores generated_at alone).
+    - cron: '41 * * * *'
   workflow_dispatch:
 
 # One run at a time per workflow. A manual dispatch landing on top of a

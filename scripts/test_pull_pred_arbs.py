@@ -1,6 +1,6 @@
 """Offline tests for scripts/pull_pred_arbs.py's failure handling.
 
-The puller runs every two hours and its output is committed straight to the
+The puller runs hourly and its output is committed straight to the
 live site, so the case that matters most is upstream being down: it must leave
 the last good arbs.json in place rather than publish an empty one. No network:
 requests.get is replaced for every test.
@@ -79,6 +79,17 @@ class PullerFailureTests(unittest.TestCase):
         with mock.patch.object(p.requests, "get", lambda *a, **k: _ok()):
             self.assertEqual(p.main(), 0)
         self.assertEqual(json.loads(self.out.read_text(encoding="utf-8"))["arbs"], [])
+
+    def test_a_second_pull_of_the_same_data_leaves_the_file_alone(self):
+        # Only generated_at would differ, and that alone made every run commit.
+        with mock.patch.object(p.requests, "get", lambda *a, **k: _ok()):
+            self.assertEqual(p.main(), 0)
+            first = self.out.read_text(encoding="utf-8")
+            later = p.datetime(2030, 1, 1, tzinfo=p.timezone.utc)
+            with mock.patch.object(p, "datetime") as dt:
+                dt.now.return_value = later
+                self.assertEqual(p.main(), 0)
+        self.assertEqual(self.out.read_text(encoding="utf-8"), first)
 
 
 class DerivedFieldTests(unittest.TestCase):

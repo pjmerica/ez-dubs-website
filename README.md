@@ -69,7 +69,7 @@ by hand; change the script or upstream. See CLAUDE.md, "Politics pages".
 
 | page | what it does |
 |---|---|
-| `dashboards/prediction-arbitrage/` | where Kalshi and Polymarket disagree, refreshed every 2 hours, priced at the asks after fees |
+| `dashboards/prediction-arbitrage/` | where Kalshi and Polymarket disagree, refreshed hourly, priced at the asks after fees |
 | `dashboards/arb-calculator/` | work out equal-payoff stakes across two markets |
 
 `arbs.json` is pulled by `scripts/pull_pred_arbs.py` from the `pred-arbitrage`
