@@ -229,7 +229,22 @@ Worth knowing to answer questions about them:
   source's touchdown numbers are divided by its median ratio to the consensus
   over the week's players (`tdMargins`, 20 players minimum), and a "Leave out
   touchdowns" box ranks on the other stats alone. On phones each row is two
-  lines, with the strip the full width (dots about 24px to tap).
+  lines, with the strip the full width (dots about 24px to tap). Kalshi's
+  passing-TD and receptions lines are ladder medians; the books' are expected
+  counts, so Kalshi's dot uses its expected count where it gives one and
+  otherwise takes the consensus for that stat (2026-12-27). The median sat
+  9-12% low and made Kalshi the low end of most rows.
+- **A starter whose game has kicked off holds his slot, played or not**
+  (2026-12-27), as Sleeper locks it. The game lines drop a finished game, so
+  a teammate with Sleeper stats is what says the team has played
+  (`teamKickedOff`); a team on bye has none of the signs and its starter's
+  slot stays open. An IR starter whose team had played used to leave his slot
+  "open" and the page offered a swap into it.
+- **What failed to load is said, not hidden** (2026-12-27). Sleeper down reads
+  "could not be reached", not "no such user"; a league whose rosters or
+  matchups failed is named; one missing line file, the game lines or the
+  player list gets the page's one `.load-error` notice naming what is missing,
+  with the views left up (both line files missing still hides them).
 - **Vegas Projections on a phone** scrolls in its own box with the headings and
   the player column pinned (2026-12-26).
 - **An "Only TD priced · rest projected" tag** means a book priced that

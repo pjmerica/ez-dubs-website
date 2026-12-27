@@ -40,6 +40,8 @@
   // loadSleeperPlayed fills it; every reader guards on that.
   let sleeperPlayed = null;
   let sleeperPlayedKey = null;
+  // True when Sleeper's stats for the week could not be read (2026-12-27).
+  let sleeperPlayedFailed = false;
 
   // Which league each tab is currently showing.
   let sleeperLeagueIdx = 0;
@@ -834,6 +836,24 @@
       // call played.
       leftover: all.filter((g) => !g.over).reduce((n, g) => n + g.rows, 0),
     };
+  }
+
+  // When the newest line file was written, for the pages' meta lines. Vegas
+  // Projections showed it; Start/Sit and Book Spread did not (2026-12-27).
+  function linesAsOf() {
+    const asOf = [cache["oddsapi"], cache["weekly"]]
+      .map((f) => Date.parse((f && f.lastUpdated) || "")).filter(isFinite);
+    return asOf.length ? new Date(Math.max(...asOf)).toLocaleString("en-US",
+      { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "";
+  }
+
+  // Sleeper's stats for the week did not load: say what that leaves unknown.
+  function statsFailedBanner() {
+    if (!sleeperPlayedFailed) return "";
+    return '<div class="coverage-note"><strong>Sleeper\'s results for this week ' +
+      "could not be loaded.</strong> Points already scored are not shown, and a " +
+      "player whose game was earlier in the week may still be listed as to play. " +
+      "Reload to try again.</div>";
   }
 
   function staleWeekBanner() {
@@ -1717,7 +1737,8 @@
         lg.teams + " teams · " +
         (lg.scoring.rec === 1 ? "full PPR" : lg.scoring.rec === 0.5 ? "half PPR"
           : lg.scoring.rec ? lg.scoring.rec + " PPR" : "standard") +
-        (lg.scoring.bonusRecTe ? " · +" + lg.scoring.bonusRecTe + " TE" : "");
+        (lg.scoring.bonusRecTe ? " · +" + lg.scoring.bonusRecTe + " TE" : "") +
+        (linesAsOf() ? " · lines as of " + linesAsOf() : "");
     }
 
     // Teams still on this week's board. Kalshi purges a game once it kicks off,
@@ -1864,7 +1885,7 @@
     const bench = scored.filter((p) => !startingNames.has(p.name))
       .sort((a, b) => b.points - a.points);
 
-    let html = staleWeekBanner() + coverageBanner() +
+    let html = staleWeekBanner() + coverageBanner() + statsFailedBanner() +
       '<div class="league-scoring">' +
       // Same labels as the slot badges below; raw, the summary read "WRRB_FLEX".
       escapeHtml(slots.map(slotLabel).join(" / ")) + "</div>";
@@ -2258,9 +2279,20 @@
 
   async function sleeperJson(path) {
     const res = await fetch(SLEEPER_API + path);
-    if (!res.ok) throw new Error("HTTP " + res.status);
+    if (!res.ok) {
+      const err = new Error("HTTP " + res.status);
+      err.status = res.status;
+      throw err;
+    }
     return res.json();
   }
+
+  // Sleeper itself failing, as opposed to answering "no". A 404 is an answer;
+  // anything else (a network error, a 5xx, a timeout) says nothing about the
+  // username or the league, and was reported as if it did (2026-12-27).
+  const SLEEPER_DOWN_HTML = "Sleeper could not be reached just now, so your " +
+    "leagues could not be loaded. That is Sleeper or the connection, not your " +
+    "username: try again in a minute.";
 
   /* Sign-in lives on two tabs.
    *
@@ -2348,11 +2380,15 @@
           stats: v,
         });
       }
+      sleeperPlayedFailed = false;
     } catch (e) {
       // Not fatal: without it the lineup just cannot mark played slots. A
       // failed re-read keeps the flags this week already had.
       console.warn("Sleeper stats unavailable", e);
       if (sleeperPlayed && sleeperPlayedKey === key) return sleeperPlayed;
+      // With none to keep, say so on the page: an empty map reads as "nobody
+      // has played", and players from earlier games looked still to play.
+      sleeperPlayedFailed = true;
     }
     sleeperPlayed = next;
     sleeperPlayedKey = key;
@@ -2411,10 +2447,20 @@
       try {
         user = await sleeperJson("/user/" + encodeURIComponent(name));
       } catch (e) {
-        user = null;
+        if (stale()) return;
+        if (e && e.status === 404) user = null;
+        else {
+          dropSleeperAccount(SLEEPER_DOWN_HTML, "Sleeper could not be reached. Try again.");
+          return;
+        }
       }
       if (stale()) return;
       if (!user || !user.user_id) {
+        // Forget a remembered name Sleeper says does not exist: the home page
+        // saves it before checking, and it was retried on every visit.
+        try {
+          if (localStorage.getItem(SLEEPER_LS_KEY) === name) localStorage.removeItem(SLEEPER_LS_KEY);
+        } catch (e) { /* private mode */ }
         dropSleeperAccount("No Sleeper account found for " +
           '<span class="unmatched">' + escapeHtml(name) + "</span>. " +
           "Usernames are case-insensitive but must match exactly otherwise: " +
@@ -2442,10 +2488,20 @@
       // a single league failing should not lose the others.
       const rosterSets = await Promise.all(leagues.map((lg) =>
         sleeperJson("/league/" + lg.league_id + "/rosters").catch(() => null)));
-      await mapReady;
+      try { await mapReady; }
+      catch (e) {
+        // The site's own copy of the player list, not Sleeper, failed.
+        if (!stale()) dropSleeperAccount("The player list could not be loaded, so " +
+          "your rosters cannot be read. Refresh the page to try again.",
+          "The player list did not load. Refresh to try again.");
+        return;
+      }
       if (stale()) return;
       const pmap = (cache["sleeperPlayers"] || {}).players || {};
 
+      // A league whose rosters did not load is named, not dropped: it used to
+      // vanish, or the page said the user owned no roster (2026-12-27).
+      const failedLeagues = leagues.filter((lg, i) => !Array.isArray(rosterSets[i]));
       leagues.forEach((lg, i) => {
         const rosters = rosterSets[i];
         if (!Array.isArray(rosters)) return;
@@ -2511,6 +2567,10 @@
         });
       });
 
+      if (!built.length && failedLeagues.length) {
+        dropSleeperAccount(SLEEPER_DOWN_HTML, "Sleeper did not return the rosters. Try again.");
+        return;
+      }
       if (!built.length) {
         dropSleeperAccount(escapeHtml(user.display_name || name) + " is in " +
           leagues.length + " " + escapeHtml(season) + " NFL league" +
@@ -2531,7 +2591,9 @@
       try { localStorage.setItem(SLEEPER_LS_KEY, name); } catch (e) { /* private mode */ }
       syncSleeperForms();
       sleeperStatusBase = "Signed in as " + (user.display_name || name) +
-        " · " + built.length + " league" + (built.length === 1 ? "" : "s");
+        " · " + built.length + " league" + (built.length === 1 ? "" : "s") +
+        (failedLeagues.length ? " · Sleeper did not return " +
+          failedLeagues.map((lg) => lg.name).join(", ") + "; reload to try again" : "");
       sleeperStatus(sleeperStatusBase + injurySourceNote());
       renderSleeperChips();
       renderSleeper();
@@ -2544,7 +2606,10 @@
         loadRootingData().then(renderRooting);
       }
     } catch (e) {
-      if (!stale()) sleeperStatus("Sleeper request failed: " + (e && e.message ? e.message : e), true);
+      if (!stale()) {
+        console.warn("Sleeper sign-in failed", e);
+        dropSleeperAccount(SLEEPER_DOWN_HTML, "Sleeper could not be reached. Try again.");
+      }
     } finally {
       // A newer sign-in owns the flag now; a sign-out has already cleared it.
       if (!stale()) sleeperBusy = false;
@@ -3201,7 +3266,10 @@
           // Nor can a starter Sleeper lists as ruled out (IR, Out, ...): he
           // will not score, so he is nothing to watch, and he was being counted
           // among the players who "can still move that number" (2026-10-25).
-          if (e.length > 3 && INJURY_SIDELINED.has(e[3])) continue;
+          // Unless enough books priced him (marketInjury): Start/Sit starts
+          // such a player, so this list must not drop him (2026-12-27).
+          const inj = marketInjury(injuryFor(pid), e[0]);
+          if (inj && inj.sidelined) continue;
           const key = String(pid);
           let rec = tally.get(key);
           if (!rec) {
@@ -3342,8 +3410,13 @@
       return;
     }
     const agg = aggregateRooting();
+    const failedMatchups = sleeperLive.leagues.filter((lg) =>
+      cache["matchups"] && cache["matchups"][lg.leagueId] === null);
     if (!agg || !agg.matchups.length) {
-      $out.innerHTML = '<div class="empty">No matchups found for this week.</div>';
+      $out.innerHTML = failedMatchups.length
+        ? '<div class="verdict">Sleeper did not return this week\'s matchups, so there ' +
+          "is nothing to root for yet. Try again in a minute.</div>"
+        : '<div class="empty">No matchups found for this week.</div>';
       return;
     }
 
@@ -3355,7 +3428,11 @@
 
     // Scoreboard strip: every matchup at a glance, so the lists below have
     // context without needing a league picker.
-    let html = "";
+    let html = statsFailedBanner() + (failedMatchups.length
+      ? '<div class="coverage-note">Sleeper did not return this week\'s matchups for ' +
+        escapeHtml(failedMatchups.map((lg) => lg.name).join(", ")) +
+        ", so the totals below leave " + (failedMatchups.length === 1 ? "it" : "them") +
+        " out. Reload to try again.</div>" : "");
 
     // One combined position across every matchup. Listing each league would
     // put the arithmetic back on you, which is what the aggregate exists to
@@ -3514,11 +3591,16 @@
       }
       // Kalshi's passing-TD and receptions lines are ladder medians; the books'
       // are expected counts (fetch_oddsapi_weekly_props.py, 2026-11-05), so use
-      // the ladder's expectation where Kalshi gives one.
+      // the ladder's expectation where Kalshi gives one. Where it gives none
+      // (146 of 163 such lines in week 16), the stat is left to the consensus,
+      // as for a stat Kalshi did not price: a median sits ~9-12% under an
+      // expected count, so Kalshi was the low dot in 23 of the top 40 rows and
+      // the gap measured that rather than any disagreement (2026-12-27).
       for (const [k, v] of Object.entries((w && w.stats) || {})) {
         if (!v || v.line == null) continue;
-        const cnt = (k === "pass_tds" || k === "receptions") && v.expected != null;
-        take("kalshi", k, cnt ? v.expected : v.line);
+        const isCount = k === "pass_tds" || k === "receptions";
+        if (isCount && v.expected == null) continue;
+        take("kalshi", k, isCount ? v.expected : v.line);
       }
       if (src.size < 3) continue;
       found.push({ pp, consensus, src });
@@ -3618,9 +3700,10 @@
     }
     const rows = sortSpreadRows(all.filter((r) => spreadPos === "ALL" || r.position === spreadPos));
     if (!rows.length) {
-      $out.innerHTML = '<div class="empty">No player has lines from three or more ' +
-        "sources in a game that has not kicked off. Lines for the coming week " +
-        "usually post by Thursday.</div>";
+      $out.innerHTML = '<div class="empty">' + (!cache["oddsapi"]
+        ? "The sportsbooks' lines did not load, so there is nothing to compare."
+        : "No player has lines from three or more sources in a game that has not " +
+          "kicked off. Lines for the coming week usually post by Thursday.") + "</div>";
       return;
     }
     const shown = spreadAll ? rows : rows.slice(0, SPREAD_LIMIT);
@@ -3634,7 +3717,9 @@
     const ends = (r) => "<span" + hl(r.low) + ">" + name(r.low) + " " + r.low.pts.toFixed(1) +
       "</span> &middot; <span" + hl(r.high) + ">" + name(r.high) + " " +
       r.high.pts.toFixed(1) + "</span>";
-    let html = '<div class="table-wrap" tabindex="0"><table class="slot-table spread-table">' +
+    const when = linesAsOf();
+    let html = (when ? '<p class="weekly-meta">Lines as of ' + escapeHtml(when) + "</p>" : "") +
+      '<div class="table-wrap" tabindex="0"><table class="slot-table spread-table">' +
       "<thead><tr>" + spreadTh("name", "Player") + spreadTh("position", "Pos") +
       spreadTh("game", "Game", "game-col") +
       spreadTh("cons", "Proj", "", "text-align:right") + spreadTh("gap", "Gap", "", "text-align:right") +
@@ -3685,8 +3770,9 @@
     await loadData();
     // Sleeper's positions for players no projection lists (projPositionOf);
     // without the map those were skipped here (2026-12-09).
-    try { await loadPlayerMap(false); }
-    catch (e) { /* positions fall back to the projections */ }
+    try { await loadPlayerMap(false); playerMapFailed = false; }
+    catch (e) { playerMapFailed = true; /* positions fall back to the projections */ }
+    updateLoadNotice();
     renderSpread();
   }
 
@@ -3914,7 +4000,9 @@
       // kicked off, and early in the week most players have only a TD line.
       const live = all.filter((r) => projStarted || !r.started);
       const msg = !all.length
-        ? "No player has a line yet. Lines for the coming week usually post by Thursday."
+        ? (!cache["oddsapi"] || !cache["weekly"]
+          ? "No line loaded. Refresh the page to try again."
+          : "No player has a line yet. Lines for the coming week usually post by Thursday.")
         : !live.length
           ? "Every game with a line has kicked off. Tick “Include games that have kicked off” to see their closing lines."
           : !live.some((r) => projTdOnly || !r.tdOnly)
@@ -3938,10 +4026,7 @@
     });
     const shown = projAll ? rows : rows.slice(0, PROJ_LIMIT);
 
-    const asOf = [cache["oddsapi"], cache["weekly"]]
-      .map((f) => Date.parse((f && f.lastUpdated) || "")).filter(isFinite);
-    const when = asOf.length ? new Date(Math.max(...asOf)).toLocaleString("en-US",
-      { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "";
+    const when = linesAsOf();
     let html = '<p class="weekly-meta proj-meta">' +
       (rows.length > shown.length ? "Top " + shown.length + " of " : "") + rows.length +
       " player" + (rows.length === 1 ? "" : "s") + " &middot; " + PROJ_FMT_LABEL[projFmt] +
@@ -3988,8 +4073,9 @@
     // here as well as at sign-in, since this view needs no sign-in; without it
     // the view still works, a little shorter.
     // No live statuses: this view reads positions only.
-    try { await loadPlayerMap(false); }
-    catch (e) { /* positions fall back to the projections */ }
+    try { await loadPlayerMap(false); playerMapFailed = false; }
+    catch (e) { playerMapFailed = true; /* positions fall back to the projections */ }
+    updateLoadNotice();
     renderProj();
   }
 
@@ -4055,6 +4141,45 @@
     renderRooting();
   }
 
+  // The one notice for data that did not load. Both line files missing hides
+  // the views (nothing can be projected); one missing, or the game lines or
+  // Sleeper's player list, leaves them up and says what is absent. A missing
+  // sportsbook file used to leave a Kalshi-only board that still called
+  // itself the books' consensus, with no word of it (2026-12-27).
+  let playerMapFailed = false;
+  function updateLoadNotice() {
+    const noWeekly = !cache["weekly"], noOdds = !cache["oddsapi"];
+    const unpriced = noWeekly && noOdds;
+    document.body.classList.toggle("lines-unloaded", unpriced);
+    const parts = [];
+    if (!unpriced) {
+      if (noOdds) parts.push("the sportsbooks' lines, so every number below is Kalshi's alone");
+      if (noWeekly) parts.push("Kalshi's lines, so every number below is the sportsbooks' alone");
+      if (!cache["gamelines"]) parts.push("the game lines, so kickers and defenses cannot be scored and game times come from the books");
+      if (playerMapFailed) parts.push("Sleeper's player list, so players whose position only it knows are left out");
+    }
+    let $err = document.getElementById("data-load-error");
+    if (!unpriced && !parts.length) { if ($err) $err.remove(); return; }
+    if (!$err) {
+      $err = document.createElement("p");
+      $err.id = "data-load-error";
+      $err.className = "callout callout-error load-error";
+      $err.setAttribute("role", "alert");
+      const $main = document.querySelector("main");
+      if ($main) $main.insertBefore($err, $main.firstChild);
+    }
+    $err.textContent = "";
+    const $lead = document.createElement("strong");
+    if (unpriced) {
+      $lead.textContent = "This week's betting lines could not be loaded.";
+      $err.append($lead, " Nothing on this page can be projected without them. " +
+        "Refresh the page to try again.");
+    } else {
+      $lead.textContent = "Part of this week's data could not be loaded:";
+      $err.append($lead, " " + parts.join("; ") + ". Refresh the page to try again.");
+    }
+  }
+
   async function loadData() {
     // In parallel: they are independent, and one after another cost five
     // round trips before anything could render.
@@ -4076,23 +4201,7 @@
     // was wrong on Book Spread and Vegas Projections) and uses the site's one
     // notice style, .load-error. The views are hidden behind it, so an empty
     // state ("lines usually post by Thursday") does not contradict it.
-    const unpriced = !cache["weekly"] && !cache["oddsapi"];
-    document.body.classList.toggle("lines-unloaded", unpriced);
-    let $err = document.getElementById("data-load-error");
-    if (unpriced && !$err) {
-      $err = document.createElement("p");
-      $err.id = "data-load-error";
-      $err.className = "callout callout-error load-error";
-      $err.setAttribute("role", "alert");
-      const $lead = document.createElement("strong");
-      $lead.textContent = "This week's betting lines could not be loaded.";
-      $err.append($lead, " Nothing on this page can be projected without them. " +
-        "Refresh the page to try again.");
-      const $main = document.querySelector("main");
-      if ($main) $main.insertBefore($err, $main.firstChild);
-    } else if (!unpriced && $err) {
-      $err.remove();
-    }
+    updateLoadNotice();
     const wk = cache["weekly"];
     const $wk = document.getElementById("week-label");
     if ($wk && wk) {
