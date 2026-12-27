@@ -3552,16 +3552,19 @@
     if (matchups.length > 1) {
       html += '<div class="table-wrap" tabindex="0"><table class="slot-table root-scores">' +
         "<caption class=\"sr-only\">Each matchup this week</caption><thead><tr>" +
-        '<th>League</th><th>Opponent</th><th style="text-align:right">You</th>' +
+        '<th>League</th><th class="opp-col">Opponent</th><th style="text-align:right">You</th>' +
         '<th style="text-align:right">Them</th><th style="text-align:right">Net</th>' +
         "</tr></thead><tbody>" +
         matchups.map((m) => {
           const d = m.myScore - m.oppScore;
-          return "<tr><td>" + escapeHtml(m.league) +
-            (m.bestBall ? ' <span class="c-dim" title="Sleeper sets a best-ball lineup ' +
-              'from the results once the week is over; until then this is the best ' +
-              'lineup of the points scored so far">(best ball: best lineup so far)</span>' : "") +
-            "</td><td>" + escapeHtml(m.oppName) +
+          // On a phone the opponent moves under the league name, so You,
+          // Them and Net fit on screen (they were a sideways swipe away).
+          return '<tr><td class="root-league">' + escapeHtml(m.league) +
+            (m.bestBall ? '<span class="root-sub c-dim" title="Sleeper sets a best-ball ' +
+              'lineup from the results once the week is over; until then this is the ' +
+              'best lineup of the points scored so far">best ball: best lineup so far</span>' : "") +
+            '<span class="root-sub root-opp c-dim">vs ' + escapeHtml(m.oppName) + "</span>" +
+            '</td><td class="opp-col">' + escapeHtml(m.oppName) +
             '</td><td style="text-align:right">' + m.myScore.toFixed(1) +
             '</td><td style="text-align:right">' + m.oppScore.toFixed(1) +
             '</td><td style="text-align:right"' + (d < 0 ? ' class="neg"' : "") + ">" +

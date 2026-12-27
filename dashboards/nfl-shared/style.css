@@ -1239,6 +1239,18 @@ th.pj-num .proj-sort, .proj-sort.num { flex-direction: row-reverse; }
 /* One line per matchup under the combined total. */
 .root-scores { margin: 4px 0 14px; }
 .root-scores td.neg { color: #b3261e; font-weight: 700; }
+/* The league name wraps (the slot badge's nowrap first cell does not apply),
+   with any note under it. On a phone the opponent joins it there and his
+   column goes, so You, Them and Net fit on screen (2026-12-27). */
+.slot-table.root-scores th:first-child,
+.slot-table.root-scores td.root-league { white-space: normal; width: auto; }
+.root-sub { display: block; font-size: 12px; }
+.root-scores .root-opp { display: none; }
+@media (max-width: 600px) {
+  .root-scores .opp-col { display: none; }
+  .root-scores .root-opp { display: block; }
+  .root-scores th, .root-scores td { padding: 8px 6px; }
+}
 /* Visible to screen readers only. */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
