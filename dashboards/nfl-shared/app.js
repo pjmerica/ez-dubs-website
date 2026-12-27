@@ -3518,11 +3518,21 @@
     const agg = aggregateRooting();
     const failedMatchups = sleeperLive.leagues.filter((lg) =>
       cache["matchups"] && cache["matchups"][lg.leagueId] === null);
+    // Leagues Sleeper answered for but where this team has no opponent this
+    // week: out of the fantasy playoffs, on a playoff bye, or past the last
+    // fantasy week. They used to drop out of the totals without a word, which
+    // in playoff week looks like a league gone missing (2026-12-27).
+    const idle = sleeperLive.leagues.filter((lg) =>
+      cache["matchups"] && cache["matchups"][lg.leagueId] && !matchupFor(lg));
+    const idleWhy = ": out of the playoffs, on a playoff bye, or past the league's last week.";
     if (!agg || !agg.matchups.length) {
       $out.innerHTML = failedMatchups.length
         ? '<div class="verdict">Sleeper did not return this week\'s matchups, so there ' +
           "is nothing to root for yet. Try again in a minute.</div>"
-        : '<div class="empty">No matchups found for this week.</div>';
+        : idle.length
+          ? '<div class="empty">None of your teams has a matchup this week (' +
+            escapeHtml(idle.map((lg) => lg.name).join(", ")) + ")" + idleWhy + "</div>"
+          : '<div class="empty">No matchups found for this week.</div>';
       return;
     }
 
@@ -3536,7 +3546,11 @@
       ? '<div class="coverage-note">Sleeper did not return this week\'s matchups for ' +
         escapeHtml(failedMatchups.map((lg) => lg.name).join(", ")) +
         ", so the totals below leave " + (failedMatchups.length === 1 ? "it" : "them") +
-        " out. Reload to try again.</div>" : "");
+        " out. Reload to try again.</div>" : "") +
+      (idle.length
+        ? '<div class="coverage-note">No matchup this week in ' +
+          escapeHtml(idle.map((lg) => lg.name).join(", ")) + idleWhy + "</div>"
+        : "");
 
     // One combined position across every matchup. Listing each league would
     // put the arithmetic back on you, which is what the aggregate exists to
