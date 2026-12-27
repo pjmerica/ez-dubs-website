@@ -1267,7 +1267,7 @@
               total.toFixed(1) + " half-PPR</div>";
     }
     if (bench && bench.length) {
-      html += '<div class="sitstart-section" role="heading" aria-level="3">Bench</div><table class="slot-table"><tbody>';
+      html += '<div class="sitstart-section" role="heading" aria-level="2">Bench</div><table class="slot-table"><tbody>';
       for (const p of bench) {
         html += '<tr class="bench-row"><td class="player-name">' +
           '<span class="pname">' + escapeHtml(p.name) + '</span>' + projTag(p) + gameSub(gameLabel(p.matchup) || "-") + "</td>" +
@@ -1280,7 +1280,7 @@
       html += "</tbody></table>";
     }
     if (unpriced && unpriced.length) {
-      html += '<div class="sitstart-section" role="heading" aria-level="3">No usage priced</div>' +
+      html += '<div class="sitstart-section" role="heading" aria-level="2">No usage priced</div>' +
         '<div class="verdict" style="font-size:13px">' +
         escapeHtml(unpriced.map((p) => p.name).join(", ")) +
         '<br /><span class="c-dim">A book pricing a touchdown but no ' +
@@ -1292,7 +1292,7 @@
       // ranking them as a start is advice nobody can act on. The projection is
       // still shown: it is what the market had before kickoff, which is useful
       // for reading the result, it is just not a decision any more.
-      html += '<div class="sitstart-section" role="heading" aria-level="3">Game already under way</div>' +
+      html += '<div class="sitstart-section" role="heading" aria-level="2">Game already under way</div>' +
         '<div class="verdict" style="font-size:13px">' +
         started.map((p) => escapeHtml(p.name) +
           '<span class="c-dim"> (' +
@@ -1304,7 +1304,7 @@
         "before the game began.</span></div>";
     }
     if (unmatched && unmatched.length) {
-      html += '<div class="sitstart-section" role="heading" aria-level="3">Not recognised</div>' +
+      html += '<div class="sitstart-section" role="heading" aria-level="2">Not recognised</div>' +
         '<div class="verdict" style="font-size:13px"><span class="unmatched">' +
         escapeHtml(unmatched.join(", ")) + "</span></div>";
     }
@@ -1451,14 +1451,14 @@
   function freeAgentTable(fas, lg) {
     const gains = fas.slice(0, 12);
     if (!gains.length) {
-      return '<div class="sitstart-section" role="heading" aria-level="3">Free agents</div>' +
+      return '<div class="sitstart-section" role="heading" aria-level="2">Free agents</div>' +
         '<div class="verdict c-dim" style="font-size:13px">' +
         "No free agent would add a point or more to your lineup this week " +
         "(two for a kicker, whose projections are the least reliable)." +
         (fas.length ? " (" + fas.length + " unrostered players do have lines.)" : "") +
         "</div>";
     }
-    let html = '<div class="sitstart-section" role="heading" aria-level="3">Best available: ranked by ' +
+    let html = '<div class="sitstart-section" role="heading" aria-level="2">Best available: ranked by ' +
       "how much they would add to your optimal lineup</div>" +
       '<div class="table-wrap" tabindex="0"><table class="slot-table"><thead><tr>' +
       "<th>Player</th><th>Pos</th><th class=\"game-col\">Game</th>" +
@@ -1966,7 +1966,7 @@
       " pts</div>";
 
     if (bench.length) {
-      html += '<div class="sitstart-section" role="heading" aria-level="3">Bench</div>' +
+      html += '<div class="sitstart-section" role="heading" aria-level="2">Bench</div>' +
         '<div class="table-wrap" tabindex="0"><table class="slot-table"><tbody>';
       for (const p of bench) {
         const swap = p.wasStarter && !lg.bestBall
@@ -1988,7 +1988,7 @@
 
     if (played.length) {
       const anyPlaying = played.some((r) => gameStatusOf(r) === "in_game");
-      html += '<div class="sitstart-section" role="heading" aria-level="3">' +
+      html += '<div class="sitstart-section" role="heading" aria-level="2">' +
         (anyPlaying ? "Played or playing this week" : "Already played this week") + "</div>" +
         '<div class="verdict" style="font-size:13px">' +
         escapeHtml(played.map((r) => r.name + " (" + (r.position || "?") +
@@ -2017,7 +2017,7 @@
         r.name + " (" + (r.position || "?") + (r.team ? ", " + r.team : "") + ")";
 
       if (hurt.length) {
-        html += '<div class="sitstart-section" role="heading" aria-level="3">Injured: left out of the ' +
+        html += '<div class="sitstart-section" role="heading" aria-level="2">Injured: left out of the ' +
           "lineup (" + hurt.length + ")</div>" +
           '<div class="verdict" style="font-size:13px">' +
           hurt.map((r) =>
@@ -2035,7 +2035,7 @@
       }
 
       if (quiet.length) {
-        html += '<div class="sitstart-section" role="heading" aria-level="3">No market projection (' +
+        html += '<div class="sitstart-section" role="heading" aria-level="2">No market projection (' +
           quiet.length + ")</div>" +
           '<div class="verdict" style="font-size:13px">' +
           escapeHtml(quiet.map(nameOf).join(", ")) +
@@ -2049,7 +2049,7 @@
     }
     const teamless = unresolved.filter((r) => r.noTeam);
     if (teamless.length) {
-      html += '<div class="sitstart-section" role="heading" aria-level="3">Not on an NFL roster (' +
+      html += '<div class="sitstart-section" role="heading" aria-level="2">Not on an NFL roster (' +
         teamless.length + ")</div>" +
         '<div class="verdict c-dim" style="font-size:13px">' +
         escapeHtml(teamless.map((r) => r.name).join(", ")) +
@@ -2058,7 +2058,7 @@
     }
     const unknownIds = unresolved.filter((r) => !r.noTeam);
     if (unknownIds.length) {
-      html += '<div class="sitstart-section" role="heading" aria-level="3">Not recognised (' +
+      html += '<div class="sitstart-section" role="heading" aria-level="2">Not recognised (' +
         unknownIds.length + ")</div>" +
         '<div class="verdict c-dim" style="font-size:13px">' +
         escapeHtml(unknownIds.map((r) => r.name).join(", ")) +
@@ -2067,7 +2067,7 @@
         "recent signing; the list refreshes with the rest of the data.</div>";
     }
     if (noMarket.length) {
-      html += '<div class="sitstart-section" role="heading" aria-level="3">No game line</div>' +
+      html += '<div class="sitstart-section" role="heading" aria-level="2">No game line</div>' +
         '<div class="verdict c-dim" style="font-size:13px">' +
         escapeHtml(noMarket.map((r) => r.name + " (" + (r.position || "?") + ")").join(", ")) +
         "<br />Kickers and defenses are scored from the spread and total; " +
@@ -3456,10 +3456,10 @@
 
   function rootingList(title, rows, forMe, multi) {
     if (!rows.length) {
-      return '<div class="sitstart-section" role="heading" aria-level="3">' + escapeHtml(title) + "</div>" +
+      return '<div class="sitstart-section" role="heading" aria-level="2">' + escapeHtml(title) + "</div>" +
         '<div class="verdict c-dim" style="font-size:13px">Nobody.</div>';
     }
-    let html = '<div class="sitstart-section" role="heading" aria-level="3">' + escapeHtml(title) + "</div>" +
+    let html = '<div class="sitstart-section" role="heading" aria-level="2">' + escapeHtml(title) + "</div>" +
       '<div class="table-wrap" tabindex="0"><table class="slot-table root-table"><thead><tr>' +
       "<th>Player</th><th>Pos</th><th class=\"col-game\">Game</th>" +
       // Spelled out (2026-12-27): "Exp" and "Sw" meant nothing on sight.
@@ -3582,7 +3582,7 @@
       "</div></div>";
 
     if (conflicted.length) {
-      html += '<div class="sitstart-section" role="heading" aria-level="3">Cancels out</div>' +
+      html += '<div class="sitstart-section" role="heading" aria-level="2">Cancels out</div>' +
         '<div class="verdict c-dim" style="font-size:13px">' +
         conflicted.map((r) => escapeHtml(r.name) + " (" + r.for.length +
           " for, " + r.against.length + " against)").join("; ") +
