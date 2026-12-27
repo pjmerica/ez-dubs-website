@@ -1,36 +1,12 @@
 {
  "source": "The Odds API",
  "region": "us",
- "lastUpdated": "2026-12-27T00:40:04+00:00",
- "gameCount": 26,
- "quotaUsed": "7265",
- "quotaRemaining": "12735",
+ "lastUpdated": "2026-12-27T12:20:31+00:00",
+ "gameCount": 27,
+ "quotaUsed": "7327",
+ "quotaRemaining": "12673",
  "note": "Median spread and total across books. Implied team total = total/2 - spread/2. Used to score D/ST and K, which have no prop market.",
  "games": [
-  {
-   "matchup": "CININD",
-   "home": "IND",
-   "away": "CIN",
-   "homeName": "Indianapolis Colts",
-   "awayName": "Cincinnati Bengals",
-   "kickoff": "2026-12-26T21:30:00Z",
-   "total": 53.5,
-   "homeSpread": 9.5,
-   "teams": {
-    "IND": {
-     "implied": 22.0,
-     "spread": 9.5,
-     "oppImplied": 31.5
-    },
-    "CIN": {
-     "implied": 31.5,
-     "spread": -9.5,
-     "oppImplied": 22.0
-    }
-   },
-   "bookCount": 12,
-   "lockedAtKickoff": true
-  },
   {
    "matchup": "WASMIN",
    "home": "MIN",
@@ -52,7 +28,8 @@
      "oppImplied": 24.38
     }
    },
-   "bookCount": 12
+   "bookCount": 12,
+   "lockedAtKickoff": true
   },
   {
    "matchup": "ARINO",
@@ -61,17 +38,17 @@
    "homeName": "New Orleans Saints",
    "awayName": "Arizona Cardinals",
    "kickoff": "2026-12-27T18:00:00Z",
-   "total": 45.0,
-   "homeSpread": -6.5,
+   "total": 44.5,
+   "homeSpread": -7.0,
    "teams": {
     "NO": {
      "implied": 25.75,
-     "spread": -6.5,
-     "oppImplied": 19.25
+     "spread": -7.0,
+     "oppImplied": 18.75
     },
     "ARI": {
-     "implied": 19.25,
-     "spread": 6.5,
+     "implied": 18.75,
+     "spread": 7.0,
      "oppImplied": 25.75
     }
    },
@@ -85,17 +62,17 @@
    "awayName": "Tampa Bay Buccaneers",
    "kickoff": "2026-12-27T18:00:00Z",
    "total": 41.0,
-   "homeSpread": 3.0,
+   "homeSpread": 3.5,
    "teams": {
     "ATL": {
-     "implied": 19.0,
-     "spread": 3.0,
-     "oppImplied": 22.0
+     "implied": 18.75,
+     "spread": 3.5,
+     "oppImplied": 22.25
     },
     "TB": {
-     "implied": 22.0,
-     "spread": -3.0,
-     "oppImplied": 19.0
+     "implied": 22.25,
+     "spread": -3.5,
+     "oppImplied": 18.75
     }
    },
    "bookCount": 12
@@ -107,18 +84,18 @@
    "homeName": "Baltimore Ravens",
    "awayName": "Cleveland Browns",
    "kickoff": "2026-12-27T18:00:00Z",
-   "total": 41.5,
+   "total": 42.0,
    "homeSpread": -3.0,
    "teams": {
     "BAL": {
-     "implied": 22.25,
+     "implied": 22.5,
      "spread": -3.0,
-     "oppImplied": 19.25
+     "oppImplied": 19.5
     },
     "CLE": {
-     "implied": 19.25,
+     "implied": 19.5,
      "spread": 3.0,
-     "oppImplied": 22.25
+     "oppImplied": 22.5
     }
    },
    "bookCount": 12
@@ -246,17 +223,17 @@
    "awayName": "Jacksonville Jaguars",
    "kickoff": "2026-12-28T01:20:00Z",
    "total": 55.0,
-   "homeSpread": 3.75,
+   "homeSpread": 3.5,
    "teams": {
     "DAL": {
-     "implied": 25.62,
-     "spread": 3.75,
-     "oppImplied": 29.38
+     "implied": 25.75,
+     "spread": 3.5,
+     "oppImplied": 29.25
     },
     "JAC": {
-     "implied": 29.38,
-     "spread": -3.75,
-     "oppImplied": 25.62
+     "implied": 29.25,
+     "spread": -3.5,
+     "oppImplied": 25.75
     }
    },
    "bookCount": 12
@@ -285,6 +262,29 @@
    "bookCount": 12
   },
   {
+   "matchup": "BALCIN",
+   "home": "CIN",
+   "away": "BAL",
+   "homeName": "Cincinnati Bengals",
+   "awayName": "Baltimore Ravens",
+   "kickoff": "2027-01-01T01:15:00Z",
+   "total": 50.5,
+   "homeSpread": -7.0,
+   "teams": {
+    "CIN": {
+     "implied": 28.75,
+     "spread": -7.0,
+     "oppImplied": 21.75
+    },
+    "BAL": {
+     "implied": 21.75,
+     "spread": 7.0,
+     "oppImplied": 28.75
+    }
+   },
+   "bookCount": 5
+  },
+  {
    "matchup": "WASJAC",
    "home": "JAC",
    "away": "WAS",
@@ -305,7 +305,7 @@
      "oppImplied": 27.0
     }
    },
-   "bookCount": 5
+   "bookCount": 4
   },
   {
    "matchup": "KCLAC",
@@ -400,6 +400,29 @@
    "bookCount": 5
   },
   {
+   "matchup": "INDCLE",
+   "home": "CLE",
+   "away": "IND",
+   "homeName": "Cleveland Browns",
+   "awayName": "Indianapolis Colts",
+   "kickoff": "2027-01-03T18:00:00Z",
+   "total": 40.5,
+   "homeSpread": -6.5,
+   "teams": {
+    "CLE": {
+     "implied": 23.5,
+     "spread": -6.5,
+     "oppImplied": 17.0
+    },
+    "IND": {
+     "implied": 17.0,
+     "spread": 6.5,
+     "oppImplied": 23.5
+    }
+   },
+   "bookCount": 5
+  },
+  {
    "matchup": "NYGDAL",
    "home": "DAL",
    "away": "NYG",
@@ -429,21 +452,21 @@
    "homeName": "Tampa Bay Buccaneers",
    "awayName": "Los Angeles Rams",
    "kickoff": "2027-01-03T18:00:00Z",
-   "total": 40.5,
-   "homeSpread": 3.5,
+   "total": 41.5,
+   "homeSpread": 4.0,
    "teams": {
     "TB": {
-     "implied": 18.5,
-     "spread": 3.5,
-     "oppImplied": 22.0
+     "implied": 18.75,
+     "spread": 4.0,
+     "oppImplied": 22.75
     },
     "LAR": {
-     "implied": 22.0,
-     "spread": -3.5,
-     "oppImplied": 18.5
+     "implied": 22.75,
+     "spread": -4.0,
+     "oppImplied": 18.75
     }
    },
-   "bookCount": 4
+   "bookCount": 5
   },
   {
    "matchup": "MINNYJ",
@@ -452,21 +475,21 @@
    "homeName": "New York Jets",
    "awayName": "Minnesota Vikings",
    "kickoff": "2027-01-03T18:00:00Z",
-   "total": 42.5,
-   "homeSpread": 3.5,
+   "total": 41.5,
+   "homeSpread": 3.0,
    "teams": {
     "NYJ": {
-     "implied": 19.5,
-     "spread": 3.5,
-     "oppImplied": 23.0
+     "implied": 19.25,
+     "spread": 3.0,
+     "oppImplied": 22.25
     },
     "MIN": {
-     "implied": 23.0,
-     "spread": -3.5,
-     "oppImplied": 19.5
+     "implied": 22.25,
+     "spread": -3.0,
+     "oppImplied": 19.25
     }
    },
-   "bookCount": 5
+   "bookCount": 3
   },
   {
    "matchup": "PITTEN",
