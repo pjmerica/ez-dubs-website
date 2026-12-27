@@ -70,7 +70,11 @@ publishes them on its own Pages site; the user gave permission to edit that repo
   its election box became static copy on 2026-12-26).
   Don't move the lock or re-run the pull unless the user asks; a restyle after
   the lock means editing the generated pages' CSS some other way or lifting
-  the lock on purpose (it would also pull post-lock data). The cron can be
+  the lock on purpose (it would also pull post-lock data). Two copy fixes were
+  made that way, by hand in both pages (2026-12-27): the `.pol-lock` line now
+  carries the "Locked at 6 p.m. ..." text in the HTML (it said "locks at" until
+  the data finished loading, ~5 s on a slow phone), and the map's notes no
+  longer say it "updates with every model run". A re-run would revert both. The cron can be
   turned off once the user is done with the election pages.
 - **The forecast map's link preview is the current map (user, 2026-11-03).** A
   link shared on Reddit showed only the EDA logo. `pull_politics.py` runs
@@ -426,8 +430,12 @@ corners, rules and dotted row lines instead of boxes, no emoji in the UI.
   (2026-10-27): each page's `showLoadError()` fills it and hides the controls
   for the missing content. Don't add a second message elsewhere on the page.
 - The home page fills its tables from `nfl-start-sit/data/weekly.json`,
-  `sleeper_players.json` and `prediction-arbitrage/arbs.json` in the browser,
-  so it never goes stale; each block keeps static copy if its file fails.
+  `oddsapi.json`, `sleeper_players.json` and `prediction-arbitrage/arbs.json`
+  in the browser, so it never goes stale; each block keeps static copy if its
+  file fails. Its running-back lines are the books' consensus where the books
+  priced a stat and Kalshi's otherwise, as on the NFL pages (2026-12-27; it
+  read Kalshi's alone, so Gibbs was 104.2 there and 107.5 one click away), and
+  games are written as the NFL pages write them (`JAC@DAL`).
 - **Best Ball Prices on a phone is two lines per player** (2026-12-26):
   rank, name, position and team, then DK ADP, UD ADP, Diff and % Diff. A line
   per cell made the default 50 players about 12,000px; they are ~4,300px. The

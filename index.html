@@ -242,7 +242,7 @@
                     </table>
                 </div>
                 <p class="table-empty" id="rb-empty" hidden>This week's lines are not posted yet.</p>
-                <p class="table-note" id="rb-note">Kalshi player props. A game's lines lock at kickoff.</p>
+                <p class="table-note" id="rb-note">The sportsbooks' consensus line, or Kalshi's where no book posted one. A game's lines lock at kickoff.</p>
                 <a class="more" href="dashboards/nfl-start-sit/">Start/Sit</a>
                 <a class="more" href="dashboards/nfl-rooting/">Who to root for</a>
                 <a class="more" href="dashboards/nfl-projections/">Every player's lines</a>
@@ -352,12 +352,27 @@
             return r.json();
         }
 
-        // Top running backs by rushing yards line. weekly.json has no positions;
-        // sleeper_players.json maps a name to [name, pos, team].
+        // Top running backs by rushing yards line, from the same lines the NFL
+        // pages use: the sportsbooks' consensus (oddsapi.json) where the books
+        // posted a stat, Kalshi's (weekly.json) otherwise. It used to read
+        // Kalshi's alone, so Gibbs showed 104.2 here and 107.5 one click away
+        // (2026-12-27). Positions come from sleeper_players.json.
+        const NFL_CODES = new Set('ARI ATL BAL BUF CAR CHI CIN CLE DAL DEN DET GB HOU IND JAX JAC KC LV LAC LAR LA MIA MIN NE NO NYG NYJ PHI PIT SF SEA TB TEN WAS WSH'.split(' '));
+        // "NYGDET" -> "NYG@DET", away first, as the NFL pages write it.
+        function gameLabel(m) {
+            const s = String(m || '').trim();
+            if (!/^[A-Z]{4,6}$/.test(s)) return s;
+            for (const i of [2, 3]) {
+                const a = s.slice(0, i), h = s.slice(i);
+                if (NFL_CODES.has(a) && NFL_CODES.has(h)) return a + '@' + h;
+            }
+            return s;
+        }
         async function loadRunningBacks() {
             const DATA = 'dashboards/nfl-start-sit/data/';
             try {
-                const [weekly, sleeper, lines] = await Promise.all([getJSON(DATA + 'weekly.json'), getJSON(DATA + 'sleeper_players.json'),
+                const [weekly, odds, sleeper, lines] = await Promise.all([getJSON(DATA + 'weekly.json'),
+                    getJSON(DATA + 'oddsapi.json').catch(() => null), getJSON(DATA + 'sleeper_players.json'),
                     getJSON(DATA + 'gamelines.json').catch(() => ({}))]);
                 // By a loose name key, as the NFL app matches them: Kalshi writes
                 // "Brian Robinson" where Sleeper has "Brian Robinson Jr.", and an
@@ -370,33 +385,41 @@
                     $('week-kicker').textContent = ` · Week ${weekly.week}`;
                     $('week-dateline').textContent = `Week ${weekly.week}`;
                 }
-                const backs = (weekly.players || [])
-                    .filter((p) => (who.get(p.name) || [])[1] === 'RB' && p.stats && p.stats.rush_yds && p.stats.rush_yds.line != null)
+                // One record per player: Kalshi's lines, then the books' over them.
+                const merged = new Map();
+                for (const p of weekly.players || []) {
+                    merged.set(nameKey(p.name), { name: p.name, matchup: p.matchup, stats: { ...(p.stats || {}) } });
+                }
+                for (const p of (odds && odds.players) || []) {
+                    const k = nameKey(p.name);
+                    const rec = merged.get(k) || { name: p.name, matchup: p.matchup, stats: {} };
+                    if (!rec.kickoff && p.kickoffTime) rec.kickoff = Date.parse(p.kickoffTime);
+                    for (const [stat, v] of Object.entries(p.stats || {})) if (v && v.line != null) rec.stats[stat] = v;
+                    merged.set(k, rec);
+                }
+                const backs = [...merged.values()]
+                    .filter((p) => (who.get(p.name) || [])[1] === 'RB' && p.stats.rush_yds && p.stats.rush_yds.line != null)
                     .sort((a, b) => b.stats.rush_yds.line - a.stats.rush_yds.line);
                 if (!backs.length) throw new Error('no lines');
-                // weekly.json keeps a finished week until the next one is scraped, so
+                // The line files keep a finished week until the next one is scraped, so
                 // list only games still to kick off. If every game has been played,
                 // show them anyway, labelled as the closing lines they are.
                 const kick = new Map((lines.games || []).map((g) => [g.matchup, Date.parse(g.kickoff)]));
-                const ahead = backs.filter((p) => !(kick.get(p.matchup) <= Date.now()));
+                const kickOf = (p) => kick.has(p.matchup) ? kick.get(p.matchup) : p.kickoff;
+                const ahead = backs.filter((p) => !(kickOf(p) <= Date.now()));
                 const played = !ahead.length;
                 const rows = (played ? backs : ahead).slice(0, 10);
                 if (played) $('rb-title').textContent = weekly.week ? `Week ${weekly.week} closing lines: running backs` : 'Closing lines: running backs';
-                $('rb-body').innerHTML = rows.map((p) => {
-                    const team = who.get(p.name)[2] || '';
-                    const m = p.matchup || '';
-                    // matchup is away + home in Kalshi's codes, e.g. "GBDET". Kalshi
-                    // writes Jacksonville JAC where Sleeper has JAX, which left Tuten's
-                    // game blank (2026-12-26).
-                    const code = team === 'JAX' && !m.includes('JAX') ? 'JAC' : team;
-                    const game = m.endsWith(code) ? 'vs ' + m.slice(0, -code.length)
-                               : m.startsWith(code) ? 'at ' + m.slice(code.length) : '';
-                    return `<tr><td class="name">${esc(p.name)}</td><td class="l dim">${esc(team)} ${esc(game)}</td>` +
-                           `<td class="big">${fmtLine(p.stats.rush_yds)}</td><td>${fmtLine(p.stats.receptions)}</td><td>${fmtLine(p.stats.rec_yds)}</td></tr>`;
-                }).join('');
-                const upd = new Date(weekly.lastUpdated);
-                if (played) $('rb-note').textContent = `These games have been played; these were Kalshi's last lines before kickoff.`;
-                else if (!isNaN(upd)) $('rb-note').textContent = `Kalshi player props as of ${shortDate(upd)}. A game's lines lock at kickoff.`;
+                $('rb-body').innerHTML = rows.map((p) =>
+                    `<tr><td class="name">${esc(p.name)}</td><td class="l dim">${esc(gameLabel(p.matchup))}</td>` +
+                    `<td class="big">${fmtLine(p.stats.rush_yds)}</td><td>${fmtLine(p.stats.receptions)}</td><td>${fmtLine(p.stats.rec_yds)}</td></tr>`
+                ).join('');
+                const times = [weekly.lastUpdated, odds && odds.lastUpdated].map((t) => Date.parse(t || '')).filter(isFinite);
+                const upd = times.length ? new Date(Math.max(...times)) : null;
+                const src = odds ? "The sportsbooks' consensus line, or Kalshi's where no book posted one"
+                                 : "Kalshi's lines alone (the sportsbooks' did not load)";
+                if (played) $('rb-note').textContent = `These games have been played; these were the last lines before kickoff. ${src}.`;
+                else $('rb-note').textContent = `${src}${upd ? ', as of ' + shortDate(upd) : ''}. A dash means no line posted. A game's lines lock at kickoff.`;
             } catch (e) {
                 $('rb-wrap').hidden = true;
                 if (e.message === 'no lines') $('rb-empty').hidden = false;

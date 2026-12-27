@@ -1013,11 +1013,14 @@
 
             // Update meta text describing the active slice.
             const totalAvail = ranked.length;
+            const oneSite = players.filter(p => (vizPosFilter === 'ALL' || p.pos === vizPosFilter) &&
+                ((p.adps[srcA] === null) !== (p.adps[srcB] === null))).length;
             const metaLeft = document.getElementById('viz-meta-left');
             if (metaLeft) {
-                metaLeft.textContent = vizLimit === Infinity
+                metaLeft.textContent = (vizLimit === Infinity
                     ? `All ${totalAvail} by absolute ADP gap`
-                    : `Top ${Math.min(vizLimit, totalAvail)} by absolute ADP gap`;
+                    : `Top ${Math.min(vizLimit, totalAvail)} by absolute ADP gap`) +
+                    (oneSite ? ` · ${oneSite} listed on only one site, not shown` : '');
             }
 
             if (!candidates.length) {
@@ -1046,9 +1049,11 @@
                 const bPct = pct(p.bAdp);
                 const left  = Math.min(aPct, bPct);
                 const right = Math.max(aPct, bPct);
-                const cheaperLabel = p.gap > 0 ? srcLabel(srcB) : srcLabel(srcA);
+                const pricierLabel = p.gap > 0 ? srcLabel(srcB) : srcLabel(srcA);
                 // A gap that rounds to 0 picks is no disagreement: neither side is pricier.
-                const cheaperCls   = Math.abs(p.gap) < 0.5 ? '' : p.gap > 0 ? 'cheaper-b' : 'cheaper-a';
+                // Coloured by the book where he is CHEAPER, as in the table (2026-12-27:
+                // Jordyn Tyson's +38 was black in the table and red here).
+                const cheaperCls   = Math.abs(p.gap) < 0.5 ? '' : p.gap > 0 ? 'cheaper-a' : 'cheaper-b';
                 const k = normalizeName(p.name);
                 const aRank = aRanks[`${p.pos}|${k}`];
                 const bRank = bRanks[`${p.pos}|${k}`];
@@ -1069,7 +1074,7 @@
                     </div>
                     <div class="viz-callout ${cheaperCls}">
                         <span class="gap">${Math.abs(p.gap).toFixed(0)}</span>
-                        <span class="label">${Math.abs(p.gap) < 0.5 ? 'same on both' : `picks pricier on ${cheaperLabel}`}</span>
+                        <span class="label">${Math.abs(p.gap) < 0.5 ? 'same on both' : `picks pricier on ${pricierLabel}`}</span>
                     </div>
                 </div>`;
             }).join('');
@@ -1153,9 +1158,11 @@
             listEl.innerHTML = selected.map(p => {
                 const aPct = pct(p.aAdp), bPct = pct(p.bAdp);
                 const left = Math.min(aPct, bPct), right = Math.max(aPct, bPct);
-                const cheaperLabel = p.gap > 0 ? srcLabel(srcB) : srcLabel(srcA);
+                const pricierLabel = p.gap > 0 ? srcLabel(srcB) : srcLabel(srcA);
                 // A gap that rounds to 0 picks is no disagreement: neither side is pricier.
-                const cheaperCls   = Math.abs(p.gap) < 0.5 ? '' : p.gap > 0 ? 'cheaper-b' : 'cheaper-a';
+                // Coloured by the book where he is CHEAPER, as in the table (2026-12-27:
+                // Jordyn Tyson's +38 was black in the table and red here).
+                const cheaperCls   = Math.abs(p.gap) < 0.5 ? '' : p.gap > 0 ? 'cheaper-a' : 'cheaper-b';
                 return `<div class="viz-row">
                     <span class="pos-badge pos-${escapeHtml(p.pos)}">${escapeHtml(p.pos)}</span>
                     <div class="viz-name"><span class="player">${escapeHtml(p.name)}</span></div>
@@ -1167,7 +1174,7 @@
                     </div>
                     <div class="viz-callout ${cheaperCls}">
                         <span class="gap">${Math.abs(p.gap).toFixed(0)}</span>
-                        <span class="label">${Math.abs(p.gap) < 0.5 ? 'same on both' : `picks pricier on ${cheaperLabel}`}</span>
+                        <span class="label">${Math.abs(p.gap) < 0.5 ? 'same on both' : `picks pricier on ${pricierLabel}`}</span>
                     </div>
                 </div>`;
             }).join('');
@@ -1266,6 +1273,9 @@
                 initVizSourcePicker();
                 injectDefaultSelections();
                 renderViz();
+                // Draw the pre-selected player too: he was chosen but not shown
+                // until something else redrew the search list (2026-12-27).
+                renderVizSearch();
             } else {
                 setTimeout(waitForPlayers, 80);
             }

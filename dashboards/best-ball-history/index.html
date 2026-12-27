@@ -84,6 +84,8 @@
             text-align: left; cursor: pointer;
         }
         .rec-list li:hover { background: var(--paper-2); }
+        .rec-list li.rec-none { color: var(--muted); cursor: default; }
+        .rec-list li.rec-none:hover { background: none; }
         .rec-rank { font-family: var(--mono); color: var(--muted); font-size: 0.8rem; width: 22px; }
         .rec-name { font-weight: 600; flex: 1; margin: 0 8px; }
         .rec-pos { margin-right: 8px; }
@@ -475,6 +477,7 @@
             document.getElementById('movers-subtitle').textContent = `Comparing ${prev.label} to ${curr.label} (closest available to ${moversLookbackDays} ${dayWord})`;
 
             function moverHTML(list, cls) {
+                if (!list.length) return `<li class="rec-none">Nobody ${cls === 'rising' ? 'rose' : 'fell'} in this window.</li>`;
                 return list.map((p, i) => `<li data-key="${escapeHtml(p.key)}"><button type="button" class="rec-row" aria-label="Add ${escapeHtml(p.name)} to the chart, ${p.prev.toFixed(1)} to ${p.curr.toFixed(1)}"><span class="rec-rank">${i + 1}.</span><span class="rec-name">${escapeHtml(p.name)}</span><span class="rec-pos"><span class="pos-badge pos-${escapeHtml(p.pos)}">${escapeHtml(p.pos)}</span></span><span class="rec-adps">${p.prev.toFixed(1)} → ${p.curr.toFixed(1)}</span><span class="rec-val ${cls}" title="${Math.abs(p.delta).toFixed(1)} picks ${p.delta < 0 ? 'earlier' : 'later'}">${p.delta < 0 ? '▲' : p.delta > 0 ? '▼' : ''} ${Math.abs(p.delta).toFixed(1)}</span></button></li>`).join('');
             }
 
@@ -489,8 +492,11 @@
                     const c = curr.maps[src][key] ? curr.maps[src][key].adp : null;
                     if (p !== null && c !== null) movers.push({ key, name: info.name, pos: info.pos, prev: p, curr: c, delta: c - p });
                 }
-                const rising  = [...movers].sort((a, b) => a.delta - b.delta).slice(0, 10);
-                const falling = [...movers].sort((a, b) => b.delta - a.delta).slice(0, 10);
+                // Only players who moved that way (2026-12-27): a short window or a
+                // narrow position filled the lists with players who did not move,
+                // or moved the other way, under "Rising" and "Falling".
+                const rising  = movers.filter(m => m.delta < 0).sort((a, b) => a.delta - b.delta).slice(0, 10);
+                const falling = movers.filter(m => m.delta > 0).sort((a, b) => b.delta - a.delta).slice(0, 10);
                 blocks.push(`
                     <div class="rec-bubble rising-bubble">
                         <h3>Rising on ${SOURCE_LABEL[src]} (${prev.label} → ${curr.label})</h3>
