@@ -3255,6 +3255,55 @@
     };
   }
 
+  /* Best ball (2026-12-27): Sleeper fills a best-ball lineup from results
+   * only once the week is over. Until then its matchup "starters" are whatever
+   * was set last, often with empty slots, and its points count only them: the
+   * user's best-ball team read 17.3 against 96.4 with 82 points already in his
+   * best lineup, and a roster with a 100-point best lineup read 6.1. So a
+   * best-ball side is read the way Sleeper will score it: its score is the best
+   * lineup of the points scored so far, and the players worth watching are
+   * those not yet finished in the best lineup that those points and the
+   * projections of everyone still to play would make. A player still playing
+   * counts the larger of his points so far and his projection, as on Start/Sit.
+   */
+  function bestBallSide(lg, entry, pool) {
+    const slots = lg.slots || [];
+    const pts = entry.players_points || {};
+    const scored = [], mixed = [];
+    for (const pid of (entry.players || [])) {
+      const e = pmapEntry(pid);
+      if (!e) continue;
+      const key = String(pid);
+      const pos = e[1] === "DST" ? "DEF" : e[1];
+      const done = sleeperPlayed && sleeperPlayed.get(key);
+      const state = gameStatusOf({ team: e[2], position: e[1], playerId: key });
+      const actual = done ? (typeof pts[key] === "number" ? pts[key]
+        : playedPoints(done, lg.scoring)) : null;
+      if (done) scored.push({ pid: key, position: pos, points: actual });
+      const finished = done ? state !== "in_game" : state === "complete";
+      if (finished) {
+        if (done) mixed.push({ pid: key, position: pos, points: actual, open: false });
+        continue;
+      }
+      if (!done) {
+        const inj = marketInjury(injuryFor(key), e[0]);
+        if (inj && inj.sidelined) continue;
+      }
+      const sp = (pos === "K" || pos === "DEF") ? specialPoints(pos, e[2], lg.scoring) : null;
+      const p = sp ? null : pool.get(normPlayerName(e[0]));
+      const proj = sp ? sp.points
+        : (p && p.stats ? leaguePoints(p.stats, lg.scoring, p.position || pos) : null);
+      if (!done && proj == null) continue;
+      mixed.push({ pid: key, position: pos, open: true,
+        points: done ? Math.max(actual, proj || 0) : proj });
+    }
+    return {
+      score: bestLineupForSlots(scored, slots).total,
+      watch: bestLineupForSlots(mixed, slots).picks
+        .filter((x) => x && x.open).map((x) => x.pid),
+    };
+  }
+
   // player_id -> { for: [league], against: [league], proj, ... } across every
   // league, counting only players still to play.
   function aggregateRooting() {
@@ -3267,9 +3316,17 @@
       const m = matchupFor(lg);
       if (!m) continue;
       matchups.push(m);
+      let watch = null;
+      if (lg.bestBall) {
+        const mine = bestBallSide(lg, m.mine, pool), opp = bestBallSide(lg, m.opp, pool);
+        m.myScore = mine.score;
+        m.oppScore = opp.score;
+        m.bestBall = true;
+        watch = new Map([[m.mine, mine.watch], [m.opp, opp.watch]]);
+      }
 
       for (const [entry, dir] of [[m.mine, "for"], [m.opp, "against"]]) {
-        for (const pid of (entry.starters || [])) {
+        for (const pid of (watch ? watch.get(entry) : (entry.starters || []))) {
           if (!pid || pid === "0") continue;
           const e = pmapEntry(pid);
           if (!e) continue;
@@ -3283,6 +3340,9 @@
           const playing = !!done &&
             gameStatusOf({ team: e[2], position: e[1], playerId: pid }) === "in_game";
           if (done && !playing) continue;
+          // No stats and his game is over: he did not play (DJ Giddens, a
+          // day after his game, was still listed with no projection).
+          if (!done && gameStatusOf({ team: e[2], position: e[1], playerId: pid }) === "complete") continue;
           // Nor can a starter Sleeper lists as ruled out (IR, Out, ...): he
           // will not score, so he is nothing to watch, and he was being counted
           // among the players who "can still move that number" (2026-10-25).
@@ -3480,6 +3540,10 @@
         ? live.length + " player" + (live.length === 1 ? "" : "s") +
           " can still move that number."
         : "Every starter on every side has played: nothing left to watch.") +
+      (matchups.length === 1 && matchups[0].bestBall
+        ? " Best ball: Sleeper sets the lineup from the results once the week " +
+          "is over, so these are the best lineups of the points scored so far."
+        : "") +
       "</div>";
 
     // Scoreboard: each matchup on one line under the total (2026-12-27), so
@@ -3493,7 +3557,11 @@
         "</tr></thead><tbody>" +
         matchups.map((m) => {
           const d = m.myScore - m.oppScore;
-          return "<tr><td>" + escapeHtml(m.league) + "</td><td>" + escapeHtml(m.oppName) +
+          return "<tr><td>" + escapeHtml(m.league) +
+            (m.bestBall ? ' <span class="c-dim" title="Sleeper sets a best-ball lineup ' +
+              'from the results once the week is over; until then this is the best ' +
+              'lineup of the points scored so far">(best ball: best lineup so far)</span>' : "") +
+            "</td><td>" + escapeHtml(m.oppName) +
             '</td><td style="text-align:right">' + m.myScore.toFixed(1) +
             '</td><td style="text-align:right">' + m.oppScore.toFixed(1) +
             '</td><td style="text-align:right"' + (d < 0 ? ' class="neg"' : "") + ">" +

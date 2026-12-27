@@ -272,7 +272,10 @@ Worth knowing to answer questions about them:
   (a player still playing on the larger of his points so far and his
   pre-kickoff projection), beside the projections of those still to play, and
   free agents are measured against that lineup. Before, an IR "starter" held a
-  slot at zero while a bench back's 21 points were ignored.
+  slot at zero while a bench back's 21 points were ignored. Root For/Against
+  scores such a matchup as each side's best lineup of the points so far, since
+  Sleeper's live score counts only whoever was last set, and lists the players
+  still to finish in the best lineup.
 - **A tag ending "? N books priced him"** (2026-12-03) is a sidelining status the
   sportsbooks contradict: four or more books posted a yardage, receptions or
   passing prop for this week's game, or seven his touchdown (two books of

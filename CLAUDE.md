@@ -321,7 +321,9 @@ and his pre-kickoff projection) beside the projections of those still to
 play. It had treated best ball like a managed league: an IR "starter" held QB
 at zero while a bench back's 21 points were ignored. Vegas Projections shows
 Sleeper's injury tag beside each player's lines since the same day (an Out
-tight end with his lines still up read as a 6-point play).
+tight end with his lines still up read as a 6-point play). Root For/Against scores a best-ball matchup as each side's best lineup of
+the points so far (Sleeper's live number counts only stale starters: 17.3
+where the best lineup had 82) and lists who is still to finish in it.
 
 **League scoring, as Sleeper scores it (2026-12-26).** Points already played
 are the stats Sleeper recorded times the league's `scoring_settings`
