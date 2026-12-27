@@ -134,6 +134,8 @@
         .suggestions-list div:last-child { border-bottom: none; }
         .suggestions-list div:hover, .suggestions-list div:focus { background: var(--paper-2); color: var(--red); }
         .suggestions-list .sugg-pos { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
+        .suggestions-list .sugg-none { cursor: default; color: var(--muted); }
+        .suggestions-list .sugg-none:hover { background: none; color: var(--muted); }
         .selected-players { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; min-height: 20px; }
         .player-tag {
             display: flex; align-items: center; gap: 6px;
@@ -143,6 +145,19 @@
         .player-tag:hover { border-color: var(--red); color: var(--red); }
         .player-tag .remove { font-size: 0.9rem; }
         .chart-wrap { border-top: 2px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 16px 0; max-width: 960px; }
+        /* A fixed height for the chart (Chart.js fills its box): at the default
+           2:1 a phone's chart was 170px tall (2026-12-27). */
+        .chart-box { position: relative; height: 420px; }
+        /* A charted mover is marked, and its row takes it off again. */
+        .rec-list li.charted .rec-name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+        .rec-list li.charted .rec-rank::before { content: "\2713\00a0"; color: var(--green); }
+        /* What a tap on a mover did, said where a phone can see it. */
+        .chart-toast {
+            position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 40;
+            background: var(--ink); color: var(--paper); padding: 8px 14px; max-width: calc(100vw - 32px);
+            font-family: var(--mono); font-size: 0.85rem; box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .chart-toast:empty { display: none; }
         .chart-empty { color: var(--muted); padding: 60px 0; font-size: 1rem; text-align: center; }
         .legend-note { font-family: var(--mono); color: var(--muted); font-size: 0.74rem; margin-top: 10px; }
 
@@ -161,6 +176,7 @@
             .pos-filters .filter-label { flex: 1 0 100%; margin-bottom: 2px; }
             /* A taller hit area for the lookback slider under a thumb. */
             .lookback-row input[type=range] { height: 28px; }
+            .chart-box { height: 340px; }
         }
 
         .filter-label {
@@ -279,15 +295,17 @@
     <p class="section-sub">Search and add players to compare their ADP trends. Click a mover above to add them.</p>
     <div style="display:flex;margin-bottom:12px;">
         <div class="search-wrap">
-            <input type="text" id="player-search" placeholder="Search a player..." autocomplete="off" aria-label="Search for a player">
-            <div class="suggestions-list" id="suggestions-list" style="display:none;"></div>
+            <input type="text" id="player-search" placeholder="Search a player..." autocomplete="off" aria-label="Search for a player"
+                   role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions-list">
+            <div class="suggestions-list" id="suggestions-list" role="listbox" aria-label="Matching players" style="display:none;"></div>
         </div>
     </div>
     <div class="selected-players" id="selected-players"></div>
     <div class="chart-wrap">
         <div class="chart-empty" id="chart-empty">Search for a player above to get started</div>
-        <canvas id="adp-chart" style="display:none;"></canvas>
+        <div class="chart-box"><canvas id="adp-chart" style="display:none;"></canvas></div>
     </div>
+    <p class="chart-toast" id="chart-toast" role="status" aria-live="polite"></p>
     <p class="legend-note">Black = DraftKings &nbsp;|&nbsp; Red = Underdog &nbsp;|&nbsp; Each added player gets its own dash pattern &nbsp;|&nbsp; Lower ADP = earlier draft pick</p>
 
     <script>
@@ -409,14 +427,19 @@
         // dropped. activeSources is hardcoded to ['DK','UD']. Restore the
         // picker + the source-picker HTML from git if bringing sources back.
 
+        // The slider's range is the chosen era's (2026-12-27): it was always the
+        // whole season's, so pre-draft offered windows longer than its data.
+        let lookbackMaxDays = null;
         function initLookbackSlider() {
-            const snaps = historyData.snapshots;
-            if (snaps.length < 2) return;
+            const snaps = getActiveSnapshots();
+            if (snaps.length < 2) { document.getElementById('lookback-wrap').style.display = 'none'; return; }
             const parseDate = str => { const [y,m,d] = str.split('-'); return new Date(y, m-1, d); };
             const first = parseDate(snaps[0].date);
             const last  = parseDate(snaps[snaps.length - 1].date);
             const maxDays = Math.max(1, Math.round((last - first) / (1000 * 60 * 60 * 24)));
-            moversLookbackDays = Math.min(7, maxDays);
+            lookbackMaxDays = maxDays;
+            // Keep the chosen window when it still fits; a first load starts at 7.
+            moversLookbackDays = Math.min(initLookbackSlider.done ? moversLookbackDays : 7, maxDays);
 
             const wrap   = document.getElementById('lookback-wrap');
             const slider = document.getElementById('lookback-slider');
@@ -437,7 +460,7 @@
             ].join('');
 
             function setDays(n) {
-                moversLookbackDays = Math.max(1, Math.min(maxDays, n));
+                moversLookbackDays = Math.max(1, Math.min(lookbackMaxDays, n));
                 slider.value = moversLookbackDays;
                 days.textContent = moversLookbackDays;
                 presetWrap.querySelectorAll('.preset-btn').forEach(b => {
@@ -445,10 +468,17 @@
                 });
                 renderMovers();
             }
-            slider.addEventListener('input', () => setDays(parseInt(slider.value, 10)));
-            presetWrap.querySelectorAll('.preset-btn').forEach(b => {
-                b.addEventListener('click', () => setDays(parseInt(b.dataset.days, 10)));
-            });
+            // Listeners once; the presets are new buttons each time, so they
+            // are listened to on their container.
+            if (!initLookbackSlider.done) {
+                slider.addEventListener('input', () => initLookbackSlider.setDays(parseInt(slider.value, 10)));
+                presetWrap.addEventListener('click', e => {
+                    const b = e.target.closest('.preset-btn');
+                    if (b) initLookbackSlider.setDays(parseInt(b.dataset.days, 10));
+                });
+                initLookbackSlider.done = true;
+            }
+            initLookbackSlider.setDays = setDays;
             setDays(moversLookbackDays);
         }
 
@@ -478,7 +508,7 @@
 
             function moverHTML(list, cls) {
                 if (!list.length) return `<li class="rec-none">Nobody ${cls === 'rising' ? 'rose' : 'fell'} in this window.</li>`;
-                return list.map((p, i) => `<li data-key="${escapeHtml(p.key)}"><button type="button" class="rec-row" aria-label="Add ${escapeHtml(p.name)} to the chart, ${p.prev.toFixed(1)} to ${p.curr.toFixed(1)}"><span class="rec-rank">${i + 1}.</span><span class="rec-name">${escapeHtml(p.name)}</span><span class="rec-pos"><span class="pos-badge pos-${escapeHtml(p.pos)}">${escapeHtml(p.pos)}</span></span><span class="rec-adps">${p.prev.toFixed(1)} → ${p.curr.toFixed(1)}</span><span class="rec-val ${cls}" title="${Math.abs(p.delta).toFixed(1)} picks ${p.delta < 0 ? 'earlier' : 'later'}">${p.delta < 0 ? '▲' : p.delta > 0 ? '▼' : ''} ${Math.abs(p.delta).toFixed(1)}</span></button></li>`).join('');
+                return list.map((p, i) => `<li data-key="${escapeHtml(p.key)}"${selectedPlayers.includes(p.key) ? ' class="charted"' : ''}><button type="button" class="rec-row" aria-pressed="${selectedPlayers.includes(p.key)}" aria-label="Chart ${escapeHtml(p.name)}, ${p.prev.toFixed(1)} to ${p.curr.toFixed(1)}"><span class="rec-rank">${i + 1}.</span><span class="rec-name">${escapeHtml(p.name)}</span><span class="rec-pos"><span class="pos-badge pos-${escapeHtml(p.pos)}">${escapeHtml(p.pos)}</span></span><span class="rec-adps">${p.prev.toFixed(1)} → ${p.curr.toFixed(1)}</span><span class="rec-val ${cls}" title="${Math.abs(p.delta).toFixed(1)} picks ${p.delta < 0 ? 'earlier' : 'later'}">${p.delta < 0 ? '▲' : p.delta > 0 ? '▼' : ''} ${Math.abs(p.delta).toFixed(1)}</span></button></li>`).join('');
             }
 
             // Build rising/falling bubbles for each active source.
@@ -509,7 +539,7 @@
             }
             container.innerHTML = blocks.join('');
             container.querySelectorAll('.rec-list li[data-key]').forEach(li => {
-                li.addEventListener('click', () => addPlayer(li.dataset.key));
+                li.addEventListener('click', () => toggleFromMovers(li.dataset.key));
             });
             syncPressed();
         }
@@ -565,6 +595,9 @@
                         data,
                         borderColor: color, backgroundColor: color + '22', pointBackgroundColor: color,
                         borderWidth: 2, borderDash: dash, tension: 0.3, spanGaps: true,
+                        // A dot on every day of a 120-day season buried the lines;
+                        // dots show on hover only (2026-12-27).
+                        pointRadius: 0, pointHoverRadius: 4, pointHitRadius: 6,
                     });
                 }
             });
@@ -574,6 +607,10 @@
                 data: { labels, datasets },
                 options: {
                     responsive: true,
+                    maintainAspectRatio: false,
+                    // Hovering anywhere over a day shows every line's ADP for it,
+                    // not only a line the pointer happens to touch.
+                    interaction: { mode: 'index', intersect: false },
                     plugins: {
                         legend: { labels: { color: '#1a1a1a', boxWidth: 24, font: { family: "'Roboto Mono', monospace" } } },
                         tooltip: { callbacks: { label: ctx => ctx.dataset.label + ': ' + (ctx.parsed.y !== null ? ctx.parsed.y.toFixed(1) : 'N/A') } }
@@ -586,14 +623,45 @@
             });
         }
 
+        const MAX_CHARTED = 10;
+        let toastTimer = 0;
+        function toast(msg) {
+            const t = document.getElementById('chart-toast');
+            // A name ending "Jr." at the end of a sentence would show two dots.
+            t.textContent = msg.replace(/\.\.$/, '.');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { t.textContent = ''; }, 3000);
+        }
+        // Returns what happened, so a tap on a mover can say so: on a phone the
+        // chart is a screen or more below, and a tap that changed nothing in
+        // view (or hit the 10-player limit) read as a dead button (2026-12-27).
         function addPlayer(key) {
-            if (!historyData.playerIndex[key] || selectedPlayers.includes(key) || selectedPlayers.length >= 10) return;
+            if (!historyData.playerIndex[key]) return 'unknown';
+            if (selectedPlayers.includes(key)) return 'already';
+            if (selectedPlayers.length >= MAX_CHARTED) return 'full';
             selectedPlayers.push(key);
-            renderTags(); renderChart();
+            renderTags(); renderChart(); markCharted();
+            return 'added';
         }
         function removePlayer(key) {
             selectedPlayers = selectedPlayers.filter(k => k !== key);
-            renderTags(); renderChart();
+            renderTags(); renderChart(); markCharted();
+        }
+        function toggleFromMovers(key) {
+            const name = historyData.playerIndex[key] ? historyData.playerIndex[key].name : '';
+            if (selectedPlayers.includes(key)) { removePlayer(key); toast(`Took ${name} off the chart.`); return; }
+            const r = addPlayer(key);
+            if (r === 'added') toast(`Added ${name} to the chart below (${selectedPlayers.length} of ${MAX_CHARTED}).`);
+            else if (r === 'full') toast(`The chart holds ${MAX_CHARTED} players. Remove one to add ${name}.`);
+        }
+        // The movers' rows show which players are on the chart.
+        function markCharted() {
+            document.querySelectorAll('#recs-container .rec-list li[data-key]').forEach(li => {
+                const on = selectedPlayers.includes(li.dataset.key);
+                li.classList.toggle('charted', on);
+                const b = li.querySelector('.rec-row');
+                if (b) b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            });
         }
         function renderTags() {
             const wrap = document.getElementById('selected-players');
@@ -617,18 +685,27 @@
         function initSearch() {
             const input = document.getElementById('player-search');
             const list = document.getElementById('suggestions-list');
+            new MutationObserver(() => input.setAttribute('aria-expanded', list.style.display === 'none' ? 'false' : 'true'))
+                .observe(list, { attributes: true, attributeFilter: ['style'] });
             input.addEventListener('input', () => {
                 const val = input.value.toLowerCase().trim();
                 if (!val) { list.style.display = 'none'; return; }
                 const matches = Object.values(historyData.playerIndex)
                     .filter(p => p.name && p.name.toLowerCase().includes(val))
                     .sort((a, b) => a.name.localeCompare(b.name)).slice(0, 12);
-                if (!matches.length) { list.style.display = 'none'; return; }
-                list.innerHTML = matches.map(p => `<div data-key="${escapeHtml(p.key)}" tabindex="-1" role="button">${escapeHtml(p.name)} <span class="sugg-pos">${escapeHtml(p.pos)}</span></div>`).join('');
+                if (!matches.length) {
+                    list.innerHTML = `<div class="sugg-none" role="option" aria-disabled="true">No player matches "${escapeHtml(input.value.trim())}".</div>`;
+                    list.style.display = 'block';
+                    return;
+                }
+                list.innerHTML = matches.map(p => `<div data-key="${escapeHtml(p.key)}" tabindex="-1" role="option" aria-selected="false">${escapeHtml(p.name)} <span class="sugg-pos">${escapeHtml(p.pos)}</span></div>`).join('');
                 list.style.display = 'block';
             });
             const pick = (div) => {
-                addPlayer(div.dataset.key);
+                const r = addPlayer(div.dataset.key);
+                const info = historyData.playerIndex[div.dataset.key];
+                if (r === 'full') toast(`The chart holds ${MAX_CHARTED} players. Remove one to add ${info ? info.name : 'another'}.`);
+                else if (r === 'already') toast(`${info ? info.name : 'That player'} is already on the chart.`);
                 input.value = ''; list.style.display = 'none';
                 input.focus();
             };
@@ -663,6 +740,7 @@
                 btn.classList.add('active');
                 moversPosFilter = btn.dataset.pos;
                 renderMovers();
+                syncPressed();
             });
         });
         document.querySelectorAll('.era-btn').forEach(btn => {
@@ -670,8 +748,10 @@
                 document.querySelectorAll('.era-btn').forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
                 eraFilter = btn.dataset.era;
-                renderMovers();
+                initLookbackSlider();   // calls renderMovers()
+                if (getActiveSnapshots().length < 2) renderMovers();
                 renderChart();
+                syncPressed();
             });
         });
 

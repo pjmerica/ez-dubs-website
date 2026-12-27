@@ -171,9 +171,10 @@
         .rec-list { list-style: none; padding: 0; margin: 0; }
         .rec-list li {
             display: flex; justify-content: space-between; align-items: center;
-            padding: 6px 0; font-size: 0.95rem; border-bottom: 1px dotted var(--rule-soft); cursor: pointer;
+            padding: 6px 0; font-size: 0.95rem; border-bottom: 1px dotted var(--rule-soft);
         }
-        .rec-list li:hover { background: var(--paper-2); }
+        /* The rows are a list to read, not buttons: they had a pointer and a
+           hover shade and did nothing when clicked (2026-12-27). */
         .rec-rank { font-family: var(--mono); color: var(--muted); font-size: 0.8rem; width: 22px; }
         .rec-name { font-weight: 600; flex: 1; margin: 0 8px; }
         .rec-pos { margin-right: 8px; }
@@ -193,6 +194,8 @@
         .suggestions-list div:last-child { border-bottom: none; }
         .suggestions-list div:hover, .suggestions-list div:focus { background: var(--paper-2); color: var(--red); }
         .suggestions-list .sugg-pos { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
+        .suggestions-list .sugg-none { cursor: default; color: var(--muted); }
+        .suggestions-list .sugg-none:hover { background: none; color: var(--muted); }
         .selected-players { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; min-height: 20px; }
         .player-tag {
             display: flex; align-items: center; gap: 6px;
@@ -541,8 +544,9 @@
         <p class="viz-section-sub">Search and add multiple players to compare. Click a tag to remove it.</p>
         <div style="display:flex;margin-bottom:12px;">
             <div class="search-wrap">
-                <input type="text" id="viz-search" placeholder="Search a player..." autocomplete="off" aria-label="Search for a player to add to the chart">
-                <div class="suggestions-list" id="viz-suggestions" style="display:none;"></div>
+                <input type="text" id="viz-search" placeholder="Search a player..." autocomplete="off" aria-label="Search for a player to add to the chart"
+                       role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="viz-suggestions">
+                <div class="suggestions-list" id="viz-suggestions" role="listbox" aria-label="Matching players" style="display:none;"></div>
             </div>
         </div>
         <div class="selected-players" id="viz-selected-tags"></div>
@@ -697,6 +701,7 @@
             return staleSources.has(id) ? `${label}${STALE_WARN}` : label;
         }
 
+        let loadFailed = false;   // stops waitForPlayers polling a file that is not coming
         async function loadData() {
             // Fast path: a small pre-aggregated snapshot. ~30 KB gzipped vs
             // ~3.4 MB for the four raw CSVs the old path used to fetch.
@@ -781,6 +786,7 @@
                 label.classList.add('na');
                 showLoadError(document.getElementById('stale-note'), 'The ADP snapshot could not be loaded.', `latest.json ${why}`);
                 document.querySelectorAll('.tabs, .tab-panel').forEach(el => { el.style.display = 'none'; });
+                loadFailed = true;
                 return;
             }
             players = Object.values(playersByKey);
@@ -1209,19 +1215,28 @@
             const input = document.getElementById('viz-search');
             const sugg  = document.getElementById('viz-suggestions');
             if (!input || !sugg) return;
+            // The list is a listbox the box controls; aria-expanded says when it shows.
+            const show = (on) => { sugg.style.display = on ? 'block' : 'none'; input.setAttribute('aria-expanded', on ? 'true' : 'false'); };
+            new MutationObserver(() => input.setAttribute('aria-expanded', sugg.style.display === 'none' ? 'false' : 'true'))
+                .observe(sugg, { attributes: true, attributeFilter: ['style'] });
             input.addEventListener('input', () => {
                 const val = input.value.toLowerCase().trim();
-                if (!val) { sugg.style.display = 'none'; return; }
+                if (!val) { show(false); return; }
                 const matches = players
                     .filter(p => p.name.toLowerCase().includes(val) || (p.team || '').toLowerCase().includes(val))
                     .filter(p => !vizSelected.has(normalizeName(p.name)))
                     .sort((a, b) => a.name.localeCompare(b.name))
                     .slice(0, 12);
-                if (!matches.length) { sugg.style.display = 'none'; return; }
+                // Say so when nothing matches, rather than showing nothing (2026-12-27).
+                if (!matches.length) {
+                    sugg.innerHTML = `<div class="sugg-none" role="option" aria-disabled="true">No player matches "${escapeHtml(input.value.trim())}".</div>`;
+                    show(true);
+                    return;
+                }
                 sugg.innerHTML = matches.map(p =>
-                    `<div data-key="${escapeHtml(normalizeName(p.name))}" tabindex="-1" role="button">${escapeHtml(p.name)} <span class="sugg-pos">${escapeHtml(p.pos)}</span></div>`
+                    `<div data-key="${escapeHtml(normalizeName(p.name))}" tabindex="-1" role="option" aria-selected="false">${escapeHtml(p.name)} <span class="sugg-pos">${escapeHtml(p.pos)}</span></div>`
                 ).join('');
-                sugg.style.display = 'block';
+                show(true);
             });
             const pick = (div) => {
                 vizSelected.add(div.dataset.key);
@@ -1276,7 +1291,7 @@
                 // Draw the pre-selected player too: he was chosen but not shown
                 // until something else redrew the search list (2026-12-27).
                 renderVizSearch();
-            } else {
+            } else if (!loadFailed) {
                 setTimeout(waitForPlayers, 80);
             }
         })();

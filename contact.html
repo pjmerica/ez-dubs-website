@@ -39,6 +39,8 @@
         .field input:focus, .field textarea:focus {
             outline: 2px solid var(--red); outline-offset: 0;
         }
+        /* The field a message is about, in the error's colour. */
+        .field [aria-invalid="true"] { border: 2px solid var(--red); }
         .field textarea { min-height: 160px; resize: vertical; }
         .submit-btn {
             padding: 12px 22px; border: 0; border-radius: 0;
@@ -123,18 +125,18 @@
             Questions, feedback, dashboard requests, prediction-market arb tips. Send them along. I read everything.
         </p>
 
-        <form id="contact-form" action="https://formspree.io/f/mojzokrg" method="POST">
+        <form id="contact-form" action="https://formspree.io/f/mojzokrg" method="POST" novalidate>
             <div class="field">
                 <label for="name">Your name</label>
-                <input type="text" id="name" name="name" required>
+                <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="form-status">
             </div>
             <div class="field">
                 <label for="email">Email (so I can reply)</label>
-                <input type="email" id="email" name="email" required>
+                <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="form-status">
             </div>
             <div class="field">
                 <label for="message">Message</label>
-                <textarea id="message" name="message" required placeholder="What's on your mind?"></textarea>
+                <textarea id="message" name="message" required aria-describedby="form-status" placeholder="What's on your mind?"></textarea>
             </div>
             <!-- Honeypot field: bots fill this in; real users won't see it. -->
             <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
@@ -165,13 +167,20 @@
             if (!msg.value.trim()) return [msg, 'Please write a message.'];
             return null;
         }
+        // One kind of error message (2026-12-27): the form is novalidate, so
+        // the browser's own bubbles no longer appear beside this line, and the
+        // field it is about is marked aria-invalid until it is changed.
+        const fields = ['name', 'email', 'message'].map(n => form.elements[n]);
+        fields.forEach(f => f.addEventListener('input', () => f.removeAttribute('aria-invalid')));
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
             status.textContent = ''; status.className = 'form-status';
+            fields.forEach(f => f.removeAttribute('aria-invalid'));
             const bad = problem();
             if (bad) {
                 status.textContent = bad[1];
                 status.classList.add('error');
+                bad[0].setAttribute('aria-invalid', 'true');
                 bad[0].focus();
                 return;
             }
@@ -190,11 +199,11 @@
                 } else {
                     const j = await resp.json().catch(() => ({}));
                     const msg = j.errors ? j.errors.map(e => e.message).join(', ') : `HTTP ${resp.status}`;
-                    status.textContent = `Couldn’t send (${msg}). Try one of the other channels below.`;
+                    status.textContent = `Couldn’t send (${msg}). Try again in a minute, or message me on Substack (linked below).`;
                     status.classList.add('error');
                 }
             } catch (err) {
-                status.textContent = `Network error (${err.message}). Try one of the other channels below.`;
+                status.textContent = `Network error (${err.message}). Try again in a minute, or message me on Substack (linked below).`;
                 status.classList.add('error');
             } finally {
                 btn.disabled = false; btn.textContent = 'Send message';

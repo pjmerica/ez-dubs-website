@@ -65,6 +65,8 @@
         .agate td.name { font-weight: 700; }
         .agate td.dim { color: var(--muted); }
         .agate td.big { font-weight: 700; }
+        /* Kickoff under the game, in the reader's own time zone (2026-12-27). */
+        .agate .kick { display: block; font-size: 0.85em; }
         .table-note { margin: 8px 0 18px; font-family: var(--mono); font-size: 0.7rem; color: var(--muted); }
         .table-empty { padding: 14px 0; color: var(--muted); font-size: 0.95rem; }
 
@@ -230,6 +232,7 @@
                         <button type="submit">Load my leagues &rarr;</button>
                     </div>
                     <p class="ss-help" id="ss-help">Opens Start/Sit with every league on that account. The name is kept in this browser only.</p>
+                    <p class="ss-help">Not on Sleeper? <a href="dashboards/nfl-projections/">Every player's lines and points</a> need no sign-in.</p>
                 </form>
 
                 <p class="table-title" id="rb-title">Running backs, by rushing yards line</p>
@@ -410,8 +413,16 @@
                 const played = !ahead.length;
                 const rows = (played ? backs : ahead).slice(0, 10);
                 if (played) $('rb-title').textContent = weekly.week ? `Week ${weekly.week} closing lines: running backs` : 'Closing lines: running backs';
+                // Day and time of the game, so "JAC@DAL" says whether it is tonight
+                // or Sunday. Not for closing lines, whose games are over.
+                const kickText = (p) => {
+                    const t = kickOf(p);
+                    if (played || !isFinite(t)) return '';
+                    return new Date(t).toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit' });
+                };
                 $('rb-body').innerHTML = rows.map((p) =>
-                    `<tr><td class="name">${esc(p.name)}</td><td class="l dim">${esc(gameLabel(p.matchup))}</td>` +
+                    `<tr><td class="name">${esc(p.name)}</td><td class="l dim">${esc(gameLabel(p.matchup))}` +
+                    (kickText(p) ? `<span class="kick">${esc(kickText(p))}</span>` : '') + `</td>` +
                     `<td class="big">${fmtLine(p.stats.rush_yds)}</td><td>${fmtLine(p.stats.receptions)}</td><td>${fmtLine(p.stats.rec_yds)}</td></tr>`
                 ).join('');
                 const times = [weekly.lastUpdated, odds && odds.lastUpdated].map((t) => Date.parse(t || '')).filter(isFinite);
@@ -420,6 +431,15 @@
                                  : "Kalshi's lines alone (the sportsbooks' did not load)";
                 if (played) $('rb-note').textContent = `These games have been played; these were the last lines before kickoff. ${src}.`;
                 else $('rb-note').textContent = `${src}${upd ? ', as of ' + shortDate(upd) : ''}. A dash means no line posted. A game's lines lock at kickoff.`;
+                // A tab stop only while the table scrolls sideways: on a desktop
+                // it fits, and the stop did nothing (2026-12-27).
+                const wrap = $('rb-wrap');
+                const tabStop = () => {
+                    if (wrap.scrollWidth > wrap.clientWidth + 1) wrap.setAttribute('tabindex', '0');
+                    else if (document.activeElement !== wrap) wrap.removeAttribute('tabindex');
+                };
+                tabStop();
+                window.addEventListener('resize', tabStop);
             } catch (e) {
                 $('rb-wrap').hidden = true;
                 if (e.message === 'no lines') $('rb-empty').hidden = false;
