@@ -137,6 +137,8 @@
             font-family: var(--mono); font-size: 0.75rem; color: var(--muted);
         }
         .arb-foot .susp { color: var(--amber); font-weight: 700; text-transform: uppercase; }
+        .arb-notes { margin-top: 8px; font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
+        .flag-legend > p { margin: 10px 0 4px; font-size: 0.92rem; color: var(--ink-2); }
 
         .empty { text-align: center; color: var(--muted); font-size: 1rem; padding: 60px 20px; }
 
@@ -277,7 +279,7 @@
     <main>
         <p class="kicker">Prediction markets</p>
         <h1 class="headline">Today’s Arbitrage Picks</h1>
-        <p class="subtitle">Where prediction markets like Kalshi and Polymarket disagree on the same question, priced at the asks you can actually fill, after fees.</p>
+        <p class="subtitle">Where prediction markets like Kalshi and Polymarket disagree on the same question, priced at the asks you can actually fill, after fees and less a 0.5&cent; cushion per pair of contracts.</p>
         <p class="updated">Prices as of: <span id="generated-at">loading<span class="inline-spinner"></span></span></p>
         <p class="freshness-warn" id="freshness-warn" hidden></p>
 
@@ -291,18 +293,33 @@
 
         <details class="flag-legend">
             <summary>What do the flags mean?</summary>
+            <p>A <strong>Flagged</strong> pick is one where the upstream scanner suspects the two markets may not be the same question. Reasons:</p>
+            <dl>
+                <dt>Markets far apart</dt>
+                <dd>The two order books are more than 20 points apart. Real arbs between the same question rarely are; this usually means different questions.</dd>
+
+                <dt>One side already settled</dt>
+                <dd>One market is effectively decided and the other isn't, which usually means their rules differ.</dd>
+
+                <dt>Different time windows</dt>
+                <dd>The two questions cover different periods (say "in 2027" and "before 2027"). An event in the gap loses both legs.</dd>
+
+                <dt>Rules text differs</dt>
+                <dd>The two markets' rules read differently. Read both before trading.</dd>
+
+                <dt>Basis risk</dt>
+                <dd>The two settle on different price sources (an index on one, any trade on the other), so one can pay without the other.</dd>
+
+                <dt>Return too large to be real</dt>
+                <dd>Past returns this large were different questions or games already under way.</dd>
+            </dl>
+            <p>Any pick can also carry a liquidity note, which is not a flag:</p>
             <dl>
                 <dt>Wide spread</dt>
-                <dd>The bid–ask spread on the flagged side (A or B) is wider than 15 cents. You can't actually buy at the mid-price; you'd be paying closer to the ask, which can eat the whole edge.</dd>
+                <dd>The gap between the best bid and the best ask on that side is more than 15&cent;. The ask is real, but the market is thin.</dd>
 
                 <dt>Thin order book</dt>
-                <dd>Less than $20 of size is available on the flagged side at within 3 cents of the best price. The arb might disappear before you can fill anything meaningful.</dd>
-
-                <dt>One-sided market</dt>
-                <dd>The flagged side has an ask but no bid (or vice versa). The market is effectively one-directional; the "price" we see may not be one you can actually trade against.</dd>
-
-                <dt>No recent trade</dt>
-                <dd>The probability on the flagged side was inferred from the order book (mid of best bid/ask) because there was no recent trade to anchor on. Possibly a stale or illiquid market.</dd>
+                <dd>Fewer than 20 contracts are on offer within 3&cent; of the best price on that side.</dd>
             </dl>
             <div class="legend-foot">
                 A flagged arb isn't necessarily fake. It's just one the upstream scanner thinks you should look at carefully before staking. Use the Suspicious chip over the picks to hide them.
@@ -387,20 +404,30 @@
         const PLATFORM_LABELS = {
             kalshi: 'Kalshi', polymarket: 'Polymarket', predictit: 'PredictIt',
         };
+        // The codes upstream sets (pred-arbitrage arb_scanner.py). Only the
+        // first six make a row suspicious; the last two are liquidity notes it
+        // attaches to any row (2026-12-27: the legend used to explain four
+        // codes that never appear, and the real ones printed raw).
         const SUSPICION_BASE_LABEL = {
-            wide_spread: 'Wide spread',
-            thin_depth:  'Thin order book',
-            one_sided:   'One-sided market',
-            inferred:    'No recent trade',
+            wide_gap:             'Markets far apart',
+            settled_one_side:     'One side already settled',
+            window_mismatch:      'Different time windows',
+            criteria_warn:        'Rules text differs',
+            basis_risk_direction: 'Basis risk',
+            implausible_return:   'Return too large to be real',
+            wide_spread:          'Wide spread',
+            thin_depth:           'Thin order book',
         };
+        const LIQUIDITY_CODES = new Set(['wide_spread', 'thin_depth']);
+        const reasonBase = r => String(r).replace(/:.*$/, '').replace(/_[ab]$/, '');
         function humanSuspicionReasons(reasons) {
-            // Map raw codes (e.g. 'wide_spread_a') to short human labels and dedupe.
-            // The which-side detail is in the legend; the pill stays compact.
+            // Map raw codes (e.g. 'criteria_warn:...') to short human labels and dedupe.
             const seen = new Set();
             const out = [];
             for (const r of reasons || []) {
-                const base = String(r).replace(/_[ab]$/, '');
-                const label = SUSPICION_BASE_LABEL[base] || base;
+                const base = reasonBase(r);
+                if (LIQUIDITY_CODES.has(base)) continue;
+                const label = SUSPICION_BASE_LABEL[base] || 'Check by hand';
                 if (seen.has(label)) continue;
                 seen.add(label);
                 out.push(label);
@@ -458,10 +485,21 @@
                 labelB: PLATFORM_LABELS[a.platform_b] || a.platform_b,
             };
             // Kalshi's taker fee is one rate on almost every series, so the
-            // calculator can start with it set (2026-12-26). Polymarket's rate
-            // depends on the market's category, which arbs.json does not carry.
-            if (a.platform_a === 'kalshi') q.feeA = 'kalshi';
-            if (a.platform_b === 'kalshi') q.feeB = 'kalshi';
+            // calculator can start with it set (2026-12-26). Polymarket sets a
+            // rate per market; the puller recovers it from the card's own
+            // return where it can (fee_rate_*, 2026-12-27), with upstream's
+            // 0.5-cent cushion, so the calculator lands on the card's number.
+            for (const s of ['a', 'b']) {
+                const rate = a['fee_rate_' + s];
+                if (a['platform_' + s] === 'kalshi') q['fee' + s.toUpperCase()] = 'kalshi';
+                else if (rate != null && isFinite(rate)) q['fee' + s.toUpperCase()] = 'rate:' + rate;
+            }
+            if (a.fee_margin != null && isFinite(a.fee_margin)) q.margin = String(a.fee_margin);
+            const n = fillableContracts(a), c = basketCost(a);
+            if (n != null && c != null && n * c < 100) {
+                q.bankroll = String(Math.max(1, Math.floor(n * c)));
+                q.fill = String(n);
+            }
             if (basket(a)) {
                 const asks = { ayes: a.ask_yes_a, ano: a.ask_no_a, byes: a.ask_yes_b, bno: a.ask_no_b };
                 for (const [k, v] of Object.entries(asks)) if (v != null) q[k] = clip(v);
@@ -477,12 +515,16 @@
         // a UTC day (any two visits show the same card) but rotates daily.
         function pickDailyPreview(pool) {
             if (!pool.length) return null;
+            // Never the best pick for free: under ten picks it used to be the
+            // whole list, so the top return could be the preview (2026-12-27).
             const trimmed = pool.length >= 10
                 ? pool.slice(Math.floor(pool.length * 0.2), Math.ceil(pool.length * 0.8))
-                : pool;
+                : pool.length >= 2 ? pool.slice(1) : pool;
             const seed = new Date().toISOString().slice(0, 10);
+            // FNV-1a. A plain * lost the low bits in floating point, so h % 8
+            // was 0 or 4 on 322 days of 365 and the rotation hit a few slots.
             let h = 2166136261;
-            for (const ch of seed) { h ^= ch.charCodeAt(0); h = (h * 16777619) >>> 0; }
+            for (const ch of seed) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
             return trimmed[h % trimmed.length];
         }
 
@@ -630,6 +672,31 @@
             return `Open on ${platform}${name ? ': ' + name : ''} (new tab)`;
         }
 
+        // "Wide spread on Polymarket" and the like, per leg.
+        function liquidityNotes(a) {
+            const out = [];
+            for (const r of a.suspicion_reasons || []) {
+                const m = /^(wide_spread|thin_depth)_([ab])$/.exec(String(r));
+                if (!m) continue;
+                const plat = PLATFORM_LABELS[a['platform_' + m[2]]] || a['platform_' + m[2]];
+                const text = `${SUSPICION_BASE_LABEL[m[1]]} on ${plat}`;
+                if (!out.includes(text)) out.push(text);
+            }
+            return out;
+        }
+        // How big a basket the books hold near these prices: the smaller leg's
+        // contracts within 3 cents of its best ask (upstream's depth). Two
+        // picks at the puller's floor of 20 contracts handed the calculator a
+        // $100 bankroll that only about $19 could fill (2026-12-27).
+        function fillableContracts(a) {
+            const t = [a.tradeable_a, a.tradeable_b].filter(v => v != null && isFinite(v));
+            return t.length ? Math.floor(Math.min(...t)) : null;
+        }
+        function basketCost(a) {
+            const b = basket(a);
+            return b ? b.a[1] + b.b[1] : null;
+        }
+
         function cardHTML(a) {
             const pa = escapeHtml(PLATFORM_LABELS[a.platform_a] || a.platform_a);
             const pb = escapeHtml(PLATFORM_LABELS[a.platform_b] || a.platform_b);
@@ -642,7 +709,7 @@
             const title = prose(a.question_a || a.label || '(unnamed)');
             const b = basket(a);
             const headTag = b
-                ? `<span class="arb-return" title="Return on the total stake if both legs fill at these asks, after Kalshi and Polymarket fees. Prices move, so check both books first.">${a.return_pct.toFixed(2)}% after fees</span>`
+                ? `<span class="arb-return" title="Return if both legs fill at these asks, after both platforms' fees and less 0.5 cents held back per pair for price moves and Kalshi's rounding. Prices move, so check both books first.">${a.return_pct.toFixed(2)}% after fees</span>`
                 : `<span class="arb-return ${returnClass}" title="Price gap in percentage points between the two markets, before fees. Not return on bankroll.">${gapPct}pp gap</span>`;
             const legPrice = (leg, prob) => leg
                 ? `<span class="price"><span class="side-${leg[0].toLowerCase()}">Buy ${leg[0]}</span> @ ${fmtCents(leg[1])}</span>`
@@ -675,6 +742,16 @@
                         <div class="leg-questions">
                             <div><span class="q-platform">${pb} asks:</span> ${escapeHtml(prose(a.question_b))}</div>
                         </div>` : ''}
+                    ${(() => {
+                        const n = fillableContracts(a), c = basketCost(a);
+                        const notes = liquidityNotes(a);
+                        const fill = n != null && c != null && n * c < 1000
+                            ? `About ${n.toLocaleString('en-US')} contracts are on offer near these prices, roughly $${Math.floor(n * c).toLocaleString('en-US')} staked.`
+                            : '';
+                        return fill || notes.length
+                            ? `<div class="arb-notes">${[fill, notes.length ? notes.join('. ') + '.' : ''].filter(Boolean).map(escapeHtml).join(' ')}</div>`
+                            : '';
+                    })()}
                     <a class="calc-handoff-btn" href="${escapeHtml(calcHandoffUrl(a))}">Size this in the calculator</a>
                     <div class="arb-foot">
                         <span>${a.settle_date ? `Settles ${escapeHtml(a.settle_date)}${perYear}` : ''}</span>

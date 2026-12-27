@@ -56,6 +56,8 @@
         }
         .field select:focus { outline: 2px solid var(--red); outline-offset: 0; }
         .fee-help { color: var(--muted); font-size: 0.85rem; line-height: 1.45; margin: 0 0 14px; }
+        .margin-row { font-size: 0.9rem; color: var(--ink-2); margin: -4px 0 14px; }
+        .margin-row input { width: 18px; height: 18px; vertical-align: -3px; margin-right: 6px; accent-color: var(--ink); }
         .share-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
         .share-btn {
             padding: 8px 14px; border: 2px solid var(--ink); background: transparent; color: var(--ink);
@@ -271,9 +273,10 @@
                         <select id="feeA" aria-describedby="fee-help">
                             <option value="none">No fee</option>
                             <option value="kalshi">Kalshi taker: 0.07</option>
-                            <option value="pm-politics">Polymarket politics, finance, tech: 0.04</option>
-                            <option value="pm-sports">Polymarket sports, culture, weather, economics: 0.05</option>
-                            <option value="pm-crypto">Polymarket crypto: 0.07</option>
+                            <option value="pm-01">Polymarket: 0.01</option>
+                            <option value="pm-politics">Polymarket: 0.04</option>
+                            <option value="pm-sports">Polymarket: 0.05</option>
+                            <option value="pm-crypto">Polymarket: 0.07</option>
                         </select>
                     </div>
                 </div>
@@ -297,16 +300,23 @@
                         <select id="feeB" aria-describedby="fee-help">
                             <option value="none">No fee</option>
                             <option value="kalshi">Kalshi taker: 0.07</option>
-                            <option value="pm-politics">Polymarket politics, finance, tech: 0.04</option>
-                            <option value="pm-sports">Polymarket sports, culture, weather, economics: 0.05</option>
-                            <option value="pm-crypto">Polymarket crypto: 0.07</option>
+                            <option value="pm-01">Polymarket: 0.01</option>
+                            <option value="pm-politics">Polymarket: 0.04</option>
+                            <option value="pm-sports">Polymarket: 0.05</option>
+                            <option value="pm-crypto">Polymarket: 0.07</option>
                         </select>
                     </div>
                 </div>
             </div>
             <p class="fee-help" id="fee-help">Both platforms charge a taker fee of rate &times; price &times; (1 &minus; price)
                 per contract, so a 50&cent; contract costs the most. Kalshi rounds each order's fee up to the cent.
-                Leave both at No fee to see the trade before fees.</p>
+                Polymarket sets a rate for each market (0.01 to 0.07 on the ones we have checked; its category
+                alone does not tell you which), so check the market's page. A pick sized from Today's Arbitrage
+                Picks brings its market's rate with it. Leave both at No fee to see the trade before fees.</p>
+            <p class="margin-row" id="margin-row" hidden>
+                <label><input type="checkbox" id="margin-on" checked>
+                Hold back 0.5&cent; a pair for price moves and Kalshi's rounding, as the pick card does</label>
+            </p>
             <div class="row">
                 <div class="field">
                     <label for="bankroll">Total bankroll <span class="hint">($)</span></label>
@@ -382,8 +392,14 @@
         // rate x price x (1 - price) per contract: Kalshi 0.07 on almost every
         // series, Polymarket by category (geopolitics markets are free). The
         // same formulas the picks page's after-fee returns use upstream.
-        const FEE_RATES = { none: 0, kalshi: 0.07, 'pm-politics': 0.04, 'pm-sports': 0.05, 'pm-crypto': 0.07 };
-        const feeRate = id => FEE_RATES[el(id).value] || 0;
+        const FEE_RATES = { none: 0, kalshi: 0.07, 'pm-01': 0.01, 'pm-politics': 0.04, 'pm-sports': 0.05, 'pm-crypto': 0.07 };
+        // "rate:0.05" is one market's own rate, handed over by a pick (2026-12-27).
+        const RATE_RE = /^rate:(0(?:\.\d{1,4})?|0?\.\d{1,4})$/;
+        const rateOf = v => RATE_RE.test(v) ? parseFloat(v.slice(5)) : (FEE_RATES[v] || 0);
+        const feeRate = id => rateOf(el(id).value);
+        // Upstream's cushion, per pair of contracts, when a pick hands it over.
+        const MARGIN = 0.005;
+        const marginOn = () => !el('margin-row').hidden && el('margin-on').checked;
         const feePer = (p, r) => r * p * (1 - p);
         // What one contract really costs: its price plus its fee.
         const effPrice = (p, r) => p + feePer(p, r);
@@ -391,21 +407,26 @@
         // Given two leg prices (YES on one market and NO on the other), their
         // fee rates and a bankroll T, compute the equal-payoff split. Returns
         // null if there is no arb (cost >= 1 once fees are in).
-        function arbAtOrientation(pA, pB, T, rA, rB) {
+        function arbAtOrientation(pA, pB, T, rA, rB, m) {
             // Each contract pays $1. N contracts of each leg cost
             // N * (effA + effB) = T, and pay N whichever way it resolves.
+            // m, a cushion per pair held back from the profit (the pick card's
+            // 0.5 cents), is not spent: both legs still pay out in full.
             const effA = effPrice(pA, rA || 0), effB = effPrice(pB, rB || 0);
             const cost = effA + effB;
-            if (!(cost > 0 && cost < 1)) return null;
+            m = m || 0;
+            if (!(cost > 0 && cost + m < 1)) return null;
             const payoff = T / cost;
+            const held = payoff * m;
             return {
                 stakeA: payoff * effA,
                 stakeB: payoff * effB,
                 feeA: payoff * feePer(pA, rA || 0),
                 feeB: payoff * feePer(pB, rB || 0),
                 payoff,
-                profit: payoff - T,
-                returnPct: (payoff - T) / T,
+                held,
+                profit: payoff - T - held,
+                returnPct: (payoff - T - held) / T,
                 cost,
             };
         }
@@ -553,9 +574,16 @@
             // Compute whichever orientations are ready; pick the cheaper.
             const rA = feeRate('feeA'), rB = feeRate('feeB');
             const withFees = rA > 0 || rB > 0;
-            const feeWord = withFees ? 'after the fees set above' : 'before fees';
-            const o1 = o1Ready ? arbAtOrientation(ayes, bno,  T, rA, rB) : null;
-            const o2 = o2Ready ? arbAtOrientation(ano,  byes, T, rA, rB) : null;
+            const m = marginOn() ? MARGIN : 0;
+            // With one side at No fee the total is not "after fees" (2026-12-27):
+            // a handoff that left Polymarket's fee unset read 3.63% "after fees"
+            // for a 2.15% card. Name the one fee it does include.
+            const nameA = labelA || 'Side A', nameB = labelB || 'Side B';
+            const feeShort = rA > 0 && rB > 0 ? 'after fees'
+                : rA > 0 ? `after ${nameA}'s fee only` : rB > 0 ? `after ${nameB}'s fee only` : 'before fees';
+            const feeWord = rA > 0 && rB > 0 ? 'after the fees set above' : feeShort;
+            const o1 = o1Ready ? arbAtOrientation(ayes, bno,  T, rA, rB, m) : null;
+            const o2 = o2Ready ? arbAtOrientation(ano,  byes, T, rA, rB, m) : null;
 
             let best, sideA, sideB, priceA, priceB;
             // candidates is an array of objects we can compare on .cost (even if not arb-able)
@@ -605,11 +633,12 @@
             out.innerHTML = `
                 <div class="calc-card">
                     <div class="verdict good">
-                        <div class="verdict-line">Arb available: ${fmtMoney(best.profit)} on ${fmtMoney(T)} ${withFees ? 'after fees' : 'before fees'}</div>
+                        <div class="verdict-line">Arb available: ${fmtMoney(best.profit)} on ${fmtMoney(T)} ${escapeHtml(feeShort)}</div>
                         <div class="verdict-sub">
                             Cost per $1 of payoff${withFees ? ', fees included' : ''}: ${best.cost.toFixed(4)}.
                             Whichever side resolves, you get back ${fmtMoney(best.payoff)}.
                             ${withFees ? `Fees: ${fmtMoney(best.feeA)} on ${escapeHtml(labelA)}, ${fmtMoney(best.feeB)} on ${escapeHtml(labelB)}.` : ''}
+                            ${best.held > 0 ? `Held back, as the pick card does: ${fmtMoney(best.held)} (0.5&cent; a pair).` : ''}
                         </div>
                     </div>
 
@@ -630,7 +659,7 @@
 
                     <div class="summary-grid">
                         <div class="summary-cell"><div class="v">${fmtMoney(best.stakeA + best.stakeB)}</div><div class="l">Total stake</div></div>
-                        <div class="summary-cell good"><div class="v">${fmtMoney(best.profit)}</div><div class="l">Profit ${withFees ? 'after fees' : 'before fees'}</div></div>
+                        <div class="summary-cell good"><div class="v">${fmtMoney(best.profit)}</div><div class="l">Profit ${escapeHtml(feeShort)}</div></div>
                         <div class="summary-cell good"><div class="v">${fmtPct(best.returnPct)}</div><div class="l">Return on bankroll</div></div>
                     </div>
                     ${(() => {
@@ -646,7 +675,7 @@
                         const cost = n * (priceA + priceB) + fA + fB;
                         return `<p class="contracts-note"><strong>In whole contracts:</strong> buy ${n.toLocaleString('en-US')} of each.
                             That costs ${fmtMoney(cost)} (${fmtMoney(n * priceA)} + ${fmtMoney(n * priceB)}${withFees ? ` plus ${fmtMoney(fA + fB)} in fees, rounded up to the cent` : ''}) and pays
-                            ${fmtMoney(n)} either way, a ${n - cost >= 0 ? 'profit' : 'loss'} of ${fmtMoney(Math.abs(n - cost))} ${feeWord}.</p>`;
+                            ${fmtMoney(n)} either way, a ${n - cost >= 0 ? 'profit' : 'loss'} of ${fmtMoney(Math.abs(n - cost))} ${feeWord}${m > 0 ? ', before the 0.5&cent; a pair held back' : ''}.</p>`;
                     })()}
                     ${best.returnPct > 0.25 ? `
                     <p class="implausible-note">
@@ -671,6 +700,7 @@
         // Errors still wait for Calculate, Enter or leaving the field, so a
         // half-typed "0." is not flagged while it is being typed.
         el('calc-btn').addEventListener('click', () => compute('check'));
+        el('margin-on').addEventListener('change', () => compute('quiet'));
         let typing = null;
         const FIELDS = ['ayes','ano','byes','bno','bankroll','labelA','labelB','feeA','feeB'];
         FIELDS.forEach(id => {
@@ -690,6 +720,7 @@
             ['ayes','ano','byes','bno','labelA','labelB'].forEach(id => el(id).value = '');
             el('feeA').value = 'none'; el('feeB').value = 'none';
             el('bankroll').value = '100';
+            el('margin-row').hidden = true;
             clearErrors();
             el('output').innerHTML = '';
             el('handoff-note').hidden = true;
@@ -705,6 +736,7 @@
                 if (v !== '') q.set(id, v);
             }
             for (const id of ['feeA', 'feeB']) if (el(id).value !== 'none') q.set(id, el(id).value);
+            if (marginOn()) q.set('margin', String(MARGIN));
             return location.origin + location.pathname + (q.toString() ? '?' + q.toString() : '');
         }
         el('share-btn').addEventListener('click', async () => {
@@ -741,6 +773,13 @@
                             bno: 'Side B NO price', bankroll: 'bankroll', feeA: 'Side A fee', feeB: 'Side B fee' };
             const skipped = [];
             let touched = false;
+            // A link that carries any price describes the whole trade, so the
+            // example's 0.42 and 0.45 must not stay in the boxes it leaves out:
+            // a link with only A NO and B YES showed the example's (cheaper)
+            // YES-A/NO-B pairing instead, 14.94% for a 5.26% trade (2026-12-27).
+            if (['ayes', 'ano', 'byes', 'bno'].some(k => p.get(k) !== null && p.get(k) !== '')) {
+                ['ayes', 'ano', 'byes', 'bno'].forEach(id => { el(id).value = ''; });
+            }
             for (const [key, id] of Object.entries(map)) {
                 const v = p.get(key);
                 if (v === null || v === '') continue;
@@ -753,20 +792,34 @@
                 const v = p.get(key);
                 if (v === null || v === '') continue;
                 if (Object.prototype.hasOwnProperty.call(FEE_RATES, v)) { el(key).value = v; touched = true; }
+                else if (RATE_RE.test(v) && rateOf(v) <= 0.2) {
+                    // One market's own rate: add it to the list, named as such.
+                    if (![...el(key).options].some(o => o.value === v)) {
+                        const o = document.createElement('option');
+                        o.value = v;
+                        o.textContent = `This market's rate, from the pick: ${rateOf(v)}`;
+                        el(key).appendChild(o);
+                    }
+                    el(key).value = v; touched = true;
+                }
                 else skipped.push(`the ${NAMES[key]} "${v}"`);
             }
+            const mg = parseFloat(p.get('margin'));
+            if (Math.abs(mg - MARGIN) < 1e-9) { el('margin-row').hidden = false; el('margin-on').checked = true; }
             const notes = [];
-            if (skipped.length) notes.push(`This link's ${skipped.join(' and ')} could not be read, so ${skipped.length > 1 ? 'they were' : 'it was'} left as ${skipped.length > 1 ? 'they were' : 'it was'}.`);
+            if (skipped.length) notes.push(`This link's ${skipped.join(' and ')} could not be read, so ${skipped.length > 1 ? 'they were' : 'it was'} left out.`);
             // The arbs page sends its after-fee return as `net`. This page has
             // no fee model, so without the note its (larger) number looks like
             // a contradiction of the card the visitor just clicked from.
             const net = parseFloat(p.get('net'));
             if (touched && isFinite(net)) {
-                const kalshiSet = el('feeA').value === 'kalshi' || el('feeB').value === 'kalshi';
                 const unset = ['A', 'B'].filter(s => el('fee' + s).value === 'none').map(s => el('label' + s).value || 'Side ' + s);
+                const fill = parseInt(p.get('fill'), 10);
                 notes.unshift(`Prefilled from Today's Arbitrage Picks, which puts this basket at ${net.toFixed(2)}% after fees.` +
-                    (kalshiSet ? " Kalshi's fee is set below." : '') +
-                    (unset.length ? ` Pick ${unset.join(' and ')}'s fee from its market's category to compare; left at No fee, the result reads higher.` : ''));
+                    (unset.length
+                        ? ` ${unset.join(' and ')}'s fee for this market could not be worked out, so it is left at No fee and the result reads higher: set it from the market's page.`
+                        : " Both markets' fees are set below. The card divides by the prices alone and this page by everything you pay, fees included, so the return here reads a few hundredths lower.") +
+                    (fill > 0 ? ` The books only show about ${fill.toLocaleString('en-US')} contracts near these prices, so the bankroll is set to what that costs.` : ''));
             }
             if (notes.length) {
                 const note = el('handoff-note');

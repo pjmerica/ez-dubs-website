@@ -198,6 +198,26 @@ class WomensMatchTests(unittest.TestCase):
             "https://polymarket.com/event/next-prime-minister-of-greece-20260714160853421/will-nikos-dendias-be-the-next-prime-minister-of-greece"))
 
 
+class FeeRateTests(unittest.TestCase):
+    """Polymarket's per-market rate, solved from upstream's return (2026-12-27)."""
+
+    def test_rates_from_todays_cards(self):
+        # (Kalshi price, Polymarket price, card return, the market's live rate)
+        for pk, pp, ret, want in [(0.69, 0.26, 2.15, 0.05), (0.08, 0.888, 1.74, 0.05),
+                                  (0.12, 0.81, 6.03, 0.01), (0.047, 0.93, 1.45, 0.01),
+                                  (0.01, 0.968, 1.51, 0.05)]:
+            self.assertEqual(p._fee_rates("kalshi", "polymarket", pk, pp, ret), (0.07, want))
+            self.assertEqual(p._fee_rates("polymarket", "kalshi", pp, pk, ret), (want, 0.07))
+
+    def test_unknown_near_a_price_of_zero(self):
+        # At 0.5c the rounding of the return could hide any rate from 0 to 0.03.
+        self.assertEqual(p._fee_rates("kalshi", "polymarket", 0.93, 0.005, 5.92), (0.07, None))
+
+    def test_missing_inputs(self):
+        self.assertEqual(p._fee_rates("kalshi", "polymarket", None, 0.5, 2.0), (None, None))
+        self.assertEqual(p._fee_rates("kalshi", "predictit", 0.4, 0.5, 2.0), (0.07, None))
+
+
 class PublishedErrorTests(unittest.TestCase):
     """arbs.json is served on the live site: an error must not carry the upstream URL."""
 

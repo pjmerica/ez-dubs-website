@@ -170,6 +170,43 @@ def _windows_differ(question_a: str, question_b: str, today=None) -> bool:
     return wa[0] != wb[0] and max(wa[0] or 0, wb[0] or 0) > year
 
 
+# Upstream's fee model (pred-arbitrage utils/fees.py): Kalshi's taker rate,
+# and the cushion it subtracts from every basket for Kalshi's round-up and
+# price moves. Each fee is rate x price x (1 - price) per contract.
+KALSHI_TAKER_RATE = 0.07
+UPSTREAM_FEE_MARGIN = 0.005
+
+
+def _fee_rates(platform_a, platform_b, price_a, price_b, ret_pct):
+    """Each bought leg's fee rate as upstream charged it; None where unknown.
+
+    Polymarket sets a rate per market (0.01 on some election markets, 0.05 on
+    others) and arb_data.js does not carry it, so the calculator handoff left
+    Polymarket at "No fee" and showed 3.63% for a 2.15% card (2026-12-27). It is
+    solved here from upstream's own return, (1 - cost - fees - margin) / cost.
+    That return is rounded to 0.01 points, so the rate is kept only when the
+    rounding cannot move it off the nearest 0.01 (not near a price of 0 or 1).
+    """
+    if price_a is None or price_b is None or ret_pct is None:
+        return None, None
+    rate = {"kalshi": KALSHI_TAKER_RATE}
+    ra, rb = rate.get(platform_a), rate.get(platform_b)
+    if {platform_a, platform_b} != {"kalshi", "polymarket"}:
+        return ra, rb
+    pk, pp = (price_a, price_b) if platform_a == "kalshi" else (price_b, price_a)
+    cost = price_a + price_b
+    var = pp * (1 - pp)
+    if var <= 0:
+        return ra, rb
+    raw = (1 - cost - KALSHI_TAKER_RATE * pk * (1 - pk) - UPSTREAM_FEE_MARGIN
+           - ret_pct / 100 * cost) / var
+    slack = 0.00005 * cost / var
+    snapped = round(raw, 2)
+    poly = snapped if (slack <= 0.004 and abs(raw - snapped) <= slack + 0.001
+                       and 0 <= snapped <= 0.10) else None
+    return (ra, poly) if platform_a == "kalshi" else (poly, rb)
+
+
 def _public_error(e: Exception) -> str:
     """A short error for the published arbs.json.
 
@@ -282,6 +319,11 @@ def _normalize_race(r: dict, source_id: str) -> dict | None:
     # 6-day baskets showed 300-585%/yr beside this function's compounded,
     # blank-under-a-week figures in the same sort.
     annual = _annualize(ret, days)
+    asks = {"ask_yes_a": _ask("fillable_ask_a", "ask_a"), "ask_no_a": _ask("fillable_no_ask_a", "no_ask_a"),
+            "ask_yes_b": _ask("fillable_ask_b", "ask_b"), "ask_no_b": _ask("fillable_no_ask_b", "no_ask_b")}
+    bought_a = asks["ask_yes_a"] if yes_leg == "a" else asks["ask_no_a"] if yes_leg == "b" else None
+    bought_b = asks["ask_no_b"] if yes_leg == "a" else asks["ask_yes_b"] if yes_leg == "b" else None
+    fee_a, fee_b = _fee_rates(r["platform_a"], r["platform_b"], bought_a, bought_b, ret)
     return {
         "source":   source_id,
         "category": r.get("category") or r.get("office") or "",
@@ -302,10 +344,12 @@ def _normalize_race(r: dict, source_id: str) -> dict | None:
         "gap_pp":     gap_pp,
         # yes_leg "a" = buy YES on A and NO on B; "b" = the reverse.
         "yes_leg":   yes_leg,
-        "ask_yes_a": _ask("fillable_ask_a", "ask_a"),
-        "ask_no_a":  _ask("fillable_no_ask_a", "no_ask_a"),
-        "ask_yes_b": _ask("fillable_ask_b", "ask_b"),
-        "ask_no_b":  _ask("fillable_no_ask_b", "no_ask_b"),
+        **asks,
+        # Each leg's fee rate (None = unknown) and upstream's per-basket
+        # cushion, so the calculator can reproduce the card's return.
+        "fee_rate_a": fee_a,
+        "fee_rate_b": fee_b,
+        "fee_margin": UPSTREAM_FEE_MARGIN if fee_a is not None and fee_b is not None else None,
         "settle_date": settle_date,
         # polling-agg sends both of these; pred-arbitrage sends neither, so
         # they are derived from settle_date. Annualized is the "sooner they
