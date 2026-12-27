@@ -266,3 +266,15 @@ Worth knowing to answer questions about them:
   "Out" the night he played), or an IR player about to be activated.
 - **Nothing is stored server-side.** The Sleeper username lives in
   `localStorage`; the API is public and needs no key.
+- **Usability pass (2026-12-27).** Root For/Against lists each matchup under
+  the combined total and names a row's leagues when there are several; its
+  columns are "Proj" (in the first starting league's scoring, skill players
+  included) and "Leagues". Vegas Projections says when a search matches
+  players a checkbox hides, shows a number's source on a tap, and pins its
+  headings up to 860px. Book Spread has a legend line, a search box shared
+  with Projections (`queryMatcher`), and names every book at overlapping
+  dots. Start/Sit's Kalshi checkbox counts only the lines Kalshi supplies
+  (stats no book posted), free agents carry injury tags, and the signed-out
+  prompt points to Vegas Projections (`a.view-link` opens the tab instead
+  where the page has it). Table boxes are tab stops only while they scroll
+  (`tidyTableWraps`).

@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://ezdubsanalytics.com/assets/previews/nfl-start-sit.png?v=e8cd1d9560" />
-  <link rel="stylesheet" href="../nfl-shared/style.css?v=3be34f98e3" />
+  <link rel="stylesheet" href="../nfl-shared/style.css?v=72f56ed538" />
 <link rel="stylesheet" href="../../assets/site.css?v=box-score-9">
 <style>
 
@@ -248,7 +248,7 @@
           </div>
           <button id="sleeper-go" class="fmt-btn active">Load my leagues</button>
           <button id="sleeper-forget" class="fmt-btn" hidden>Sign out</button>
-          <span class="weekly-meta" id="sleeper-status"></span>
+          <span class="weekly-meta" id="sleeper-status" role="status" aria-live="polite"></span>
         </div>
 
         <div class="sitstart-actions" style="margin-bottom:14px">
@@ -265,7 +265,10 @@
         </div>
 
         <div id="sleeper-output">
-          <div class="empty">Enter a Sleeper username to load your leagues.</div>
+          <div class="empty">Enter a Sleeper username to load your leagues.
+            <span class="not-on-sleeper">Not on Sleeper? Every player's lines and
+            points are in <a class="view-link" data-view="proj"
+            href="../nfl-projections/">Vegas Projections</a>.</span></div>
         </div>
       </div>
 
@@ -286,6 +289,6 @@
             </span>
         </div>
     </footer>
-  <script src="../nfl-shared/app.js?v=3be34f98e3"></script>
+  <script src="../nfl-shared/app.js?v=72f56ed538"></script>
 </body>
 </html>

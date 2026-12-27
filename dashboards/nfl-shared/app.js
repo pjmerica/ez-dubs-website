@@ -1019,7 +1019,25 @@
         }
       }
     }
-    if (cache["weekly"]) counts.set("kalshi", (cache["weekly"].players || []).length);
+    // Kalshi's count is the lines it actually supplies: those no sportsbook
+    // posted (a books' stat ignores Kalshi). It was the number of players
+    // Kalshi lists, ~300, so unticking it promised a big change and usually
+    // moved nothing (2026-12-27).
+    let kalshiUsed = 0;
+    if (cache["weekly"]) {
+      const booked = new Set();
+      for (const p of ((oa && oa.players) || [])) {
+        for (const [k, v] of Object.entries(p.stats || {})) {
+          if (v && v.line != null && (v.quotes || []).length) booked.add(normPlayerName(p.name) + "|" + k);
+        }
+      }
+      for (const p of (cache["weekly"].players || [])) {
+        for (const [k, v] of Object.entries(p.stats || {})) {
+          if (v && v.line != null && !booked.has(normPlayerName(p.name) + "|" + k)) kalshiUsed++;
+        }
+      }
+      counts.set("kalshi", kalshiUsed);
+    }
 
     // On a cold open nothing is cached yet, and returning "" left the box
     // blank until something forced a redraw -- which looked like the toggles
@@ -1036,7 +1054,11 @@
       const label = BOOK_LABEL[book] || NONBOOK_SOURCES[book] || book;
       const on = booksAllOff ? false
                : (!activeBooks.size || activeBooks.has(book));
-      return "<label><input type=\"checkbox\" data-book=\"" + escapeHtml(book) + "\"" +
+      const tip = book === "kalshi"
+        ? "Kalshi's line is used only where no sportsbook posted one: " + n + " line" +
+          (n === 1 ? "" : "s") + " this week. Unticking it leaves those stats unpriced."
+        : n + " line" + (n === 1 ? "" : "s") + " from " + label + " this week.";
+      return "<label title=\"" + escapeHtml(tip) + "\"><input type=\"checkbox\" data-book=\"" + escapeHtml(book) + "\"" +
         (on ? " checked" : "") + " /> " + escapeHtml(label) +
         (n ? ' <span class="book-count">' + n + "</span>" : "") + "</label>";
     }).join("");
@@ -1330,7 +1352,7 @@
               totalEstNote(rows.map((r) => r.p), halfPts) + "</div>";
     }
     if (bench && bench.length) {
-      html += '<div class="sitstart-section">Bench</div><table class="slot-table"><tbody>';
+      html += '<div class="sitstart-section" role="heading" aria-level="3">Bench</div><table class="slot-table"><tbody>';
       for (const p of bench) {
         html += '<tr class="bench-row"><td class="player-name">' +
           '<span class="pname">' + escapeHtml(p.name) + '</span>' + projTag(p) + gameSub(gameLabel(p.matchup) || "-") + "</td>" +
@@ -1343,7 +1365,7 @@
       html += "</tbody></table>";
     }
     if (unpriced && unpriced.length) {
-      html += '<div class="sitstart-section">No usage priced</div>' +
+      html += '<div class="sitstart-section" role="heading" aria-level="3">No usage priced</div>' +
         '<div class="verdict" style="font-size:13px">' +
         escapeHtml(unpriced.map((p) => p.name).join(", ")) +
         '<br /><span class="c-dim">A book pricing a touchdown but no ' +
@@ -1355,7 +1377,7 @@
       // ranking them as a start is advice nobody can act on. The projection is
       // still shown: it is what the market had before kickoff, which is useful
       // for reading the result, it is just not a decision any more.
-      html += '<div class="sitstart-section">Game already under way</div>' +
+      html += '<div class="sitstart-section" role="heading" aria-level="3">Game already under way</div>' +
         '<div class="verdict" style="font-size:13px">' +
         started.map((p) => escapeHtml(p.name) +
           '<span class="c-dim"> (' +
@@ -1367,7 +1389,7 @@
         "before the game began.</span></div>";
     }
     if (unmatched && unmatched.length) {
-      html += '<div class="sitstart-section">Not recognised</div>' +
+      html += '<div class="sitstart-section" role="heading" aria-level="3">Not recognised</div>' +
         '<div class="verdict" style="font-size:13px"><span class="unmatched">' +
         escapeHtml(unmatched.join(", ")) + "</span></div>";
     }
@@ -1517,14 +1539,14 @@
   function freeAgentTable(fas, lg) {
     const gains = fas.slice(0, 12);
     if (!gains.length) {
-      return '<div class="sitstart-section">Free agents</div>' +
+      return '<div class="sitstart-section" role="heading" aria-level="3">Free agents</div>' +
         '<div class="verdict c-dim" style="font-size:13px">' +
         "No free agent would add a point or more to your lineup this week " +
         "(two for a kicker, whose projections are the least reliable)." +
         (fas.length ? " (" + fas.length + " unrostered players do have lines.)" : "") +
         "</div>";
     }
-    let html = '<div class="sitstart-section">Best available: ranked by ' +
+    let html = '<div class="sitstart-section" role="heading" aria-level="3">Best available: ranked by ' +
       "how much they would add to your optimal lineup</div>" +
       '<div class="table-wrap" tabindex="0"><table class="slot-table"><thead><tr>' +
       "<th>Player</th><th>Pos</th><th class=\"game-col\">Game</th>" +
@@ -1537,8 +1559,14 @@
       '<th class="col-markets">Market lines</th></tr></thead><tbody>';
     const leagueScore = (stats, pos) => leaguePoints(stats, lg.scoring, pos);
     for (const f of gains) {
+      // A Questionable pickup said nothing of it (2026-12-27); a ruled-out one
+      // is only here when the books overrule the status, and says that.
+      const inj = marketInjury(injuryByName(f.name, f.position), f.name);
       html += '<tr><td class="player-name">' + '<span class="pname">' + escapeHtml(f.name) + '</span>' +
-        projTag(f) + gameSub(gameLabel(f.matchup) || "-") + "</td>" +
+        projTag(f) +
+        (inj ? ' <span class="injury-tag" title="' + escapeHtml(injuryTitle(inj)) + '">' +
+          escapeHtml(injuryLabel(inj)) + "</span>" : "") +
+        gameSub(gameLabel(f.matchup) || "-") + "</td>" +
         '<td><span class="pos-badge pos-' + escapeHtml(f.position) + '">' +
         escapeHtml(f.position) + "</span></td>" +
         '<td class="weekly-game game-col">' + escapeHtml(gameLabel(f.matchup) || "-") + "</td>" +
@@ -1979,7 +2007,7 @@
       " pts" + totalEstNote(best.picks, leagueScore) + "</div>";
 
     if (bench.length) {
-      html += '<div class="sitstart-section">Bench</div>' +
+      html += '<div class="sitstart-section" role="heading" aria-level="3">Bench</div>' +
         '<div class="table-wrap" tabindex="0"><table class="slot-table"><tbody>';
       for (const p of bench) {
         const swap = p.wasStarter && !lg.bestBall
@@ -2000,7 +2028,7 @@
     }
 
     if (played.length) {
-      html += '<div class="sitstart-section">Already played this week</div>' +
+      html += '<div class="sitstart-section" role="heading" aria-level="3">Already played this week</div>' +
         '<div class="verdict" style="font-size:13px">' +
         escapeHtml(played.map((r) => r.name + " (" + (r.position || "?") + ")").join(", ")) +
         '<br /><span class="c-dim">Their games have kicked off, so the ' +
@@ -2025,7 +2053,7 @@
         r.name + " (" + (r.position || "?") + (r.team ? ", " + r.team : "") + ")";
 
       if (hurt.length) {
-        html += '<div class="sitstart-section">Injured: left out of the ' +
+        html += '<div class="sitstart-section" role="heading" aria-level="3">Injured: left out of the ' +
           "lineup (" + hurt.length + ")</div>" +
           '<div class="verdict" style="font-size:13px">' +
           hurt.map((r) =>
@@ -2043,7 +2071,7 @@
       }
 
       if (quiet.length) {
-        html += '<div class="sitstart-section">No market projection (' +
+        html += '<div class="sitstart-section" role="heading" aria-level="3">No market projection (' +
           quiet.length + ")</div>" +
           '<div class="verdict" style="font-size:13px">' +
           escapeHtml(quiet.map(nameOf).join(", ")) +
@@ -2057,7 +2085,7 @@
     }
     const teamless = unresolved.filter((r) => r.noTeam);
     if (teamless.length) {
-      html += '<div class="sitstart-section">Not on an NFL roster (' +
+      html += '<div class="sitstart-section" role="heading" aria-level="3">Not on an NFL roster (' +
         teamless.length + ")</div>" +
         '<div class="verdict c-dim" style="font-size:13px">' +
         escapeHtml(teamless.map((r) => r.name).join(", ")) +
@@ -2066,7 +2094,7 @@
     }
     const unknownIds = unresolved.filter((r) => !r.noTeam);
     if (unknownIds.length) {
-      html += '<div class="sitstart-section">Not recognised (' +
+      html += '<div class="sitstart-section" role="heading" aria-level="3">Not recognised (' +
         unknownIds.length + ")</div>" +
         '<div class="verdict c-dim" style="font-size:13px">' +
         escapeHtml(unknownIds.map((r) => r.name).join(", ")) +
@@ -2075,7 +2103,7 @@
         "recent signing; the list refreshes with the rest of the data.</div>";
     }
     if (noMarket.length) {
-      html += '<div class="sitstart-section">No game line</div>' +
+      html += '<div class="sitstart-section" role="heading" aria-level="3">No game line</div>' +
         '<div class="verdict c-dim" style="font-size:13px">' +
         escapeHtml(noMarket.map((r) => r.name + " (" + (r.position || "?") + ")").join(", ")) +
         "<br />Kickers and defenses are scored from the spread and total; " +
@@ -2432,6 +2460,14 @@
     clearSwapCounts();
     sleeperBusy = true;
     sleeperStatus("Looking up " + name + "…");
+    // A new account's lists take a few seconds; say so where they will appear
+    // rather than leaving the sign-in prompt (or the last account's lists).
+    if (!sleeperLive || String(sleeperLive.username || "").toLowerCase() !== name.toLowerCase()) {
+      for (const id of ["sleeper-output", "rooting-output"]) {
+        const $o = document.getElementById(id);
+        if ($o) $o.innerHTML = '<div class="empty">Loading your leagues&hellip;</div>';
+      }
+    }
 
     try {
       // The player map with Sleeper's live injury statuses, read alongside the
@@ -2766,6 +2802,23 @@
    * caught. Built once per player map.
    */
   let sidelinedCache = { pm: null, set: new Set() };
+  // Name and position -> injury, for rows keyed by name rather than Sleeper
+  // id (free agents). Same statuses as injuryFor; rebuilt with the map.
+  let injuryNameCache = { pm: null, map: null };
+  function injuryByName(name, position) {
+    const pm = (cache["sleeperPlayers"] || {}).players || null;
+    if (injuryNameCache.pm !== pm) {
+      const map = new Map();
+      for (const [pid, e] of Object.entries(pm || {})) {
+        if (!e || e.length < 4 || !e[3] || INJURY_NONE.has(e[3])) continue;
+        map.set(normPlayerName(e[0]) + "|" + (e[1] === "DST" ? "DEF" : e[1]), pid);
+      }
+      injuryNameCache = { pm, map };
+    }
+    const pid = injuryNameCache.map.get(normPlayerName(name || "") + "|" + position);
+    return pid ? injuryFor(pid) : null;
+  }
+
   function sidelinedNames() {
     const pm = (cache["sleeperPlayers"] || {}).players || null;
     if (sidelinedCache.pm === pm) return sidelinedCache.set;
@@ -3280,12 +3333,16 @@
             // player can appear in several leagues at once, so this uses the
             // first league that started him -- close enough for ordering a
             // watch list, where the sign matters more than the decimal.
+            // Skill players too, since 2026-12-27: they were half PPR in
+            // every league, so a full-PPR league's receiver read low here
+            // and higher on Start/Sit.
             const sp = (pos === "K" || pos === "DEF")
               ? specialPoints(pos, e[2], lg.scoring) : null;
             const p = sp ? null : pool.get(normPlayerName(e[0]));
             rec = {
               name: e[0], position: pos, team: e[2],
-              proj: sp ? sp.points : (p && !p.tdOnly ? p.points : null),
+              proj: sp ? sp.points
+                : (p && !p.tdOnly ? leaguePoints(p.stats, lg.scoring, p.position || pos) : null),
               matchup: sp ? sp.matchup : (p ? p.matchup : null),
               stats: p ? p.stats : null,
               special: sp,
@@ -3369,16 +3426,17 @@
     return a && h ? a + h : s;
   }
 
-  function rootingList(title, rows, forMe) {
+  function rootingList(title, rows, forMe, multi) {
     if (!rows.length) {
-      return '<div class="sitstart-section">' + escapeHtml(title) + "</div>" +
+      return '<div class="sitstart-section" role="heading" aria-level="3">' + escapeHtml(title) + "</div>" +
         '<div class="verdict c-dim" style="font-size:13px">Nobody.</div>';
     }
-    let html = '<div class="sitstart-section">' + escapeHtml(title) + "</div>" +
+    let html = '<div class="sitstart-section" role="heading" aria-level="3">' + escapeHtml(title) + "</div>" +
       '<div class="table-wrap" tabindex="0"><table class="slot-table root-table"><thead><tr>' +
       "<th>Player</th><th>Pos</th><th class=\"col-game\">Game</th>" +
-      '<th style="text-align:right">Exp</th>' +
-      '<th style="text-align:right">Sw</th></tr></thead><tbody>';
+      // Spelled out (2026-12-27): "Exp" and "Sw" meant nothing on sight.
+      '<th style="text-align:right" title="Points the lines project for him this week, in the scoring of the first league that starts him">Proj</th>' +
+      '<th style="text-align:right" title="How many of your matchups he moves this way, less any where he plays for the other side">Leagues</th></tr></thead><tbody>';
     for (const r of rows) {
       const n = Math.abs(r.net);
       const where = forMe ? r.for : r.against;
@@ -3387,6 +3445,10 @@
         '<span class="root-mark ' + (forMe ? "for" : "against") + '">' +
         (forMe ? "▲" : "▼") + "</span> " + escapeHtml(r.name) +
         (n > 1 ? ' <span class="league-count">&times;' + n + "</span>" : "") +
+        // Which leagues, when there is more than one matchup to tell apart.
+        (multi ? '<span class="root-leagues">' + escapeHtml(where.join(", ")) +
+          (other.length ? " (but " + (forMe ? "theirs" : "yours") + " in " +
+            escapeHtml(other.join(", ")) + ")" : "") + "</span>" : "") +
         "</td>" +
         '<td><span class="pos-badge pos-' + escapeHtml(r.position || "?") + '">' +
         escapeHtml(r.position || "?") + "</span></td>" +
@@ -3426,8 +3488,6 @@
     const rootAgainst = live.filter((r) => r.net < 0);
     const conflicted = live.filter((r) => r.net === 0 && r.exposure > 1);
 
-    // Scoreboard strip: every matchup at a glance, so the lists below have
-    // context without needing a league picker.
     let html = statsFailedBanner() + (failedMatchups.length
       ? '<div class="coverage-note">Sleeper did not return this week\'s matchups for ' +
         escapeHtml(failedMatchups.map((lg) => lg.name).join(", ")) +
@@ -3452,17 +3512,36 @@
         : "Every starter on every side has played: nothing left to watch.") +
       "</div>";
 
+    // Scoreboard: each matchup on one line under the total (2026-12-27), so
+    // "down 18.7" can be traced to the league it comes from. One matchup is
+    // the total already.
+    if (matchups.length > 1) {
+      html += '<div class="table-wrap" tabindex="0"><table class="slot-table root-scores">' +
+        "<caption class=\"sr-only\">Each matchup this week</caption><thead><tr>" +
+        '<th>League</th><th>Opponent</th><th style="text-align:right">You</th>' +
+        '<th style="text-align:right">Them</th><th style="text-align:right">Net</th>' +
+        "</tr></thead><tbody>" +
+        matchups.map((m) => {
+          const d = m.myScore - m.oppScore;
+          return "<tr><td>" + escapeHtml(m.league) + "</td><td>" + escapeHtml(m.oppName) +
+            '</td><td style="text-align:right">' + m.myScore.toFixed(1) +
+            '</td><td style="text-align:right">' + m.oppScore.toFixed(1) +
+            '</td><td style="text-align:right"' + (d < 0 ? ' class="neg"' : "") + ">" +
+            (d >= 0 ? "+" : "") + d.toFixed(1) + "</td></tr>";
+        }).join("") + "</tbody></table></div>";
+    }
+
     // Side by side: the two lists are read against each other, not in
     // sequence -- the question is whether your side or theirs has more left to
     // come. Stacking them put a scroll between the comparison. Collapses to one
     // column on a narrow screen.
     html += '<div class="root-columns">' +
-      '<div class="root-col">' + rootingList("Root FOR", rootFor, true) + "</div>" +
-      '<div class="root-col">' + rootingList("Root AGAINST", rootAgainst, false) +
+      '<div class="root-col">' + rootingList("Root FOR", rootFor, true, matchups.length > 1) + "</div>" +
+      '<div class="root-col">' + rootingList("Root AGAINST", rootAgainst, false, matchups.length > 1) +
       "</div></div>";
 
     if (conflicted.length) {
-      html += '<div class="sitstart-section">Cancels out</div>' +
+      html += '<div class="sitstart-section" role="heading" aria-level="3">Cancels out</div>' +
         '<div class="verdict c-dim" style="font-size:13px">' +
         conflicted.map((r) => escapeHtml(r.name) + " (" + r.for.length +
           " for, " + r.against.length + " against)").join("; ") +
@@ -3471,6 +3550,29 @@
     $out.innerHTML = html;
   }
 
+
+  // A table box is a tab stop only while it scrolls (2026-12-27): every one
+  // carried tabindex="0" so a keyboard could scroll it, which on a desktop,
+  // where most fit, was a stop that did nothing. Checked after each redraw
+  // and on resize.
+  let wrapCheck = 0;
+  // A frame when the browser has them; a timer otherwise (a test's jsdom).
+  const nextFrame = window.requestAnimationFrame ? (f) => window.requestAnimationFrame(f) : (f) => setTimeout(f, 16);
+  const cancelFrame = window.cancelAnimationFrame ? (id) => window.cancelAnimationFrame(id) : (id) => clearTimeout(id);
+  function tidyTableWraps() {
+    cancelFrame(wrapCheck);
+    wrapCheck = nextFrame(() => {
+      document.querySelectorAll(".table-wrap").forEach((w) => {
+        const scrolls = w.scrollWidth > w.clientWidth + 1 || w.scrollHeight > w.clientHeight + 1;
+        if (scrolls) w.setAttribute("tabindex", "0");
+        else if (w !== document.activeElement) w.removeAttribute("tabindex");
+      });
+    });
+  }
+  if (typeof MutationObserver === "function") {
+    new MutationObserver(tidyTableWraps).observe(document.body, { childList: true, subtree: true });
+  }
+  window.addEventListener("resize", tidyTableWraps);
 
   // ── Boot ───────────────────────────────────────────────────────────────────
   const $ssView = document.getElementById("sitstart-view");
@@ -3512,6 +3614,7 @@
   // The headers sort, as on Vegas Projections (2026-12-26). Gap, biggest
   // first, is where the view opens: it is what the page is for.
   let spreadSort = { key: "gap", desc: true };
+  let spreadQuery = "";
 
   function spreadSortValue(r, key) {
     if (key === "name") return r.name.toLowerCase();
@@ -3537,9 +3640,9 @@
     });
   }
 
-  function spreadSortBtn(key, label) {
+  function spreadSortBtn(key, label, num) {
     const on = spreadSort.key === key;
-    return '<button type="button" class="proj-sort" data-key="' + key + '">' + label +
+    return '<button type="button" class="proj-sort' + (num ? " num" : "") + '" data-key="' + key + '">' + label +
       '<span class="proj-arrow" aria-hidden="true">' +
       (on ? (spreadSort.desc ? "&#9660;" : "&#9650;") : "") + "</span></button>";
   }
@@ -3548,7 +3651,7 @@
     const on = spreadSort.key === key;
     return '<th scope="col" aria-sort="' + (on ? (spreadSort.desc ? "descending" : "ascending") : "none") + '"' +
       (cls ? ' class="' + cls + '"' : "") + (style ? ' style="' + style + '"' : "") + ">" +
-      spreadSortBtn(key, label) + "</th>";
+      spreadSortBtn(key, label, /right/.test(style || "")) + "</th>";
   }
 
   function sourceLabel(id) {
@@ -3582,7 +3685,8 @@
         if (!src.has(id)) src.set(id, { lines: {}, priced: [] });
         const s = src.get(id);
         s.lines[k] = line;
-        s.priced.push(STAT_LABELS[k] || k);
+        // Spelled out in the dot's note: "xTD" meant nothing there.
+        s.priced.push(k === "any_tds" ? "expected TDs" : (STAT_LABELS[k] || k));
       };
       for (const [k, v] of Object.entries((o && o.stats) || {})) {
         for (const q of ((v && v.quotes) || [])) {
@@ -3674,10 +3778,10 @@
       // The tooltip is HTML (wireSpread), not an SVG <title>: the browser's
       // own tooltip waited a second, often missed a 9px dot and never showed
       // on a phone (2026-11-05).
-      out += '<g class="sp-g" data-book="' + escapeHtml(sourceLabel(d.id)) +
+      out += '<g class="sp-g" data-cx="' + cx + '" data-book="' + escapeHtml(sourceLabel(d.id)) +
         '" data-pts="' + d.pts.toFixed(1) + '" data-priced="' +
         escapeHtml(d.priced.join(", ")) + '">' +
-        '<circle class="sp-hit" cx="' + cx + '" cy="12" r="10"/>' +
+        '<circle class="sp-hit" cx="' + cx + '" cy="12" r="12"/>' +
         '<circle class="' + cls + '" cx="' + cx + '" cy="12" r="' +
         (d.id === spreadBook ? 5.5 : 4.5) + '"/></g>';
     }
@@ -3698,10 +3802,21 @@
         '<option value="' + escapeHtml(id) + '"' + (id === spreadBook ? " selected" : "") +
         ">" + escapeHtml(sourceLabel(id)) + "</option>").join("");
     }
-    const rows = sortSpreadRows(all.filter((r) => spreadPos === "ALL" || r.position === spreadPos));
+    // Search by player, team or game, as on Vegas Projections (2026-12-27).
+    const teamOf = new Map();
+    for (const e of Object.values(((cache["sleeperPlayers"] || {}).players) || {})) {
+      if (Array.isArray(e) && e[0] && e[2]) teamOf.set(normPlayerName(e[0]), e[2]);
+    }
+    const matches = queryMatcher(spreadQuery);
+    const posRows = all.filter((r) => spreadPos === "ALL" || r.position === spreadPos);
+    const rows = sortSpreadRows(posRows.filter((r) =>
+      matches(r.name, teamOf.get(normPlayerName(r.name)) || "", r.matchup)));
     if (!rows.length) {
       $out.innerHTML = '<div class="empty">' + (!cache["oddsapi"]
         ? "The sportsbooks' lines did not load, so there is nothing to compare."
+        : posRows.length && spreadQuery.trim()
+          ? escapeHtml("No player here matches \u201c" + spreadQuery.trim() + "\u201d. Only players " +
+            "priced by three or more sources, in games that have not kicked off, are listed.")
         : "No player has lines from three or more sources in a game that has not " +
           "kicked off. Lines for the coming week usually post by Thursday.") + "</div>";
       return;
@@ -3718,7 +3833,17 @@
       "</span> &middot; <span" + hl(r.high) + ">" + name(r.high) + " " +
       r.high.pts.toFixed(1) + "</span>";
     const when = linesAsOf();
+    // What the marks are, on the page rather than only in the help (2026-12-27).
+    const key = '<svg class="spread-key-svg" viewBox="0 0 12 12" aria-hidden="true">';
     let html = (when ? '<p class="weekly-meta">Lines as of ' + escapeHtml(when) + "</p>" : "") +
+      (spreadNumbers ? "" : '<p class="spread-legend">' +
+        key + '<circle class="sp-dot" cx="6" cy="6" r="4.5"/></svg> a sportsbook ' +
+        key + '<circle class="sp-dot kalshi" cx="6" cy="6" r="4"/></svg> Kalshi ' +
+        key + '<line class="sp-cons" x1="6" x2="6" y1="0" y2="12"/></svg> the consensus' +
+        (spreadBook ? " " + key + '<circle class="sp-dot hl" cx="6" cy="6" r="4.5"/></svg> ' +
+          escapeHtml(sourceLabel(spreadBook)) : "") +
+        " &middot; " + (window.matchMedia && window.matchMedia("(hover: none)").matches ? "tap" : "hover") +
+        " a dot for the book</p>") +
       '<div class="table-wrap" tabindex="0"><table class="slot-table spread-table">' +
       "<thead><tr>" + spreadTh("name", "Player") + spreadTh("position", "Pos") +
       spreadTh("game", "Game", "game-col") +
@@ -3753,7 +3878,7 @@
     html += "</tbody></table></div>";
     if (rows.length > SPREAD_LIMIT) {
       html += '<div class="spread-more"><button class="fmt-btn" id="spread-all">' +
-        (spreadAll ? "Show top " + SPREAD_LIMIT + " only"
+        (spreadAll ? "Show " + listWord(spreadSort) + " " + SPREAD_LIMIT + " only"
           : "Show all " + rows.length + " players") + "</button></div>";
     }
     $out.innerHTML = html;
@@ -3790,9 +3915,16 @@
     document.body.appendChild($tip);
     const dotOf = (e) => (e.target && e.target.closest) ? e.target.closest(".sp-g") : null;
     const showTip = (g, x, y) => {
-      $tip.innerHTML = "<strong>" + escapeHtml(g.dataset.book) + "</strong> " +
-        escapeHtml(g.dataset.pts) + " pts" +
-        '<span class="spread-tip-sub">priced ' + escapeHtml(g.dataset.priced) + "</span>";
+      // Dots that sit on top of each other (within 4px) are listed together;
+      // only the top one could be hovered, so the others had no name at all.
+      const cx = parseFloat(g.dataset.cx);
+      const svg = g.closest("svg");
+      const here = svg ? [...svg.querySelectorAll(".sp-g")]
+        .filter((o) => Math.abs(parseFloat(o.dataset.cx) - cx) <= 4) : [g];
+      here.sort((a, b) => parseFloat(a.dataset.pts) - parseFloat(b.dataset.pts));
+      $tip.innerHTML = here.map((o) => "<strong>" + escapeHtml(o.dataset.book) + "</strong> " +
+        escapeHtml(o.dataset.pts) + " pts" +
+        '<span class="spread-tip-sub">priced ' + escapeHtml(o.dataset.priced) + "</span>").join("");
       $tip.hidden = false;
       const w = $tip.offsetWidth, h = $tip.offsetHeight;
       const left = Math.min(Math.max(8, x - w / 2), window.innerWidth - w - 8);
@@ -3845,6 +3977,8 @@
     if ($num) $num.addEventListener("change", () => { spreadNumbers = $num.checked; renderSpread(); });
     const $td = document.getElementById("spread-no-tds");
     if ($td) $td.addEventListener("change", () => { spreadNoTDs = $td.checked; renderSpread(); });
+    const $q = document.getElementById("spread-search");
+    if ($q) $q.addEventListener("input", () => { spreadQuery = $q.value; renderSpread(); });
   })();
 
   /* ── Vegas Projections ──────────────────────────────────────────────────────
@@ -3924,7 +4058,9 @@
     const v = r.lines[k];
     if (v == null) return '<td class="pj-num c-dim" aria-label="not priced">&ndash;</td>';
     const dp = projDp(k);
-    return '<td class="pj-num" title="' + escapeHtml(projSourceNote(r.src[k], k)) + '">' +
+    // The title shows on hover; a tap shows the same note (wireProj), since
+    // phones have no hover.
+    return '<td class="pj-num pj-src" title="' + escapeHtml(projSourceNote(r.src[k], k)) + '">' +
       v.toFixed(dp) + "</td>";
   }
 
@@ -3955,6 +4091,25 @@
     return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .replace(/[.'\u2019`]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
   }
+  // One search for Vegas Projections and Book Spread: a player's name, his
+  // team's code or full name, or the game ("det", "lions", "gb@det").
+  function queryMatcher(query) {
+    const q = String(query || "").trim().toLowerCase();
+    if (!q) return () => true;
+    const qk = searchKey(q), qTight = qk.replace(/ /g, "");
+    const teamNames = teamNameIndex();
+    return (name, team, matchup) => {
+      const nk = searchKey(name);
+      return nk.includes(qk) || (qTight.length > 1 && nk.replace(/ /g, "").includes(qTight)) ||
+        (team || "").toLowerCase() === q || (teamNames.get(team) || "").includes(qk) ||
+        (gameLabel(matchup) || "").toLowerCase().includes(q);
+    };
+  }
+  // "Top 100 of 360" for a list ranked biggest first; "First 100" for one in
+  // name, position or game order, or smallest first, where top means nothing.
+  const listWord = (sort) => (sort.desc && !["name", "position", "game"].includes(sort.key))
+    ? "top" : "first";
+
   // Team abbreviation -> searchable full name ("det" -> "detroit lions"), from
   // the game lines, which carry both.
   function teamNameIndex() {
@@ -3982,18 +4137,28 @@
     // Search ignores case, punctuation and spacing, and knows team names
     // (2026-12-26): "aj brown", "amon ra", "jj mccarthy", "st brown" and
     // "lions" all found nothing, because names carry dots and hyphens.
-    const q = projQuery.trim().toLowerCase();
-    const qk = searchKey(q), qTight = qk.replace(/ /g, "");
-    const teamNames = teamNameIndex();
-    let rows = all.filter((r) => {
-      if (!((projTdOnly || !r.tdOnly) && (projStarted || !r.started) &&
-            (projPos === "ALL" || r.position === projPos))) return false;
-      if (!q) return true;
-      const nk = searchKey(r.name);
-      return nk.includes(qk) || (qTight.length > 1 && nk.replace(/ /g, "").includes(qTight)) ||
-        r.team.toLowerCase() === q || (teamNames.get(r.team) || "").includes(qk) ||
-        (gameLabel(r.matchup) || "").toLowerCase().includes(q);
-    });
+    const q = projQuery.trim();
+    const matches = queryMatcher(q);
+    const posOk = (r) => projPos === "ALL" || r.position === projPos;
+    let rows = all.filter((r) => (projTdOnly || !r.tdOnly) && (projStarted || !r.started) &&
+      posOk(r) && matches(r.name, r.team, r.matchup));
+    // A search that finds players the boxes below hide says so, and which box
+    // shows them (2026-12-27): "mendoza" on a Tuesday found nothing, because
+    // he had only a touchdown line, and nothing said why.
+    let hiddenNote = "";
+    if (q) {
+      const found = all.filter((r) => posOk(r) && matches(r.name, r.team, r.matchup));
+      const nTdHidden = found.filter((r) => r.tdOnly && !projTdOnly && (projStarted || !r.started)).length;
+      const nStHidden = found.filter((r) => r.started && !projStarted).length;
+      const bits = [];
+      if (nTdHidden) bits.push(nTdHidden + " with only a touchdown line (tick \u201cInclude players with only a touchdown line\u201d)");
+      if (nStHidden) bits.push(nStHidden + " whose game has kicked off (tick \u201cInclude games that have kicked off\u201d)");
+      const nOtherPos = projPos === "ALL" ? 0
+        : all.filter((r) => !posOk(r) && matches(r.name, r.team, r.matchup) &&
+            (projTdOnly || !r.tdOnly) && (projStarted || !r.started)).length;
+      if (nOtherPos) bits.push(nOtherPos + " at other positions (pick All)");
+      if (bits.length) hiddenNote = "Also matching but hidden: " + bits.join("; ") + ".";
+    }
 
     if (!rows.length) {
       // Say which filter emptied the list: by Monday night every game has
@@ -4007,8 +4172,9 @@
           ? "Every game with a line has kicked off. Tick “Include games that have kicked off” to see their closing lines."
           : !live.some((r) => projTdOnly || !r.tdOnly)
             ? "So far only touchdown lines are posted. Tick “Include players with only a touchdown line” to see them."
+            : q ? "No player matches \u201c" + q + "\u201d" + (hiddenNote ? " among those shown. " + hiddenNote : ".")
             : "No player matches these filters.";
-      $out.innerHTML = '<div class="empty">' + msg + "</div>";
+      $out.innerHTML = '<div class="empty">' + escapeHtml(msg) + "</div>";
       return;
     }
 
@@ -4027,10 +4193,12 @@
     const shown = projAll ? rows : rows.slice(0, PROJ_LIMIT);
 
     const when = linesAsOf();
+    const word = listWord(projSort);
     let html = '<p class="weekly-meta proj-meta">' +
-      (rows.length > shown.length ? "Top " + shown.length + " of " : "") + rows.length +
+      (rows.length > shown.length ? (word === "top" ? "Top " : "First ") + shown.length + " of " : "") + rows.length +
       " player" + (rows.length === 1 ? "" : "s") + " &middot; " + PROJ_FMT_LABEL[projFmt] +
-      (when ? " &middot; lines as of " + escapeHtml(when) : "") + "</p>";
+      (when ? " &middot; lines as of " + escapeHtml(when) : "") + "</p>" +
+      (hiddenNote ? '<p class="weekly-meta proj-hidden">' + escapeHtml(hiddenNote) + "</p>" : "");
 
     html += '<div class="table-wrap" tabindex="0" role="region" aria-label="Projections">' +
       '<table class="slot-table proj-table"><thead><tr>';
@@ -4061,7 +4229,7 @@
     html += "</tbody></table></div>";
     if (rows.length > PROJ_LIMIT) {
       html += '<div class="spread-more"><button class="fmt-btn" id="proj-all">' +
-        (projAll ? "Show top " + PROJ_LIMIT + " only" : "Show all " + rows.length + " players") +
+        (projAll ? "Show " + word + " " + PROJ_LIMIT + " only" : "Show all " + rows.length + " players") +
         "</button></div>";
     }
     $out.innerHTML = html;
@@ -4103,9 +4271,34 @@
     const $st = document.getElementById("proj-started");
     if ($st) $st.addEventListener("change", () => { projStarted = $st.checked; renderProj(); });
     const $out = document.getElementById("proj-output");
+    // A tap on a number says where it came from (2026-12-27): the note was a
+    // title, which no phone shows. A mouse keeps the title.
+    const $tip = document.createElement("div");
+    $tip.className = "spread-tip";
+    $tip.setAttribute("role", "status");
+    $tip.hidden = true;
+    document.body.appendChild($tip);
+    document.addEventListener("click", (e) => {
+      if (!(e.target && e.target.closest && e.target.closest(".pj-src"))) $tip.hidden = true;
+    });
+    window.addEventListener("scroll", () => { $tip.hidden = true; }, { passive: true });
+    if ($out) $out.addEventListener("scroll", () => { $tip.hidden = true; }, { passive: true, capture: true });
     if ($out) $out.addEventListener("click", (e) => {
       const t = e.target && e.target.closest ? e.target : null;
       if (!t) return;
+      const cell = t.closest(".pj-src");
+      if (cell && e.pointerType !== "mouse") {
+        const row = cell.closest("tr"), name = row && row.querySelector(".pname");
+        const col = cell.cellIndex, th = cell.closest("table").tHead.rows[0].cells[col];
+        $tip.innerHTML = "<strong>" + escapeHtml(name ? name.textContent : "") + "</strong> " +
+          escapeHtml((th ? th.textContent.replace(/[\u25b2\u25bc]/g, "").trim() : "") + " " + cell.textContent) +
+          '<span class="spread-tip-sub">' + escapeHtml(cell.title) + "</span>";
+        $tip.hidden = false;
+        const rc = cell.getBoundingClientRect(), w = $tip.offsetWidth, h = $tip.offsetHeight;
+        $tip.style.left = Math.min(Math.max(8, rc.left + rc.width / 2 - w / 2), window.innerWidth - w - 8) + "px";
+        $tip.style.top = (rc.top - h - 8 < 8 ? rc.bottom + 8 : rc.top - h - 8) + "px";
+        return;
+      }
       if (t.closest("#proj-all")) {
         projAll = !projAll; renderProj();
         const $again = document.getElementById("proj-all");
@@ -4366,7 +4559,7 @@
     const $out = document.getElementById("sleeper-output");
     if ($out) {
       $out.innerHTML = '<div class="empty">Enter a Sleeper username to load ' +
-        "your leagues.</div>";
+        "your leagues." + NOT_ON_SLEEPER + "</div>";
     }
     const $root = document.getElementById("rooting-output");
     if ($root) {
@@ -4374,6 +4567,19 @@
         "who to root for.</div>";
     }
   }
+
+  // Under the sign-in prompt: what to use without a Sleeper account. The link
+  // is the site's page; where this page has that view as a tab (lineup/), the
+  // click handler below opens the tab instead.
+  const NOT_ON_SLEEPER = ' <span class="not-on-sleeper">Not on Sleeper? Every ' +
+    'player\'s lines and points are in <a class="view-link" data-view="proj" ' +
+    'href="../nfl-projections/">Vegas Projections</a>.</span>';
+  document.addEventListener("click", (e) => {
+    const a = e.target && e.target.closest ? e.target.closest("a.view-link") : null;
+    if (!a || !document.getElementById(a.dataset.view + "-view")) return;
+    e.preventDefault();
+    showView(a.dataset.view);
+  });
 
   // Both tabs' controls, wired the same way.
   for (const f of SLEEPER_FORMS) {
@@ -4385,7 +4591,11 @@
     document.getElementById(f.user)?.addEventListener("keydown", (e) => {
       if (e.key === "Enter") loadSleeperUser(e.target.value);
     });
-    document.getElementById(f.forget)?.addEventListener("click", sleeperSignOut);
+    // The button hides itself, so focus goes to the box to sign in again.
+    document.getElementById(f.forget)?.addEventListener("click", () => {
+      sleeperSignOut();
+      document.getElementById(f.user)?.focus();
+    });
   }
 
   document.getElementById("sleeper-books-all")?.addEventListener("click", (e) => {
