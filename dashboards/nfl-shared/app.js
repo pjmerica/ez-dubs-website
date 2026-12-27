@@ -1083,6 +1083,9 @@
         const k = normPlayerName(p.name);
         let rec = merged.get(k);
         if (!rec) { rec = { name: p.name, matchup: p.matchup, stats: {} }; merged.set(k, rec); }
+        // The books' kickoff, for playerHasKickedOff when the game lines fail.
+        if (p.kickoffTime && !rec.kickoffTime) rec.kickoffTime = p.kickoffTime;
+        if (p.lockedAtKickoff) rec.lockedAtKickoff = true;
         for (const [statKey, v] of Object.entries(p.stats || {})) {
           if (v.line != null) {
             rec.stats[statKey] = {
@@ -1413,6 +1416,7 @@
      */
     if (slots.includes("K") || slots.includes("DEF") || slots.includes("DST")) {
       const pmap = (cache["sleeperPlayers"] || {}).players || {};
+      const kickedTeams = teamsWithStats();
       for (const pid of Object.keys(pmap)) {
         const e = pmap[pid];
         const pos = e[1] === "DST" ? "DEF" : e[1];
@@ -1423,6 +1427,7 @@
         if (rosteredKeys.has(normPlayerName(e[0]))) continue;
         // A player whose game has kicked off cannot be picked up and started.
         if (sleeperPlayed && sleeperPlayed.get(String(pid))) continue;
+        if (teamKickedOff(e[2], kickedTeams)) continue;
         const sp = specialPoints(pos, e[2], lg.scoring);
         if (!sp || sp.points <= 0) continue;
         if (!emptySlot && sp.points <= weakestStarter) continue;
@@ -1552,8 +1557,55 @@
    * Returns false when the kickoff is unknown -- better to show a player than to
    * hide him on missing data.
    */
+  /* Teams with a player Sleeper has recorded stats for this week, i.e. teams
+   * whose game has kicked off. The game lines drop a game once it is over (a
+   * Thursday or Saturday game is gone by Sunday), and a team with no line may
+   * just be on bye, so a teammate's stats are the one sure sign (2026-12-27).
+   */
+  function teamsWithStats() {
+    const s = new Set();
+    if (!sleeperPlayed) return s;
+    for (const pid of sleeperPlayed.keys()) {
+      const e = pmapEntry(pid);
+      if (e && e[2]) s.add(teamKey(e[2]));
+    }
+    return s;
+  }
+
+  /* Has this team's game this week kicked off? (2026-12-27)
+   *
+   * Sleeper locks a starter's slot at his game's kickoff whether or not he
+   * plays. A starter on IR whose team had played still counted as an open
+   * slot: in one league the page offered to swap a running back into Montgomery's
+   * locked FLEX, counted a change that could not be made, and inflated every
+   * free agent's gain. Answered from this week's game lines, then the books'
+   * kickoff times (kept for a game's players at kickoff), then Sleeper's stats.
+   * A team with none of these (on bye) has not kicked off.
+   */
+  function teamKickedOff(team, withStats) {
+    if (!team) return false;
+    const t = teamKey(team);
+    if (withStats && withStats.has(t)) return true;
+    const now = Date.now(), end = weekEndAfter(now), start = end - 7 * 86400000;
+    const started = (at) => isFinite(at) && at >= start && at < end && at <= now;
+    const inMatchup = (mu) => {
+      const m = String(mu || "").toUpperCase();
+      return m.startsWith(t) || m.endsWith(t);
+    };
+    for (const g of ((cache["gamelines"] || {}).games || [])) {
+      if (g && g.teams && g.teams[t] && started(Date.parse(g.kickoff))) return true;
+    }
+    for (const p of ((cache["oddsapi"] || {}).players || [])) {
+      if (p && p.kickoffTime && inMatchup(p.matchup) &&
+          started(Date.parse(p.kickoffTime))) return true;
+    }
+    return false;
+  }
+
   function playerHasKickedOff(p) {
     if (!p) return false;
+    // Upstream marks a game's rows when it freezes them at kickoff.
+    if (p.lockedAtKickoff) return true;
     // weekly.json carries a kickoff per player, which is the direct answer.
     // An earlier version of this took a team and called gameLineFor(), but pool
     // entries have no `team` field -- they carry name, game, kickoff, matchup
@@ -1575,6 +1627,10 @@
         : null;
       if (g && g.kickoff) t = Date.parse(g.kickoff);
     }
+    // Without the game lines (a failed load), the books' kickoff time. Until
+    // 2026-12-27 a failed gamelines.json left every finished game "still to
+    // play", and Joe Burrow topped Vegas Projections after his game.
+    if (!isFinite(t) && typeof p.kickoffTime === "string") t = Date.parse(p.kickoffTime);
     return isFinite(t) && t <= Date.now();
   }
 
@@ -1699,6 +1755,7 @@
 
     const scored = [], unpriced = [], noMarket = [], played = [],
           unresolved = [];
+    const kickedTeams = teamsWithStats();
     for (const r0 of lg.roster) {
       const r = withMarketInjury(r0);
       // Kickers and defenses are scored off the game line rather than a player
@@ -1708,6 +1765,11 @@
         const doneSp = sleeperPlayed && sleeperPlayed.get(r.playerId);
         if (doneSp) {
           played.push({ ...r, actual: playedPoints(doneSp, lg.scoring), locked: r.starter });
+          continue;
+        }
+        if (teamKickedOff(r.position === "DEF" || r.position === "DST"
+              ? (r.team || r.playerId) : r.team, kickedTeams)) {
+          played.push({ ...r, actual: null, locked: r.starter });
           continue;
         }
         const sp = specialPoints(r.position === "DST" ? "DEF" : r.position,
@@ -1750,6 +1812,14 @@
       // as "already played this week" -- a claim about a game that has not
       // started, about a player we could not even name.
       if (!r.position && !r.team) { unresolved.push(r); continue; }
+
+      // His game has kicked off and he has no stats: ruled out, inactive, or
+      // not yet on the field. Sleeper has locked his slot either way, so a
+      // starter here holds it (2026-12-27; see teamKickedOff).
+      if (teamKickedOff(r.team, kickedTeams)) {
+        played.push({ ...r, actual: null, locked: r.starter });
+        continue;
+      }
 
       // Out, IR, PUP, suspended: not playing, so not a start. These were scored
       // like anyone else whenever a line or a TD-only estimate existed, and the
@@ -1838,16 +1908,22 @@
         return;
       }
       if (p.isLocked) {
+        // A locked starter with no stats has not played: say why when Sleeper
+        // has him ruled out, otherwise only that his game has started.
+        const lockTag = p.actual != null ? "PLAYED"
+          : p.injury && p.injury.sidelined ? injuryLabel(p.injury) + ", did not play"
+          : "Game kicked off";
         html += '<tr class="locked-row"><td>' + badge + "</td>" +
           '<td class="player-name">' + '<span class="pname">' + escapeHtml(p.name) + '</span>' +
-          ' <span class="injury-tag c-dim">PLAYED</span>' +
+          ' <span class="injury-tag c-dim">' + escapeHtml(lockTag) + '</span>' +
           gameSub(p.team || "-") + "</td>" +
           '<td><span class="pos-badge pos-' + escapeHtml(p.position || "?") + '">' +
           escapeHtml(p.position || "?") + "</span></td>" +
           '<td class="weekly-game game-col">' + escapeHtml(p.team || "-") + "</td>" +
           '<td style="text-align:right"><span class="market-pts c-dim">' +
           (p.actual != null ? p.actual.toFixed(1) : "—") + "</span></td>" +
-          '<td class="c-dim" style="font-size:12px">final: slot spent</td></tr>';
+          '<td class="c-dim" style="font-size:12px">' +
+          (p.actual != null ? "final: slot spent" : "slot locked at kickoff") + "</td></tr>";
         return;
       }
 
@@ -2060,9 +2136,13 @@
       const pool = buildSitStartPoolFull();
       const slots = lg.slots || [];
       const scored = [];
+      const kickedTeams = teamsWithStats();
+      const kicked = (r) => teamKickedOff(r.position === "DEF" || r.position === "DST"
+        ? (r.team || r.playerId) : r.team, kickedTeams);
       for (const r of (lg.roster || [])) {
         if (sleeperPlayed && sleeperPlayed.get(r.playerId)) continue;
         if (!r.position && !r.team) continue;
+        if (kicked(r)) continue;
         if (r.unpriced) {
           const pos = r.position === "DST" ? "DEF" : r.position;
           const sp = specialPoints(pos, r.team, lg.scoring);
@@ -2086,7 +2166,8 @@
       // slots for n played starters, so a played QB removed the DEF slot and
       // left the QB slot open, and the chip's count disagreed with the table.
       const openSlots = spendSlots(slots, (lg.roster || []).filter(
-        (r) => r.starter && r.position && sleeperPlayed && sleeperPlayed.get(r.playerId)))
+        (r) => r.starter && r.position &&
+          ((sleeperPlayed && sleeperPlayed.get(r.playerId)) || kicked(r))))
         .freeSlots.map((f) => f.slot);
       const best = bestLineupForSlots(scored, openSlots);
       n = best.picks.filter((x) => x && !x.wasStarter).length;
