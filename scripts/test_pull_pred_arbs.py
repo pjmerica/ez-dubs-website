@@ -106,6 +106,75 @@ class DerivedFieldTests(unittest.TestCase):
         self.assertEqual((n["yes_leg"], n["ask_yes_a"], n["ask_no_b"]), ("a", 0.64, 0.32))
         self.assertIsNone(n["annualized_return_pct"])
 
+    def test_upstream_annualized_is_not_trusted(self):
+        # Upstream sent 584.61 (simple interest) for a 6-day basket; the site
+        # leaves anything under a week blank and compounds the rest itself.
+        row = dict(_ROW, days_to_settle=6, annualized_return_pct=584.61)
+        self.assertIsNone(p._normalize_race(row, "pred-arbitrage")["annualized_return_pct"])
+        row = dict(_ROW, days_to_settle=182.5, annualized_return_pct=999)
+        self.assertAlmostEqual(p._normalize_race(row, "pred-arbitrage")["annualized_return_pct"], 4.04, places=2)
+
+
+# A normal row; tests override what they need.
+_ROW = {"arb_type": "guaranteed", "platform_a": "kalshi", "platform_b": "polymarket",
+        "url_a": "https://kalshi.com/markets/kxfoo", "url_b": "https://polymarket.com/event/foo",
+        "implied_prob_a": 0.5, "implied_prob_b": 0.5, "guaranteed_return_pct": 2.0,
+        "question_a": "Will it happen?", "question_b": "Will it happen?", "settle_date": ""}
+
+
+class MismatchedMarketTests(unittest.TestCase):
+    """Pairs that look like arbs but pay out on different events (2026-12-26)."""
+
+    def test_the_pardon_pairs_are_dropped(self):
+        # The six top rows on 2026-12-26, word for word.
+        row = dict(_ROW,
+                   url_a="https://kalshi.com/markets/kxtrumppardon/kxtrumppardon-27dec31",
+                   url_b="https://polymarket.com/event/who-will-trump-pardon-before-2027/will-trump-pardon-elon-musk",
+                   question_a="Who will Trump pardon in 2027? \u2014 Elon Musk",
+                   question_b="Will Trump pardon Elon Musk before 2027?")
+        self.assertIsNone(p._normalize_race(row, "pred-arbitrage"))
+
+    def test_window_check_alone_catches_them(self):
+        from datetime import date
+        d = date(2026, 12, 26)
+        self.assertTrue(p._windows_differ("Who will Trump pardon in 2027?", "Pardon X before 2027?", d))
+        self.assertTrue(p._windows_differ("X before 2027?", "X by the end of 2027?", d))
+        self.assertTrue(p._windows_differ("X in 2027?", "X by end of 2027?", d))
+        # Same window, worded differently, asked in 2026.
+        self.assertFalse(p._windows_differ("X in 2026?", "X before 2027?", d))
+        self.assertFalse(p._windows_differ("X before the end of 2026?", "X before 2027?", d))
+        # No window on one side, or a year that is only part of a name.
+        self.assertFalse(p._windows_differ("Who wins the Michigan primary in 2028?",
+                                           "Michigan Republican Primary Winner 2028", d))
+        self.assertFalse(p._windows_differ("Will it happen?", "Will it happen before 2027?", d))
+        self.assertFalse(p._windows_differ("Who wins in 2028 election?", "Who wins before 2029?", d))
+
+    def test_exclusions_match_by_prefix_either_order_any_case(self):
+        a = "https://KALSHI.com/markets/kxtrumppardon/kxtrumppardon-28dec31"
+        b = "https://polymarket.com/event/who-will-trump-pardon-before-2027/x"
+        self.assertTrue(p._excluded_pair(a, b))
+        self.assertTrue(p._excluded_pair(b, a))
+        self.assertFalse(p._excluded_pair("https://kalshi.com/markets/kxother", b))
+
+    def test_a_normal_row_survives(self):
+        self.assertIsNotNone(p._normalize_race(dict(_ROW), "pred-arbitrage"))
+
+
+class PublishedErrorTests(unittest.TestCase):
+    """arbs.json is served on the live site: an error must not carry the upstream URL."""
+
+    def test_http_error_keeps_only_the_status(self):
+        resp = mock.Mock(status_code=404)
+        e = requests.HTTPError("404 Client Error: Not Found for url: https://someone.github.io/x/arb_data.js",
+                               response=resp)
+        self.assertEqual(p._public_error(e), "HTTP 404")
+
+    def test_other_errors_are_generic(self):
+        self.assertEqual(p._public_error(requests.ConnectionError("https://someone.github.io")), "could not connect")
+        self.assertEqual(p._public_error(requests.Timeout("https://someone.github.io")), "timed out")
+        self.assertEqual(p._public_error(json.JSONDecodeError("bad", "doc", 0)), "unreadable data")
+        self.assertNotIn("github", p._public_error(RuntimeError("https://someone.github.io")))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

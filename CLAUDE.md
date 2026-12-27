@@ -509,7 +509,9 @@ Three implementations of this must stay in sync:
    - Both sources contribute (polling-agg was silently contributing zero until 2026-07-04: the puller required `implied_prob_a/b` fields polling-agg's schema never had — `_display_probs()` in `pull_pred_arbs.py` now handles both schemas).
    - Normalizes to `dashboards/prediction-arbitrage/arbs.json` containing `{generated_at, sources[], arbs[]}`. Sorted: non-suspicious first, then by `return_pct` desc.
    - `return_pct` is upstream's **after-fee** return on the real ask prices. Each row also carries those asks and the direction (2026-10-14): `yes_leg` (`"a"` = buy YES on A + NO on B), `ask_yes_a/ask_no_a/ask_yes_b/ask_no_b`. `prob_a/prob_b` are only display prices (last trade or mid). **Never build a trade, a return or a calculator handoff from `prob_*`**: that overstated every arb, e.g. 1.11% shown as 14.29%.
-   - `days_to_settle` / `annualized_return_pct` are derived from `settle_date` when upstream omits them (pred-arbitrage always does). Annualized is blank under 7 days out.
+   - `days_to_settle` is derived from `settle_date` when upstream omits it (pred-arbitrage always does). `annualized_return_pct` is always computed here, compounded, and blank under 7 days out (2026-12-26: upstream's own figure was simple interest and set even for 6-day baskets, so cards showed 300-585%/yr).
+   - **Pairs whose questions name different time windows are dropped** (`_windows_differ`, 2026-12-26), and `EXCLUDED_URL_PAIRS` matches URL prefixes, case-insensitively, so one entry covers a whole series. Kalshi "Who will Trump pardon **in** 2027?" paired with Polymarket "**before** 2027" was the site's top six "arbs" for a week: a 2027 pardon loses both legs.
+   - A failed source's `error` in `arbs.json` is only the kind of failure ("HTTP 404"); `str(e)` carried the upstream URL, which names the GitHub account.
    - **If every source fails it exits 1 and writes nothing**, so the last good file stays live and the job fails before committing. Covered by `scripts/test_pull_pred_arbs.py`, which CI runs.
 2. Commits and pushes if changed.
 

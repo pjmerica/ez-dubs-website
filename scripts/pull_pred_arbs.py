@@ -17,6 +17,7 @@ Run via Actions: see .github/workflows/daily-pred-arbs-pull.yml
 from __future__ import annotations
 
 import json
+import re
 import sys
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -47,9 +48,18 @@ MAX_RETURN_PCT = 25.0
 MIN_TRADEABLE = 20.0
 
 # Hand-curated list of pairs the upstream scanner matches but where the two
-# contracts have materially different settlement criteria. Keyed by the
-# (url_a, url_b) pair so it survives upstream re-IDs of the underlying markets.
+# contracts have materially different settlement criteria. Each side is a URL
+# PREFIX, compared case-insensitively (2026-12-26): exact URLs let a new
+# Kalshi series of the same markets through (KXTRUMPPARDON, lower case, beside
+# the excluded KXTRUMPPARDONS), so one exclusion covers a whole series.
 EXCLUDED_URL_PAIRS = {
+    # Kalshi "Who will Trump pardon in 2027?" against Polymarket "Will Trump
+    # pardon X before 2027?" (2026-12-26). The windows do not overlap: the
+    # basket (Kalshi NO + Polymarket YES) loses both legs on a 2027 pardon,
+    # which Kalshi itself priced at 10-14%. It showed as six 6-10% "arbs".
+    ("https://kalshi.com/markets/kxtrumppardon/",
+     "https://polymarket.com/event/who-will-trump-pardon-before-2027"),
+
     # US-Iran nuclear deal before 2027 — different settlement bars. Kalshi
     # requires a formal signed agreement with verifiable enrichment limits;
     # Polymarket only requires a publicly announced mutual agreement.
@@ -77,6 +87,73 @@ SOURCES = [
         "url":  "https://pjmerica.github.io/polling-agg-2026/arb_data.js",
     },
 ]
+
+
+def _excluded_pair(url_a: str, url_b: str) -> bool:
+    """True when (url_a, url_b), in either order, falls under EXCLUDED_URL_PAIRS."""
+    a, b = str(url_a).lower(), str(url_b).lower()
+    for pa, pb in EXCLUDED_URL_PAIRS:
+        pa, pb = pa.lower(), pb.lower()
+        if (a.startswith(pa) and b.startswith(pb)) or (a.startswith(pb) and b.startswith(pa)):
+            return True
+    return False
+
+
+# A question's time window from its wording, as (first year, last year); None
+# for an open start. "before 2027" -> (None, 2026); "in 2027" / "during 2027"
+# -> (2027, 2027); "by the end of 2027" -> (None, 2027). Anything vaguer
+# ("by 2027", a year in a name like "2028 primary") is not read as a window.
+_WINDOW_PATTERNS = [
+    (re.compile(r"\bbefore (?:the end of )?(20\d\d)\b", re.I),
+     lambda y, m: (None, y if "end of" in m.group(0).lower() else y - 1)),
+    (re.compile(r"\bby (?:the )?end of (20\d\d)\b", re.I), lambda y, m: (None, y)),
+    (re.compile(r"\b(?:in|during) (20\d\d)\b(?!\s*(?:election|primary|race|season|nfl|nba|nhl|mlb))", re.I),
+     lambda y, m: (y, y)),
+]
+
+
+def _window(question: str):
+    found = set()
+    for pat, conv in _WINDOW_PATTERNS:
+        for m in pat.finditer(question or ""):
+            found.add(conv(int(m.group(1)), m))
+    return found.pop() if len(found) == 1 else None
+
+
+def _windows_differ(question_a: str, question_b: str, today=None) -> bool:
+    """True when both questions name a time window and the windows differ.
+
+    The scanner matches markets by subject, so "pardon X in 2027" and "pardon
+    X before 2027" can pair up although no outcome pays both ways. Windows that
+    end in different years differ; so do an open start and a start in a later
+    year (a 2026 event counts for one and not the other). "in 2026" against
+    "before 2027", asked in 2026, is the same window.
+    """
+    wa, wb = _window(question_a), _window(question_b)
+    if not wa or not wb:
+        return False
+    if wa[1] != wb[1]:
+        return True
+    year = (today or datetime.now(timezone.utc).date()).year
+    return wa[0] != wb[0] and max(wa[0] or 0, wb[0] or 0) > year
+
+
+def _public_error(e: Exception) -> str:
+    """A short error for the published arbs.json.
+
+    str(e) of a requests error carries the full upstream URL, which names the
+    GitHub account; arbs.json is served on the live site, so only the kind of
+    failure goes in it. The full message still goes to the job log.
+    """
+    if isinstance(e, requests.HTTPError) and getattr(e, "response", None) is not None:
+        return "HTTP " + str(e.response.status_code)
+    if isinstance(e, requests.Timeout):
+        return "timed out"
+    if isinstance(e, requests.ConnectionError):
+        return "could not connect"
+    if isinstance(e, ValueError):
+        return "unreadable data"
+    return type(e).__name__
 
 
 def _parse_arb_js(text: str) -> dict:
@@ -137,7 +214,9 @@ def _normalize_race(r: dict, source_id: str) -> dict | None:
     if ret is None or ret < MIN_RETURN_PCT or ret > MAX_RETURN_PCT:
         return None
     gap_pp = abs(prob_a - prob_b) * 100.0
-    if (r["url_a"], r["url_b"]) in EXCLUDED_URL_PAIRS:
+    if _excluded_pair(r["url_a"], r["url_b"]):
+        return None
+    if _windows_differ(r.get("question_a", ""), r.get("question_b", "")):
         return None
     # Min tradeable size: drop dust arbs when BOTH legs' depth is known
     # and the binding (smaller) side can't absorb MIN_TRADEABLE contracts
@@ -164,9 +243,11 @@ def _normalize_race(r: dict, source_id: str) -> dict | None:
     days = _to_float(r.get("days_to_settle"))
     if days is None:
         days = _days_until(settle_date)
-    annual = _to_float(r.get("annualized_return_pct"))
-    if annual is None and days is not None:
-        annual = _annualize(ret, days)
+    # Annualized here for every row, one convention (2026-12-26). Upstream's
+    # number was simple interest (r * 365 / d) and set even under a week, so
+    # 6-day baskets showed 300-585%/yr beside this function's compounded,
+    # blank-under-a-week figures in the same sort.
+    annual = _annualize(ret, days)
     return {
         "source":   source_id,
         "category": r.get("category") or r.get("office") or "",
@@ -249,7 +330,7 @@ def main() -> int:
         except Exception as e:
             print(f"WARN: {src['id']} fetch/parse failed: {e}", file=sys.stderr)
             source_meta.append({"id": src["id"], "name": src["name"],
-                                "ok": False, "error": str(e)})
+                                "ok": False, "error": _public_error(e)})
             continue
         races = data.get("races") or []
         kept = [n for n in (_normalize_race(r, src["id"]) for r in races) if n]
