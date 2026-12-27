@@ -223,8 +223,10 @@ Worth knowing to answer questions about them:
   line at all, the page says whether an injury explains it — "IR (Hamstring)" is a
   different instruction from "no book has priced him yet".
 - **A tag ending "? N books priced him"** (2026-12-03) is a sidelining status the
-  sportsbooks contradict: two or more books posted his props for this week's game,
-  which they do not do for a player who is ruled out. He is ranked rather than
+  sportsbooks contradict: four or more books posted a yardage, receptions or
+  passing prop for this week's game, or seven his touchdown (two books of
+  anything until 2026-12-26), which they do not do for a player who is ruled
+  out. He is ranked rather than
   benched. Usually a status left over from last week (Kenneth Walker III read
   "Out" the night he played), or an IR player about to be activated.
 - **Nothing is stored server-side.** The Sleeper username lives in

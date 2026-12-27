@@ -125,9 +125,11 @@ a:hover { color: var(--red); }
 /* ─── Phone and tablet nav ────────────────────────────── */
 .nav-toggle { display: none; }
 .nav-toggle-label { display: none; }
-/* Menu-button layout below 1080px: the full nav needs about that much width
-   in one row, so between 720 and ~1060px it wrapped onto two rows. */
-@media (max-width: 1080px) {
+/* Menu-button layout below 1180px: the full nav needs about that much width
+   in one row, so between 720 and ~1060px it wrapped onto two rows. The
+   Politics menu (2026-10-31) widened it; until 2026-12-26 the breakpoint was
+   1080px and the nav sat on two rows, 106px tall, from 1081 to ~1179px. */
+@media (max-width: 1180px) {
     /* Visually hidden but focusable, so keyboard and screen-reader users can
        open the menu; display:none would take it out of the tab order. It
        stays display:none on desktop, where the menu is always open. The ring
@@ -211,7 +213,7 @@ a:hover { color: var(--red); }
 .site-nav .nav-dd-sub-menu a { padding: 8px 14px; }
 .site-nav .nav-dd-sub-menu a:hover { background: var(--paper-2); color: var(--red); }
 .site-nav .nav-dd-sub-menu a.active { color: var(--red); }
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
     /* No room to fly out sideways on a phone: indent in place instead. */
     .site-nav .nav-dd-sub-menu {
         display: flex; position: static; left: auto;

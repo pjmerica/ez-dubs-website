@@ -357,6 +357,9 @@ def site_nav(active_slug: str) -> str:
     html = DONOR.read_text(encoding="utf-8")
     nav = lift(r"[ \t]*<nav class=\"site-nav\">.*?</nav>", html, "the site nav in the calculator page")
     nav = nav.replace(' class="active"', "").replace(" has-active", "")
+    # The donor IS the calculator, so its own entry is "./": from here that
+    # would reload the politics page (2026-12-26).
+    nav = nav.replace('<a href="./">Arb Calculator</a>', '<a href="../arb-calculator/">Arb Calculator</a>')
     if "Politics" not in nav:
         raise ValueError("the calculator's nav has no Politics menu; add it to the site nav first")
     nav = nav.replace(f'<a href="../{active_slug}/">', f'<a href="./" class="active">', 1)

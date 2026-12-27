@@ -74,6 +74,8 @@
     hardrockbet: "Hard Rock",
     williamhill_us: "Caesars",
     pointsbetus: "PointsBet",
+    // Showed as the raw key "circasports" in the toggles and dots (2026-12-26).
+    circasports: "Circa",
   };
 
   const NONBOOK_SOURCES = { kalshi: "Kalshi" };
@@ -389,6 +391,22 @@
     pts += rec * (scoring.rec || 0);
     // A TE premium is per reception on top of the base rate.
     if (position === "TE" && scoring.bonusRecTe) pts += rec * scoring.bonusRecTe;
+    // Per-position reception bonuses some leagues add for backs and receivers.
+    if (position === "RB") pts += rec * rate("bonus_rec_rb", 0);
+    if (position === "WR") pts += rec * rate("bonus_rec_wr", 0);
+    // Stats no book prices, estimated from the lines that imply them
+    // (2026-12-26), each counted only where the league scores it. Ratios from
+    // weeks 1-15 of the lines archive: 0.26 carries per rushing-yard line (QB
+    // 0.257, RB 0.262), 0.090 completions and 0.0032 interceptions per
+    // passing-yard line (0.71 a game at a 223-yard line). Leaving them out
+    // put RBs 2.2 points low in a league paying 0.1 a carry and 0.1 a
+    // completion, and every QB about 0.7 high on his interceptions, which
+    // tilted superflex calls toward quarterbacks.
+    const CARRIES_PER_RUSH_YD = 0.26, CMP_PER_PASS_YD = 0.090, INT_PER_PASS_YD = 0.0032;
+    const rushYds = g("rush_yds"), passYds = g("pass_yds");
+    pts += rushYds * CARRIES_PER_RUSH_YD * rate("rush_att", 0);
+    pts += passYds * CMP_PER_PASS_YD * rate("pass_cmp", 0);
+    pts += passYds * INT_PER_PASS_YD * rate("pass_int", 0);
     return Math.round(pts * 100) / 100;
   }
 
@@ -879,7 +897,9 @@
         "Points this kicker's own team is expected to score, from the spread " +
         "and total. It splits into the field goals and extra points below. " +
         line));
-      out.push(chip("FG", sp.detail.fgs.toFixed(1),
+      // detail.fgs is ATTEMPTS (see kickerPoints); the chip says made, so it
+      // shows makes (2026-12-26: it showed 1.9 attempts as "made", 1.7 real).
+      out.push(chip("FG", (sp.detail.fgs * FG_MAKE_RATE).toFixed(1),
         "Expected field goals made. " + line));
       out.push(chip("XP", sp.detail.xps.toFixed(1),
         "Expected extra points made. " + line));
@@ -1394,7 +1414,14 @@
           matchup: p.matchup, points: pts, wasStarter: false,
         }]), slots);
       const gain = Math.round((withHim.total - base) * 10) / 10;
-      if (gain <= 0) continue;
+      // A pickup has to be worth the move (2026-12-26). In weeks 1-15 the
+      // higher-projected of two players outscored the other 53% of the time
+      // under half a point apart and 58% at 0.5-1, so a +0.3 suggestion was a
+      // coin flip shown to a decimal. Kickers need more: the kicker model
+      // showed no measurable skill (r = 0.07 over 391 kicker-games). Filling
+      // an empty slot is always a gain.
+      const minGain = emptySlot ? 0 : p.position === "K" ? 2.0 : 1.0;
+      if (gain <= 0 || gain < minGain) continue;
 
       // Name who he displaces, which is the part that makes the gain legible.
       const nowStarting = new Set(withHim.picks.filter(Boolean).map((x) => x.name));
@@ -1439,7 +1466,8 @@
     if (!gains.length) {
       return '<div class="sitstart-section">Free agents</div>' +
         '<div class="verdict c-dim" style="font-size:13px">' +
-        "Nothing on the wire projects above your current starters this week." +
+        "No free agent would add a point or more to your lineup this week " +
+        "(two for a kicker, whose projections are the least reliable)." +
         (fas.length ? " (" + fas.length + " unrostered players do have lines.)" : "") +
         "</div>";
     }
@@ -1651,7 +1679,7 @@
       if (r.unpriced) {
         const doneSp = sleeperPlayed && sleeperPlayed.get(r.playerId);
         if (doneSp) {
-          played.push({ ...r, actual: doneSp.points, locked: r.starter });
+          played.push({ ...r, actual: playedPoints(doneSp, lg.scoring), locked: r.starter });
           continue;
         }
         const sp = specialPoints(r.position === "DST" ? "DEF" : r.position,
@@ -1684,7 +1712,7 @@
       // the decision is gone, so he must not compete for a slot.
       const done = sleeperPlayed && sleeperPlayed.get(r.playerId);
       if (done) {
-        played.push({ ...r, actual: done.points, locked: r.starter });
+        played.push({ ...r, actual: playedPoints(done, lg.scoring), locked: r.starter });
         continue;
       }
 
@@ -1902,11 +1930,21 @@
           "early in the week and fills in by Sunday.</span></div>";
       }
     }
-    if (unresolved.length) {
-      html += '<div class="sitstart-section">Not recognised (' +
-        unresolved.length + ")</div>" +
+    const teamless = unresolved.filter((r) => r.noTeam);
+    if (teamless.length) {
+      html += '<div class="sitstart-section">Not on an NFL roster (' +
+        teamless.length + ")</div>" +
         '<div class="verdict c-dim" style="font-size:13px">' +
-        escapeHtml(unresolved.map((r) => r.name).join(", ")) +
+        escapeHtml(teamless.map((r) => r.name).join(", ")) +
+        "<br />Sleeper lists no NFL team for " + (teamless.length === 1 ? "him" : "them") +
+        ", so there is no game to play this week.</div>";
+    }
+    const unknownIds = unresolved.filter((r) => !r.noTeam);
+    if (unknownIds.length) {
+      html += '<div class="sitstart-section">Not recognised (' +
+        unknownIds.length + ")</div>" +
+        '<div class="verdict c-dim" style="font-size:13px">' +
+        escapeHtml(unknownIds.map((r) => r.name).join(", ")) +
         "<br />These roster spots did not match a player in Sleeper's own " +
         "player list, so nothing can be said about them. Usually a very " +
         "recent signing; the list refreshes with the rest of the data.</div>";
@@ -2038,9 +2076,14 @@
       if ($chips) $chips.innerHTML = "";
       return;
     }
+    // The strip is redrawn after every league click; keep keyboard focus on
+    // the chip it was on (2026-12-26), and say which league is shown.
+    const focusedIdx = $chips.contains(document.activeElement)
+      ? document.activeElement.dataset.idx : null;
+    const pressed = (i) => '" aria-pressed="' + (i === sleeperLeagueIdx ? "true" : "false");
     $chips.innerHTML = sl.leagues.map((lg, i) => {
       if (lg.bestBall) {
-        return '<button class="chip' + (i === sleeperLeagueIdx ? " active" : "") +
+        return '<button class="chip' + (i === sleeperLeagueIdx ? " active" : "") + pressed(i) +
           '" data-idx="' + i + '" title="Best ball: Sleeper sets this lineup ' +
           'automatically">' + escapeHtml(lg.name || "League " + (i + 1)) +
           ' <span class="chip-bb">auto</span></button>';
@@ -2055,14 +2098,24 @@
         ? (n === 1 ? "1 change suggested" : n + " changes suggested")
         : n === 0 ? "Lineup is already optimal" : (lg.name || "");
       return '<button class="chip' + (i === sleeperLeagueIdx ? " active" : "") +
-        (n ? " has-swaps" : "") +
+        (n ? " has-swaps" : "") + pressed(i) +
         '" data-idx="' + i + '" title="' + escapeHtml(tip) + '">' +
         escapeHtml(lg.name || "League " + (i + 1)) + badge + "</button>";
     }).join("");
+    if (focusedIdx != null) {
+      const $back = $chips.querySelector('.chip[data-idx="' + focusedIdx + '"]');
+      if ($back) $back.focus();
+    }
     $chips.querySelectorAll(".chip").forEach((c) => {
       c.addEventListener("click", () => {
         sleeperLeagueIdx = Number(c.dataset.idx) || 0;
-        renderSleeperChips();
+        // Mark it here; renderSleeper redraws the strip when it finishes. A
+        // full redraw first doubled the work (it re-estimates every other
+        // league's swap count), about 95 ms a click with four leagues.
+        $chips.querySelectorAll(".chip").forEach((x) => {
+          x.classList.toggle("active", x === c);
+          x.setAttribute("aria-pressed", x === c ? "true" : "false");
+        });
         renderSleeper();
       });
     });
@@ -2141,41 +2194,96 @@
     return (wk && wk.season) || String(new Date().getFullYear());
   }
 
-  async function loadSleeperPlayed(season, week) {
+  // A played player's points in this league's own scoring (2026-12-26): the
+  // stats Sleeper recorded times the league's scoring_settings, which is how
+  // Sleeper scores them (it matched all 170 rostered players, K and DEF
+  // included, in a week-15 check). "Banked" used to be half-PPR in every
+  // league, beside projections in the league's scoring.
+  function playedPoints(done, scoring) {
+    if (!done) return null;
+    const raw = scoring && scoring.raw;
+    if (!done.stats || !raw) return done.points;
+    let t = 0;
+    for (const [k, rate] of Object.entries(raw)) {
+      const v = done.stats[k];
+      if (typeof v === "number" && typeof rate === "number") t += v * rate;
+    }
+    return Math.round(t * 100) / 100;
+  }
+
+  async function loadSleeperPlayed(season, week, force) {
     // Keyed by season and week, not just "already loaded". Both current callers
     // pass the same week so the old unconditional cache happened to be
     // correct, but it would have served last week's played flags after a week
     // rollover -- silently locking slots for players who have not kicked off.
+    // `force` re-reads it (an open tab during the games, refreshMarketData).
     const key = season + ":" + week;
-    if (sleeperPlayed && sleeperPlayedKey === key) return sleeperPlayed;
-    sleeperPlayedKey = key;
-    sleeperPlayed = new Map();
+    if (!force && sleeperPlayed && sleeperPlayedKey === key) return sleeperPlayed;
+    // Built aside and swapped in when complete: a redraw while the request is
+    // out must not see an empty map, which reads as "nobody has played".
+    const next = new Map();
     try {
       const stats = await sleeperJson(
         "/stats/nfl/regular/" + season + "/" + week);
       for (const [pid, v] of Object.entries(stats || {})) {
         if (!v || !v.gp) continue;
-        sleeperPlayed.set(String(pid), {
+        next.set(String(pid), {
           points: v.pts_half_ppr != null ? v.pts_half_ppr : null,
           snaps: v.off_snp != null ? v.off_snp : null,
+          // Every stat Sleeper recorded, so playedPoints can score it the
+          // league's own way.
+          stats: v,
         });
       }
     } catch (e) {
-      // Not fatal: without it the lineup just cannot mark played slots.
+      // Not fatal: without it the lineup just cannot mark played slots. A
+      // failed re-read keeps the flags this week already had.
       console.warn("Sleeper stats unavailable", e);
+      if (sleeperPlayed && sleeperPlayedKey === key) return sleeperPlayed;
     }
+    sleeperPlayed = next;
+    sleeperPlayedKey = key;
     return sleeperPlayed;
   }
 
-  async function loadSleeperUser(username) {
+  // Drop the signed-in account's leagues and lists and show why (2026-10-20,
+  // widened 2026-12-26). Left on screen under an error they read as the
+  // results for the name just typed, and a later redraw (a book toggle, the
+  // live-status refresh) brought the old account's lineup back. The typed
+  // name and the remembered username are left alone.
+  function dropSleeperAccount(verdictHtml, status) {
+    sleeperLive = null;
+    sleeperPlayed = null;
+    sleeperPlayedKey = null;
+    cache["matchups"] = {};
     clearSwapCounts();
+    const $chips = document.getElementById("sleeper-league-chips");
+    if ($chips) $chips.innerHTML = "";
+    const $meta = document.getElementById("sleeper-meta");
+    if ($meta) $meta.textContent = "";
+    const verdict = '<div class="verdict">' + verdictHtml + "</div>";
+    const $out = document.getElementById("sleeper-output");
+    if ($out) $out.innerHTML = verdict;
+    const $root = document.getElementById("rooting-output");
+    if ($root) $root.innerHTML = verdict;
+    sleeperStatus(status, true);
+  }
+
+  // Each sign-in takes a number (2026-12-26). One that finishes after a newer
+  // sign-in, or after a sign-out, is stale and changes nothing: a sign-out
+  // pressed while a sign-in was loading used to be undone when it landed, and
+  // a second sign-in typed meanwhile was silently ignored.
+  let sleeperGen = 0;
+
+  async function loadSleeperUser(username) {
     const name = (username || "").trim().replace(/^@/, "");
     if (!name) { sleeperStatus("Enter a username first.", true); return; }
-    if (sleeperBusy) return;
+    const gen = ++sleeperGen;
+    const stale = () => gen !== sleeperGen;
+    clearSwapCounts();
     sleeperBusy = true;
     sleeperStatus("Looking up " + name + "…");
 
-    const $out = document.getElementById("sleeper-output");
     try {
       // The player map with Sleeper's live injury statuses, read alongside the
       // account lookups below rather than before them: nothing needs it until
@@ -2192,42 +2300,24 @@
       } catch (e) {
         user = null;
       }
+      if (stale()) return;
       if (!user || !user.user_id) {
-        // Drop the previous account's leagues and lists (2026-10-20). Left on
-        // screen under this error, they read as the results for the name just
-        // typed: Root For/Against kept a full list for the last account beside
-        // "No Sleeper user named ...", and Start/Sit kept its league chips. The
-        // typed name and the remembered username are left alone.
-        sleeperLive = null;
-        sleeperPlayed = null;
-        sleeperPlayedKey = null;
-        cache["matchups"] = {};
-        const $chips = document.getElementById("sleeper-league-chips");
-        if ($chips) $chips.innerHTML = "";
-        const $meta = document.getElementById("sleeper-meta");
-        if ($meta) $meta.textContent = "";
-        const verdict = '<div class="verdict">No Sleeper account found for ' +
+        dropSleeperAccount("No Sleeper account found for " +
           '<span class="unmatched">' + escapeHtml(name) + "</span>. " +
           "Usernames are case-insensitive but must match exactly otherwise: " +
-          "check it on your Sleeper profile.</div>";
-        if ($out) $out.innerHTML = verdict;
-        const $root = document.getElementById("rooting-output");
-        if ($root) $root.innerHTML = verdict;
-        sleeperStatus("No Sleeper user named " + name + ".", true);
-        sleeperBusy = false;
+          "check it on your Sleeper profile.",
+          "No Sleeper user named " + name + ".");
         return;
       }
 
       const season = sleeperSeason();
       const leagues = await sleeperJson(
         "/user/" + user.user_id + "/leagues/nfl/" + season) || [];
+      if (stale()) return;
       if (!leagues.length) {
-        sleeperStatus("No " + season + " NFL leagues for this user.", true);
-        if ($out) {
-          $out.innerHTML = '<div class="verdict">' + escapeHtml(user.display_name || name) +
-            " has no " + escapeHtml(season) + " NFL leagues on Sleeper.</div>";
-        }
-        sleeperBusy = false;
+        dropSleeperAccount(escapeHtml(user.display_name || name) +
+          " has no " + escapeHtml(season) + " NFL leagues on Sleeper.",
+          "No " + season + " NFL leagues for this user.");
         return;
       }
 
@@ -2240,6 +2330,7 @@
       const rosterSets = await Promise.all(leagues.map((lg) =>
         sleeperJson("/league/" + lg.league_id + "/rosters").catch(() => null)));
       await mapReady;
+      if (stale()) return;
       const pmap = (cache["sleeperPlayers"] || {}).players || {};
 
       leagues.forEach((lg, i) => {
@@ -2257,12 +2348,15 @@
             if (e) rosteredKeys.add(normPlayerName(e[0]));
           }
         }
+        const teamless = (cache["sleeperPlayers"] || {}).teamless || {};
         const roster = (mine.players || []).map((pid) => {
           const e = pmap[String(pid)];
           const pos = e ? e[1] : null;
+          const noTeam = !e && teamless[String(pid)];
           return {
             playerId: String(pid),
-            name: e ? e[0] : "Unknown (" + pid + ")",
+            name: e ? e[0] : noTeam || "Unknown (" + pid + ")",
+            noTeam: !!noTeam,
             position: pos,
             team: e ? e[2] : null,
             starter: starters.has(pid),
@@ -2305,14 +2399,18 @@
       });
 
       if (!built.length) {
-        sleeperStatus("Found leagues but no roster owned by this user.", true);
-        sleeperBusy = false;
+        dropSleeperAccount(escapeHtml(user.display_name || name) + " is in " +
+          leagues.length + " " + escapeHtml(season) + " NFL league" +
+          (leagues.length === 1 ? "" : "s") + " on Sleeper but owns no roster in " +
+          (leagues.length === 1 ? "it" : "any of them") + ".",
+          "Found leagues but no roster owned by this user.");
         return;
       }
 
       // Which of these players have already played this week.
       const wkNow = cache["weekly"] && cache["weekly"].week;
       if (wkNow) await loadSleeperPlayed(season, wkNow);
+      if (stale()) return;
 
       sleeperLive = { username: user.display_name || name,
                       userId: user.user_id, leagues: built };
@@ -2333,9 +2431,10 @@
         loadRootingData().then(renderRooting);
       }
     } catch (e) {
-      sleeperStatus("Sleeper request failed: " + (e && e.message ? e.message : e), true);
+      if (!stale()) sleeperStatus("Sleeper request failed: " + (e && e.message ? e.message : e), true);
     } finally {
-      sleeperBusy = false;
+      // A newer sign-in owns the flag now; a sign-out has already cleared it.
+      if (!stale()) sleeperBusy = false;
     }
   }
 
@@ -2514,7 +2613,7 @@
    *
    * Sportsbooks take a player's props down when he is ruled out, so a prop
    * posted for his game this week, before it kicks off, is evidence he is
-   * expected to play, and newer than any stale status. It needs two books:
+   * expected to play, and newer than any stale status. It first needed two books:
    * one slow book can leave a touchdown price up for a player who is out
    * (Colston Loveland, Out, one book's TD price, the same day). Kalshi does
    * not count (its markets are listed mechanically), nor does a projection
@@ -2522,8 +2621,18 @@
    * eight books priced, i.e. players the market expects to be activated; their
    * tag says so, and if they are not activated the books pull the lines and the
    * pre-kickoff refresh benches them again.
+   *
+   * Raised 2026-12-26 after a backtest of weeks 1-15. Two or three books
+   * quoting only a touchdown price usually meant a stale line: 86% of those
+   * players did not play (39% even with yardage props at two or three books).
+   * With yardage, receptions or passing props at four or more books it was
+   * 1.3%, and touchdown-only at seven or more 3.6%. So it now takes a prop
+   * other than the touchdown at MARKET_OVERRULES_BOOKS books, or the
+   * touchdown alone at MARKET_OVERRULES_TD_BOOKS. Walker had eight books on
+   * rushing, receiving and his touchdown.
    */
-  const MARKET_OVERRULES_BOOKS = 2;
+  const MARKET_OVERRULES_BOOKS = 4;
+  const MARKET_OVERRULES_TD_BOOKS = 7;
   let bookPricedCache = { oa: null, gl: null, map: new Map() };
   function bookPricedGames() {
     const oa = cache["oddsapi"], gl = cache["gamelines"];
@@ -2534,12 +2643,17 @@
     }
     const map = new Map();   // name key -> [{ kickoff, books }], one per game
     for (const p of ((oa || {}).players || [])) {
-      let books = 0;
-      for (const s of Object.values(p.stats || {})) {
-        if (s && s.line != null) books = Math.max(books, +s.books || (s.quotes || []).length || 0);
+      let props = 0, td = 0;
+      for (const [k, s] of Object.entries(p.stats || {})) {
+        if (!s || s.line == null) continue;
+        const n = +s.books || (s.quotes || []).length || 0;
+        if (k === "any_tds") td = Math.max(td, n);
+        else props = Math.max(props, n);
       }
+      const books = Math.max(props, td);
       const kickoff = kickoffOf.get((p.matchup || "").trim());
-      if (books < MARKET_OVERRULES_BOOKS || !isFinite(kickoff)) continue;
+      if ((props < MARKET_OVERRULES_BOOKS && td < MARKET_OVERRULES_TD_BOOKS) ||
+          !isFinite(kickoff)) continue;
       const k = normPlayerName(p.name);
       if (!map.has(k)) map.set(k, []);
       map.get(k).push({ kickoff, books });
@@ -2661,17 +2775,21 @@
   // shape: [name, pos, team] plus [status] or [status, bodyPart].
   function overlayStatuses(map, live) {
     const players = { ...((map && map.players) || {}) };
+    // Players on no NFL team, which the map leaves out: their names only, so
+    // a fantasy roster holding one (Aaron Rodgers, 2026-12-26) names him
+    // instead of showing "Unknown (96)".
+    const teamless = {};
     let changed = 0, added = 0;
     for (const [pid, s] of live) {
       const e = players[pid];
-      if (!e && !s.team) continue;   // a free agent, which the map leaves out too
+      if (!e && !s.team) { if (s.name) teamless[pid] = s.name; continue; }
       const base = e ? [e[0], e[1], s.team || e[2]] : [s.name || pid, s.pos, s.team];
       const next = s.status ? base.concat([s.status], s.part ? [s.part] : []) : base;
       if (!e) added++;
       else if (next.join("|") !== e.join("|")) changed++;
       players[pid] = next;
     }
-    return { ...map, players, live: { at: Date.now(), changed, added } };
+    return { ...map, players, teamless, live: { at: Date.now(), changed, added } };
   }
 
   // The player map. With `live`, Sleeper's current statuses are laid over it,
@@ -2746,10 +2864,69 @@
     const $rt = document.getElementById("rooting-view");
     if ($rt && !$rt.classList.contains("hidden")) renderRooting();
   }
+  /* Lines, kickoff times and played flags on a tab left open (2026-12-26).
+   * loadData fetched each file once, so the pre-kickoff refreshes never
+   * reached an open page, and neither did Sleeper's played flags: a game
+   * that had kicked off still ranked its players, could offer one as SWAP IN,
+   * and Root For/Against's scores froze. Every ten minutes in view (or on
+   * coming back to the tab), re-read the three market files, and while
+   * signed in Sleeper's stats for the week; redraw only if something moved.
+   */
+  const MARKET_TTL_MS = 10 * 60 * 1000;
+  let marketCheckedAt = Date.now();
+  const viewShown = (v) => {
+    const el = document.getElementById(v + "-view");
+    return !!el && !el.classList.contains("hidden");
+  };
+  async function refreshMarketData() {
+    if (document.hidden || sleeperBusy) return;
+    if (Date.now() - marketCheckedAt <= MARKET_TTL_MS) return;
+    marketCheckedAt = Date.now();
+    const files = [["weekly", "weekly.json"], ["oddsapi", "oddsapi.json"],
+                   ["gamelines", "gamelines.json"]];
+    const fresh = await Promise.all(files.map(([, f]) => fetchJson(f).catch(() => null)));
+    let changed = false;
+    files.forEach(([k], i) => {
+      const f = fresh[i];
+      if (!f) return;                    // a failed read keeps what the page has
+      if (!cache[k] || cache[k].lastUpdated !== f.lastUpdated) { cache[k] = f; changed = true; }
+    });
+    const gen = sleeperGen;
+    const wk = cache["weekly"] && cache["weekly"].week;
+    if (sleeperLive && wk) {
+      const before = sleeperPlayed;
+      await loadSleeperPlayed(sleeperSeason(), wk, true);
+      if (gen !== sleeperGen) return;    // signed out or in again meanwhile
+      const sig = (m) => m ? [...m].map(([id, v]) => id + ":" + v.points).sort().join(",") : "";
+      if (sig(before) !== sig(sleeperPlayed)) changed = true;
+    }
+    if (!changed) {
+      // Scores still move during games even when no file did.
+      if (sleeperLive && viewShown("rooting")) {
+        cache["matchups"] = {};
+        loadRootingData().then(renderRooting);
+      }
+      return;
+    }
+    clearSwapCounts();
+    if (sleeperLive) { renderSleeperChips(); renderSleeper(); }
+    if (viewShown("rooting") && sleeperLive) {
+      cache["matchups"] = {};
+      loadRootingData().then(renderRooting);
+    }
+    if (viewShown("spread")) renderSpread();
+    if (viewShown("proj")) renderProj();
+    if (viewShown("sitstart")) renderSitStart();
+  }
+
+  const refreshOpenTab = () => {
+    refreshMarketData().catch((e) => console.warn("market refresh failed", e));
+    refreshLiveStatuses();
+  };
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) refreshLiveStatuses();
+    if (!document.hidden) refreshOpenTab();
   });
-  setInterval(refreshLiveStatuses, 60 * 1000);
+  setInterval(refreshOpenTab, 60 * 1000);
 
   /* Flags a row whose usage is a projection, not a market price.
    *
@@ -3341,7 +3518,12 @@
     }
     $out.innerHTML = html;
     const $all = document.getElementById("spread-all");
-    if ($all) $all.addEventListener("click", () => { spreadAll = !spreadAll; renderSpread(); });
+    // The redraw replaces the button, so put focus back on the new one.
+    if ($all) $all.addEventListener("click", () => {
+      spreadAll = !spreadAll; renderSpread();
+      const $again = document.getElementById("spread-all");
+      if ($again) $again.focus();
+    });
   }
 
   async function showSpreadView() {
@@ -3409,8 +3591,10 @@
     $view.querySelectorAll(".spread-pos .chip").forEach((b) => {
       b.addEventListener("click", () => {
         spreadPos = b.dataset.pos;
-        $view.querySelectorAll(".spread-pos .chip").forEach((x) =>
-          x.classList.toggle("active", x === b));
+        $view.querySelectorAll(".spread-pos .chip").forEach((x) => {
+          x.classList.toggle("active", x === b);
+          x.setAttribute("aria-pressed", x === b ? "true" : "false");
+        });
         renderSpread();
       });
     });
@@ -3523,6 +3707,24 @@
     return r.lines[key];
   }
 
+  // Lower case, accents and punctuation off, one space between words.
+  function searchKey(s) {
+    return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[.'\u2019`]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  }
+  // Team abbreviation -> searchable full name ("det" -> "detroit lions"), from
+  // the game lines, which carry both.
+  function teamNameIndex() {
+    const m = new Map();
+    for (const g of ((cache["gamelines"] || {}).games || [])) {
+      if (g.home && g.homeName) m.set(g.home, searchKey(g.homeName));
+      if (g.away && g.awayName) m.set(g.away, searchKey(g.awayName));
+    }
+    // Sleeper says JAX where the game lines say JAC.
+    if (m.has("JAC") && !m.has("JAX")) m.set("JAX", m.get("JAC"));
+    return m;
+  }
+
   function renderProj() {
     const $out = document.getElementById("proj-output");
     if (!$out) return;
@@ -3534,12 +3736,21 @@
     const $stn = document.getElementById("proj-started-n");
     if ($stn) $stn.textContent = " (" + nStarted + ")";
 
+    // Search ignores case, punctuation and spacing, and knows team names
+    // (2026-12-26): "aj brown", "amon ra", "jj mccarthy", "st brown" and
+    // "lions" all found nothing, because names carry dots and hyphens.
     const q = projQuery.trim().toLowerCase();
-    let rows = all.filter((r) =>
-      (projTdOnly || !r.tdOnly) && (projStarted || !r.started) &&
-      (projPos === "ALL" || r.position === projPos) &&
-      (!q || r.name.toLowerCase().includes(q) || r.team.toLowerCase() === q ||
-       (gameLabel(r.matchup) || "").toLowerCase().includes(q)));
+    const qk = searchKey(q), qTight = qk.replace(/ /g, "");
+    const teamNames = teamNameIndex();
+    let rows = all.filter((r) => {
+      if (!((projTdOnly || !r.tdOnly) && (projStarted || !r.started) &&
+            (projPos === "ALL" || r.position === projPos))) return false;
+      if (!q) return true;
+      const nk = searchKey(r.name);
+      return nk.includes(qk) || (qTight.length > 1 && nk.replace(/ /g, "").includes(qTight)) ||
+        r.team.toLowerCase() === q || (teamNames.get(r.team) || "").includes(qk) ||
+        (gameLabel(r.matchup) || "").toLowerCase().includes(q);
+    });
 
     if (!rows.length) {
       // Say which filter emptied the list: by Monday night every game has
@@ -3652,7 +3863,12 @@
     if ($out) $out.addEventListener("click", (e) => {
       const t = e.target && e.target.closest ? e.target : null;
       if (!t) return;
-      if (t.closest("#proj-all")) { projAll = !projAll; renderProj(); return; }
+      if (t.closest("#proj-all")) {
+        projAll = !projAll; renderProj();
+        const $again = document.getElementById("proj-all");
+        if ($again) $again.focus();
+        return;
+      }
       const b = t.closest(".proj-sort");
       if (!b) return;
       const k = b.dataset.key;
@@ -3699,15 +3915,22 @@
     // failed, the page used to look normal until a lookup came back with no
     // prices at all, and nothing said why (2026-10-21). A later call that
     // succeeds (loadData runs again per view) takes the notice down.
+    // It reads the same on every tab (2026-12-26: "lineups cannot be priced"
+    // was wrong on Book Spread and Vegas Projections) and uses the site's one
+    // notice style, .load-error. The views are hidden behind it, so an empty
+    // state ("lines usually post by Thursday") does not contradict it.
     const unpriced = !cache["weekly"] && !cache["oddsapi"];
+    document.body.classList.toggle("lines-unloaded", unpriced);
     let $err = document.getElementById("data-load-error");
     if (unpriced && !$err) {
       $err = document.createElement("p");
       $err.id = "data-load-error";
-      $err.className = "callout callout-error";
+      $err.className = "callout callout-error load-error";
       $err.setAttribute("role", "alert");
-      $err.textContent = "This week's betting lines could not be loaded, so lineups " +
-        "cannot be priced right now. Refresh to try again.";
+      const $lead = document.createElement("strong");
+      $lead.textContent = "This week's betting lines could not be loaded.";
+      $err.append($lead, " Nothing on this page can be projected without them. " +
+        "Refresh the page to try again.");
       const $main = document.querySelector("main");
       if ($main) $main.insertBefore($err, $main.firstChild);
     } else if (!unpriced && $err) {
@@ -3854,6 +4077,9 @@
   });
 
   function sleeperSignOut() {
+    // Any sign-in still loading is now stale and will not sign back in.
+    sleeperGen++;
+    sleeperBusy = false;
     sleeperLive = null;
     sleeperPlayed = null;
     sleeperPlayedKey = null;
@@ -3918,10 +4144,13 @@
    * window.LINEUP_DEFAULT_VIEW; a URL hash overrides it, so an existing
    * deep-link still works. Falls back to the first tab when neither is set.
    */
-  const VALID_VIEWS = new Set(["sitstart", "sleeper", "rooting", "spread", "proj"]);
+  // Only views this page has (2026-12-26): each site page keeps one, so
+  // /nfl-start-sit/#spread used to hide the only view and leave a blank page.
+  const VALID_VIEWS = new Set(["sitstart", "sleeper", "rooting", "spread", "proj"]
+    .filter((v) => document.getElementById(v + "-view")));
   const hashView = (window.location.hash || "").replace(/^#/, "");
   const wanted = VALID_VIEWS.has(hashView) ? hashView
     : VALID_VIEWS.has(window.LINEUP_DEFAULT_VIEW) ? window.LINEUP_DEFAULT_VIEW
-    : "sitstart";
+    : ([...VALID_VIEWS][0] || "sitstart");
   loadData().then(() => showView(wanted));
 })();

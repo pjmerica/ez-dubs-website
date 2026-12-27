@@ -51,6 +51,11 @@ check("found the site's pages", PAGES.length >= 6, String(PAGES.length));
 
 const linkSets = new Map();
 let broken = 0;
+// label -> { target file -> pages linking there }. One label must lead to one
+// page from everywhere (2026-12-26): six pages linked "Arb Calculator" to
+// "./", copied from the calculator's own nav, so it reloaded the page you
+// were on. Every such link resolved, so the check above could not see it.
+const targetsByLabel = new Map();
 
 for (const [name, rel] of PAGES) {
   const abs = path.join(ROOT, rel);
@@ -83,6 +88,13 @@ for (const [name, rel] of PAGES) {
     }
     const ok = fs.existsSync(cand);
     if (!ok) broken++;
+    if (ok && l.text) {
+      const t = path.relative(ROOT, cand).replace(/\\/g, "/");
+      if (!targetsByLabel.has(l.text)) targetsByLabel.set(l.text, new Map());
+      const m = targetsByLabel.get(l.text);
+      if (!m.has(t)) m.set(t, []);
+      m.get(t).push(name);
+    }
     check(`${name}: nav link "${l.text || l.href}" resolves`, ok,
           `${l.href} -> ${path.relative(ROOT, cand).replace(/\\/g, "/")} (missing)`);
   }
@@ -143,6 +155,21 @@ check("the nav offers the same items on every page", sigs.size === 1,
       sigs.size > 1
         ? [...sigs].map(([s, ps]) => `${ps.join(", ")}:\n          ${s.slice(0, 160)}`).join("\n        ")
         : "");
+
+for (const [label, targets] of targetsByLabel) {
+  check(`nav item "${label}" leads to one page from every page`, targets.size === 1,
+        [...targets].map(([t, ps]) => `${t} from ${ps.join(", ")}`).join("\n        "));
+}
+
+// The 404 page lists the site's pages; it had fallen to 6 of 12 (2026-12-26).
+// sitemap.xml is the list of record.
+const sitemap = path.join(ROOT, "sitemap.xml"), notFound = path.join(ROOT, "404.html");
+if (fs.existsSync(sitemap) && fs.existsSync(notFound)) {
+  const nf = fs.readFileSync(notFound, "utf8");
+  for (const m of fs.readFileSync(sitemap, "utf8").matchAll(/<loc>https?:\/\/[^/]+(\/[^<]*)<\/loc>/g)) {
+    check(`404 page links ${m[1]}`, nf.includes(`href="${m[1]}"`));
+  }
+}
 
 console.log(`\n${PAGES.length} page(s) checked, ${broken} broken nav link(s)`);
 console.log(`${pass} passed, ${fails.length} failed`);

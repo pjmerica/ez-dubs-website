@@ -240,12 +240,36 @@ dispatch either workflow with `test_kickoffs` (comma-separated ISO times).
 
 **Books overrule a stale "not playing" (2026-12-03).** Sleeper keeps a game's
 designation until the next week's report replaces it, so Out/IR can be days
-stale. When two or more sportsbooks have posted a player's props for his game
+stale. When enough sportsbooks have posted a player's props for his game
 this week, before kickoff, Start/Sit ranks him anyway and his tag reads e.g.
 "Out (Groin)? 8 books priced him" (`marketInjury` in app.js; lineup, league
-chip count and free agents). One book is not enough (a slow book left a TD
-price up for an Out player that day); Kalshi and projection fills never count.
-On a fresh map it fires only for IR players the books expect to be activated.
+chip count and free agents). Enough is **four books on a yardage, receptions
+or passing prop, or seven on the touchdown alone** (`MARKET_OVERRULES_BOOKS`,
+`_TD_BOOKS`; it was two books of anything until 2026-12-26). A weeks 1-15
+backtest found 86% of players with only a touchdown price at two or three
+books did not play; at four books on another prop it was 1.3%, at seven on
+the touchdown 3.6%. Kalshi and projection fills never count. On a fresh map it
+fires only for IR players the books expect to be activated.
+
+**Open tabs pick up new lines (2026-12-26).** Each minute in view, or on
+coming back to the tab, a page whose market files are over ten minutes old
+re-reads `weekly.json`, `oddsapi_weekly.json` and `gamelines.json` (and, signed
+in, Sleeper's stats for the week) and redraws only if one changed
+(`refreshMarketData`). Before that a page opened Sunday morning never saw the
+pre-kickoff refreshes, and a game that had kicked off could still be offered
+as a swap.
+
+**League scoring, as Sleeper scores it (2026-12-26).** Points already played
+are the stats Sleeper recorded times the league's `scoring_settings`
+(`playedPoints`; it matched Sleeper's own totals for all 170 rostered players
+in a week-15 check); they used to be half PPR in every league. Projections
+(`leaguePoints`) now also count the per-position reception bonuses and, where
+a league scores them, carries, completions and interceptions estimated from
+the yardage lines (0.26 carries per rushing yard, 0.090 completions and
+0.0032 interceptions per passing yard, from the lines archive). Free agents
+are suggested only for a gain of a point or more (two for a kicker), and a
+player Sleeper lists with no NFL team gets his own "Not on an NFL roster"
+section instead of "Not recognised".
 
 **Injury statuses are read live from Sleeper at sign-in (2026-12-09).** The
 mirrored `sleeper_players.json` was only rebuilt with upstream's props scrape
@@ -364,7 +388,7 @@ corners, rules and dotted row lines instead of boxes, no emoji in the UI.
   switch to Google Fonts without changing the CSP on every page. 404.html can't
   link site.css (its CSP allows inline styles only), so it carries its own
   `@font-face` copies by absolute path.
-- **site.css is linked as `site.css?v=box-score-6`** so a deploy does not pair
+- **site.css is linked as `site.css?v=box-score-7`** so a deploy does not pair
   new HTML with the 10-minute-cached old stylesheet. Bump the tag on the six
   hand-made pages after any site.css change and re-run the NFL port (it copies
   the link from the calculator). The two politics pages are locked and keep the
@@ -372,7 +396,7 @@ corners, rules and dotted row lines instead of boxes, no emoji in the UI.
   site.css change up to 10 minutes later.
 - **The phone menu scrolls inside itself** (2026-11-13). Open, it is about
   860px tall, and the nav is sticky, so on most phones its last entries sat
-  below the screen and could not be scrolled to. At 1080px and below
+  below the screen and could not be scrolled to. At 1180px and below
   `.site-nav` has `max-height: 100dvh; overflow-y: auto`, and
   `verify_nav.test.js` fails if that rule goes.
 - **Shared page pieces** in site.css: `.kicker` (red label over a headline)
@@ -423,7 +447,10 @@ colour values are the old theme's). What still holds:
   `<style>`**, so page rules still come after it; don't move the link.
   `verify_shared_css.test.js` fails if a page stops linking it or an inline copy
   creeps back. The nav and footer *markup* are still per page;
-  `verify_nav.test.js` keeps the nav in sync.
+  `verify_nav.test.js` keeps the nav in sync: every menu label leads to one
+  page from every page (the NFL and politics pages' "Arb Calculator" was the
+  donor's own `./`, so it reloaded the page, until 2026-12-26), and 404.html
+  links every page in `sitemap.xml`.
 - `frame-ancestors` in a `<meta>` tag does nothing. Chrome ignores it there (and
   logged a console error about it on every page load until it was removed from
   the six pages that had it, 2026-10-20), and GitHub Pages cannot set response

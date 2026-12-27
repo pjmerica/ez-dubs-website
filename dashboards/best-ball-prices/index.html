@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://formspree.io; font-src 'self'; base-uri 'self'; form-action 'self' https://formspree.io">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://formspree.io; font-src 'self'; base-uri 'self'; form-action 'self' https://formspree.io">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Best Ball Price Differences | EZ Dubs Analytics</title>
     <meta name="description" content="Where DraftKings and Underdog best-ball ADPs disagreed, frozen at the close of the 2026 draft season.">
@@ -17,7 +17,7 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://ezdubsanalytics.com/assets/previews/best-ball-prices.png?v=31f547e23b">
-    <link rel="stylesheet" href="../../assets/site.css?v=box-score-6">
+    <link rel="stylesheet" href="../../assets/site.css?v=box-score-7">
     <style>
         /* The 2026 Best Ball archive in the site's "Box Score" look (restyled
            2026-10-26; the data is frozen, only the styling changed). DraftKings is
@@ -115,6 +115,14 @@
         }
         thead th:hover { color: var(--red); }
         thead th .arrow { margin-left: 4px; font-size: 0.7rem; }
+        /* Each sortable heading holds a button, so the keyboard can sort too (2026-12-26). */
+        thead th .th-sort {
+            font: inherit; color: inherit; background: none; border: 0; padding: 0;
+            cursor: pointer; text-align: inherit; white-space: nowrap;
+        }
+        /* The table's headings are hidden on phones (each row is a card), so a
+           menu does the sorting there. */
+        .phone-sort { display: none; }
         tbody tr { border-bottom: 1px dotted var(--rule-soft); }
         tbody tr:hover { background: var(--paper-2); }
         td { padding: 7px 12px; white-space: nowrap; }
@@ -149,12 +157,12 @@
            overflow-x: auto made the container the sticky scroller, so it never
            stuck. From 900px the table fits its box, so the container can clip
            instead. The header then sits under the sticky nav: 67px tall above
-           1080px, 57px with the menu button (measured 2026-10-26). */
+           1180px, 57px with the menu button (measured 2026-10-26). */
         @media (min-width: 900px) {
             .table-container { overflow: clip; }
             thead th { top: 57px; z-index: 2; }
         }
-        @media (min-width: 1081px) { thead th { top: 67px; } }
+        @media (min-width: 1181px) { thead th { top: 67px; } }
         .rec-bubble h2 {
             font-family: var(--display); font-weight: 800; font-size: 1.3rem; line-height: 1.05;
             text-transform: uppercase; margin-bottom: 8px; padding-bottom: 8px;
@@ -183,7 +191,7 @@
             border-bottom: 1px dotted var(--rule-soft);
         }
         .suggestions-list div:last-child { border-bottom: none; }
-        .suggestions-list div:hover { background: var(--paper-2); color: var(--red); }
+        .suggestions-list div:hover, .suggestions-list div:focus { background: var(--paper-2); color: var(--red); }
         .suggestions-list .sugg-pos { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
         .selected-players { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; min-height: 20px; }
         .player-tag {
@@ -275,6 +283,17 @@
             .table-container tr,
             .table-container td { display: block; }
             .table-container thead { display: none; }
+            .phone-sort {
+                display: flex; align-items: center; gap: 8px; margin: 0 0 10px;
+                font-family: var(--mono); font-size: 0.8rem; text-transform: uppercase; color: var(--muted);
+            }
+            .phone-sort select {
+                font: inherit; text-transform: none; color: var(--ink); background: var(--paper);
+                border: 1px solid var(--rule); padding: 6px 8px; min-height: 36px; flex: 1;
+                /* A select is as wide as its longest option unless let shrink:
+                   that ran the page 35px past a 320px screen. */
+                min-width: 0; max-width: 100%;
+            }
             .table-container tr { border-top: 2px solid var(--rule); border-bottom: 0; padding: 8px 0 12px; }
             .table-container tr:hover { background: transparent; }
             .table-container td {
@@ -454,18 +473,28 @@
             </div>
         </div>
         <div class="count-bar">Showing <span id="count">0</span> players</div>
+        <label class="phone-sort">Sort by
+            <select id="phone-sort">
+                <option value="avgAdp:asc">Average ADP, earliest first</option>
+                <option value="diff:desc">Gap, cheaper on DraftKings first</option>
+                <option value="diff:asc">Gap, cheaper on Underdog first</option>
+                <option value="pctDiff:desc">% gap, cheaper on DraftKings first</option>
+                <option value="pctDiff:asc">% gap, cheaper on Underdog first</option>
+                <option value="name:asc">Name, A to Z</option>
+            </select>
+        </label>
         <div class="table-container">
             <table>
                 <thead>
                     <tr>
                         <th data-col="rank">Rank <span class="arrow"></span></th>
-                        <th data-col="name">Name <span class="arrow"></span></th>
-                        <th data-col="pos">Pos <span class="arrow"></span></th>
-                        <th data-col="team">Team <span class="arrow"></span></th>
-                        <th data-col="aAdp" id="th-a" class="header-a"><span class="th-label">A ADP</span> <span class="arrow"></span></th>
-                        <th data-col="bAdp" id="th-b" class="header-b"><span class="th-label">B ADP</span> <span class="arrow"></span></th>
-                        <th data-col="diff" title="DraftKings ADP minus Underdog ADP. Positive (black): cheaper on DraftKings. Negative (red): cheaper on Underdog.">Diff <span class="arrow"></span></th>
-                        <th data-col="pctDiff" title="The gap as a share of the average ADP. Positive (black): cheaper on DraftKings. Negative (red): cheaper on Underdog.">% Diff <span class="arrow"></span></th>
+                        <th data-col="name" aria-sort="none"><button type="button" class="th-sort">Name <span class="arrow" aria-hidden="true"></span></button></th>
+                        <th data-col="pos" aria-sort="none"><button type="button" class="th-sort">Pos <span class="arrow" aria-hidden="true"></span></button></th>
+                        <th data-col="team" aria-sort="none"><button type="button" class="th-sort">Team <span class="arrow" aria-hidden="true"></span></button></th>
+                        <th data-col="aAdp" id="th-a" class="header-a" aria-sort="none"><button type="button" class="th-sort"><span class="th-label">A ADP</span> <span class="arrow" aria-hidden="true"></span></button></th>
+                        <th data-col="bAdp" id="th-b" class="header-b" aria-sort="none"><button type="button" class="th-sort"><span class="th-label">B ADP</span> <span class="arrow" aria-hidden="true"></span></button></th>
+                        <th data-col="diff" aria-sort="none" title="DraftKings ADP minus Underdog ADP. Positive (black): cheaper on DraftKings. Negative (red): cheaper on Underdog."><button type="button" class="th-sort">Diff <span class="arrow" aria-hidden="true"></span></button></th>
+                        <th data-col="pctDiff" aria-sort="none" title="The gap as a share of the average ADP. Positive (black): cheaper on DraftKings. Negative (red): cheaper on Underdog."><button type="button" class="th-sort">% Diff <span class="arrow" aria-hidden="true"></span></button></th>
                     </tr>
                 </thead>
                 <tbody id="tbody"></tbody>
@@ -495,7 +524,7 @@
         <p class="viz-section-sub">Search and add multiple players to compare. Click a tag to remove it.</p>
         <div style="display:flex;margin-bottom:12px;">
             <div class="search-wrap">
-                <input type="text" id="viz-search" placeholder="Search a player..." autocomplete="off">
+                <input type="text" id="viz-search" placeholder="Search a player..." autocomplete="off" aria-label="Search for a player to add to the chart">
                 <div class="suggestions-list" id="viz-suggestions" style="display:none;"></div>
             </div>
         </div>
@@ -839,8 +868,14 @@
             }).join('');
             document.querySelectorAll('thead th').forEach(th => {
                 const arrow = th.querySelector('.arrow');
-                arrow.textContent = th.dataset.col === sortCol ? (sortAsc ? '▲' : '▼') : '';
+                if (!arrow) return;
+                const on = th.dataset.col === sortCol;
+                arrow.textContent = on ? (sortAsc ? '▲' : '▼') : '';
+                th.setAttribute('aria-sort', on ? (sortAsc ? 'ascending' : 'descending') : 'none');
             });
+            const phoneSort = document.getElementById('phone-sort');
+            const want = sortCol + ':' + (sortAsc ? 'asc' : 'desc');
+            if (phoneSort && [...phoneSort.options].some(o => o.value === want)) phoneSort.value = want;
         }
 
         document.getElementById('show-all-btn').addEventListener('click', () => {
@@ -859,6 +894,27 @@
                 render();
             });
         });
+        document.getElementById('phone-sort').addEventListener('change', e => {
+            const [col, dir] = e.target.value.split(':');
+            sortCol = col; sortAsc = dir === 'asc';
+            render();
+        });
+        // Toggle buttons say which one is on, not just by colour (2026-12-26).
+        // This runs after each button's own click handler has moved the class.
+        const PRESSABLE = '.tab-btn, .table-pos-btn, .rec-pos-btn, .viz-pos-btn, #viz-pagination .page-btn';
+        function syncPressed() {
+            document.querySelectorAll(PRESSABLE).forEach(b =>
+                b.setAttribute('aria-pressed', b.classList.contains('active') ? 'true' : 'false'));
+        }
+        document.addEventListener('click', e => { if (e.target.closest(PRESSABLE)) syncPressed(); });
+        syncPressed();
+        // Keyboard users could not add or remove a chart player (2026-12-26).
+        function onActivate(el, fn) {
+            el.addEventListener('click', fn);
+            el.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); }
+            });
+        }
         document.querySelectorAll('.table-pos-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.querySelectorAll('.table-pos-btn').forEach(b => b.classList.remove('active'));
@@ -1044,14 +1100,21 @@
             const vizTagsHTML = [...vizSelected].map(k => {
                 const p = vizPlayerByKey(k);
                 if (!p) return '';
-                return `<span class="player-tag" data-key="${escapeHtml(k)}">${escapeHtml(p.name)} <span class="pos-badge pos-${escapeHtml(p.pos)}">${escapeHtml(p.pos)}</span> <span class="remove">×</span></span>`;
+                return `<span class="player-tag" data-key="${escapeHtml(k)}" tabindex="0" role="button" aria-label="Remove ${escapeHtml(p.name)}">${escapeHtml(p.name)} <span class="pos-badge pos-${escapeHtml(p.pos)}">${escapeHtml(p.pos)}</span> <span class="remove">×</span></span>`;
             }).join('');
             const vizClearLink = vizSelected.size >= 2
                 ? `<a href="#" class="clear-all" id="viz-clear-all">Clear all</a>`
                 : '';
             tagsEl.innerHTML = vizTagsHTML + vizClearLink;
-            tagsEl.querySelectorAll('.player-tag').forEach(t => {
-                t.addEventListener('click', () => { vizSelected.delete(t.dataset.key); renderVizSearch(); });
+            tagsEl.querySelectorAll('.player-tag').forEach((t, i) => {
+                onActivate(t, () => {
+                    const viaKeyboard = document.activeElement === t;
+                    vizSelected.delete(t.dataset.key); renderVizSearch();
+                    if (viaKeyboard) {
+                        const left = tagsEl.querySelectorAll('.player-tag');
+                        (left[Math.min(i, left.length - 1)] || document.getElementById('viz-search')).focus();
+                    }
+                });
             });
             const vizClearEl = document.getElementById('viz-clear-all');
             if (vizClearEl) vizClearEl.addEventListener('click', (e) => {
@@ -1128,17 +1191,36 @@
                     .slice(0, 12);
                 if (!matches.length) { sugg.style.display = 'none'; return; }
                 sugg.innerHTML = matches.map(p =>
-                    `<div data-key="${escapeHtml(normalizeName(p.name))}">${escapeHtml(p.name)} <span class="sugg-pos">${escapeHtml(p.pos)}</span></div>`
+                    `<div data-key="${escapeHtml(normalizeName(p.name))}" tabindex="-1" role="button">${escapeHtml(p.name)} <span class="sugg-pos">${escapeHtml(p.pos)}</span></div>`
                 ).join('');
                 sugg.style.display = 'block';
             });
-            sugg.addEventListener('click', e => {
-                const div = e.target.closest('[data-key]');
-                if (!div) return;
+            const pick = (div) => {
                 vizSelected.add(div.dataset.key);
                 input.value = '';
                 sugg.style.display = 'none';
                 renderVizSearch();
+                input.focus();
+            };
+            sugg.addEventListener('click', e => {
+                const div = e.target.closest('[data-key]');
+                if (div) pick(div);
+            });
+            // Arrow keys move between the suggestions, Enter adds one (in the box
+            // it adds the first), Escape closes the list.
+            const items = () => [...sugg.querySelectorAll('[data-key]')];
+            input.addEventListener('keydown', e => {
+                if (sugg.style.display === 'none') return;
+                if (e.key === 'ArrowDown') { e.preventDefault(); const f = items()[0]; if (f) f.focus(); }
+                else if (e.key === 'Enter') { e.preventDefault(); const f = items()[0]; if (f) pick(f); }
+                else if (e.key === 'Escape') { sugg.style.display = 'none'; }
+            });
+            sugg.addEventListener('keydown', e => {
+                const all = items(), i = all.indexOf(document.activeElement);
+                if (e.key === 'ArrowDown') { e.preventDefault(); if (all[i + 1]) all[i + 1].focus(); }
+                else if (e.key === 'ArrowUp') { e.preventDefault(); (i > 0 ? all[i - 1] : input).focus(); }
+                else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (i >= 0) pick(all[i]); }
+                else if (e.key === 'Escape') { sugg.style.display = 'none'; input.focus(); }
             });
             document.addEventListener('click', e => {
                 if (!input.contains(e.target) && !sugg.contains(e.target)) sugg.style.display = 'none';

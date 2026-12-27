@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://formspree.io; font-src 'self'; base-uri 'self'; form-action 'self' https://formspree.io">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://formspree.io; font-src 'self'; base-uri 'self'; form-action 'self' https://formspree.io">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Contact | EZ Dubs Analytics</title>
     <meta name="description" content="Questions, feedback, dashboard requests. Get in touch with EZ Dubs Analytics.">
@@ -17,7 +17,7 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://ezdubsanalytics.com/assets/previews/contact.png?v=b7aee7c3e1">
-    <link rel="stylesheet" href="assets/site.css?v=box-score-6">
+    <link rel="stylesheet" href="assets/site.css?v=box-score-7">
     <style>
         main { max-width: 680px; margin: 0 auto; padding: 36px 24px 24px; }
         h1 { font-size: clamp(2.4rem, 6vw, 3.4rem); margin: 0 0 12px; }
@@ -154,9 +154,26 @@
         const form = document.getElementById('contact-form');
         const status = document.getElementById('form-status');
         const btn = document.getElementById('submit-btn');
+        // The browser's own checks pass a message of only spaces and an address
+        // like "a@b" (valid HTML, undeliverable), and each send uses up the free
+        // Formspree quota, so catch those here (2026-12-26).
+        function problem() {
+            const name = form.elements.name, email = form.elements.email, msg = form.elements.message;
+            if (!name.value.trim()) return [name, 'Please enter your name.'];
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())) return [email, 'Please enter an email address I can reply to, like name@example.com.'];
+            if (!msg.value.trim()) return [msg, 'Please write a message.'];
+            return null;
+        }
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
             status.textContent = ''; status.className = 'form-status';
+            const bad = problem();
+            if (bad) {
+                status.textContent = bad[1];
+                status.classList.add('error');
+                bad[0].focus();
+                return;
+            }
             btn.disabled = true; btn.textContent = 'Sending…';
             try {
                 const data = new FormData(form);

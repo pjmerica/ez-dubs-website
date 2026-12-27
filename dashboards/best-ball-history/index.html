@@ -28,7 +28,7 @@
     <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"
             integrity="sha384-FcQlsUOd0TJjROrBxhJdUhXTUgNJQxTMcxZe6nHbaEfFL1zjQ+bq/uRoBQxb0KMo"
             crossorigin="anonymous"></script>
-    <link rel="stylesheet" href="../../assets/site.css?v=box-score-6">
+    <link rel="stylesheet" href="../../assets/site.css?v=box-score-7">
     <style>
         /* The 2026 Best Ball archive in the site's "Box Score" look (restyled
            2026-10-26; the data is frozen, only the styling changed). As on Best
@@ -75,8 +75,13 @@
         .source-picker .label { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
         .rec-list { list-style: none; padding: 0; margin: 0; }
         .rec-list li {
-            display: flex; justify-content: space-between; align-items: center;
             padding: 6px 0; font-size: 0.95rem; border-bottom: 1px dotted var(--rule-soft); cursor: pointer;
+        }
+        /* Each row is a button, so the keyboard can add a mover too (2026-12-26). */
+        .rec-list .rec-row {
+            display: flex; justify-content: space-between; align-items: center; width: 100%;
+            font: inherit; color: inherit; background: none; border: 0; padding: 0;
+            text-align: left; cursor: pointer;
         }
         .rec-list li:hover { background: var(--paper-2); }
         .rec-rank { font-family: var(--mono); color: var(--muted); font-size: 0.8rem; width: 22px; }
@@ -125,7 +130,7 @@
             border-bottom: 1px dotted var(--rule-soft);
         }
         .suggestions-list div:last-child { border-bottom: none; }
-        .suggestions-list div:hover { background: var(--paper-2); color: var(--red); }
+        .suggestions-list div:hover, .suggestions-list div:focus { background: var(--paper-2); color: var(--red); }
         .suggestions-list .sugg-pos { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
         .selected-players { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; min-height: 20px; }
         .player-tag {
@@ -147,7 +152,7 @@
             #player-search { width: 100%; }
             .search-wrap { width: 100%; }
             .lookback-wrap { max-width: none; }
-            .rec-list li { flex-wrap: wrap; row-gap: 4px; }
+            .rec-list .rec-row { flex-wrap: wrap; row-gap: 4px; }
             /* The change stays on the player's line; the from/to ADPs go under it. */
             .rec-list .rec-adps { order: 5; flex: 1 0 100%; text-align: left; padding-left: 30px; min-width: 0; }
             /* The draft label takes its own line so the three era buttons stay together. */
@@ -469,7 +474,7 @@
             document.getElementById('movers-subtitle').textContent = `Comparing ${prev.label} to ${curr.label} (closest available to ${moversLookbackDays} ${dayWord})`;
 
             function moverHTML(list, cls) {
-                return list.map((p, i) => `<li data-key="${escapeHtml(p.key)}"><span class="rec-rank">${i + 1}.</span><span class="rec-name">${escapeHtml(p.name)}</span><span class="rec-pos"><span class="pos-badge pos-${escapeHtml(p.pos)}">${escapeHtml(p.pos)}</span></span><span class="rec-adps">${p.prev.toFixed(1)} → ${p.curr.toFixed(1)}</span><span class="rec-val ${cls}" title="${Math.abs(p.delta).toFixed(1)} picks ${p.delta < 0 ? 'earlier' : 'later'}">${p.delta < 0 ? '▲' : p.delta > 0 ? '▼' : ''} ${Math.abs(p.delta).toFixed(1)}</span></li>`).join('');
+                return list.map((p, i) => `<li data-key="${escapeHtml(p.key)}"><button type="button" class="rec-row" aria-label="Add ${escapeHtml(p.name)} to the chart, ${p.prev.toFixed(1)} to ${p.curr.toFixed(1)}"><span class="rec-rank">${i + 1}.</span><span class="rec-name">${escapeHtml(p.name)}</span><span class="rec-pos"><span class="pos-badge pos-${escapeHtml(p.pos)}">${escapeHtml(p.pos)}</span></span><span class="rec-adps">${p.prev.toFixed(1)} → ${p.curr.toFixed(1)}</span><span class="rec-val ${cls}" title="${Math.abs(p.delta).toFixed(1)} picks ${p.delta < 0 ? 'earlier' : 'later'}">${p.delta < 0 ? '▲' : p.delta > 0 ? '▼' : ''} ${Math.abs(p.delta).toFixed(1)}</span></button></li>`).join('');
             }
 
             // Build rising/falling bubbles for each active source.
@@ -499,6 +504,22 @@
             container.querySelectorAll('.rec-list li[data-key]').forEach(li => {
                 li.addEventListener('click', () => addPlayer(li.dataset.key));
             });
+            syncPressed();
+        }
+
+        // Keyboard users could not add or remove a player (2026-12-26): the
+        // movers, the suggestions and the tags took clicks only. Enter and Space
+        // now do what a click does, as on a button.
+        function onActivate(el, fn) {
+            el.addEventListener('click', fn);
+            el.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); }
+            });
+        }
+        // Toggle buttons say which one is on, not just by colour.
+        function syncPressed() {
+            document.querySelectorAll('.era-btn, .movers-pos-btn, .preset-btn').forEach(b =>
+                b.setAttribute('aria-pressed', b.classList.contains('active') ? 'true' : 'false'));
         }
 
         function renderChart() {
@@ -571,10 +592,19 @@
             const wrap = document.getElementById('selected-players');
             wrap.innerHTML = selectedPlayers.map((key, idx) => {
                 const info = historyData.playerIndex[key];
-                return `<span class="player-tag" data-key="${escapeHtml(key)}">${escapeHtml(info.name)} <span class="pos-badge pos-${escapeHtml(info.pos)}">${escapeHtml(info.pos)}</span> <span class="remove">×</span></span>`;
+                return `<span class="player-tag" data-key="${escapeHtml(key)}" tabindex="0" role="button" aria-label="Remove ${escapeHtml(info.name)}">${escapeHtml(info.name)} <span class="pos-badge pos-${escapeHtml(info.pos)}">${escapeHtml(info.pos)}</span> <span class="remove">×</span></span>`;
             }).join('');
-            wrap.querySelectorAll('.player-tag').forEach(tag => {
-                tag.addEventListener('click', () => removePlayer(tag.dataset.key));
+            const tags = [...wrap.querySelectorAll('.player-tag')];
+            tags.forEach((tag, i) => {
+                onActivate(tag, () => {
+                    const viaKeyboard = document.activeElement === tag;
+                    removePlayer(tag.dataset.key);
+                    // Focus would fall to the page; move it to the next tag, or the search box.
+                    if (viaKeyboard) {
+                        const left = wrap.querySelectorAll('.player-tag');
+                        (left[Math.min(i, left.length - 1)] || document.getElementById('player-search')).focus();
+                    }
+                });
             });
         }
         function initSearch() {
@@ -587,14 +617,33 @@
                     .filter(p => p.name && p.name.toLowerCase().includes(val))
                     .sort((a, b) => a.name.localeCompare(b.name)).slice(0, 12);
                 if (!matches.length) { list.style.display = 'none'; return; }
-                list.innerHTML = matches.map(p => `<div data-key="${escapeHtml(p.key)}">${escapeHtml(p.name)} <span class="sugg-pos">${escapeHtml(p.pos)}</span></div>`).join('');
+                list.innerHTML = matches.map(p => `<div data-key="${escapeHtml(p.key)}" tabindex="-1" role="button">${escapeHtml(p.name)} <span class="sugg-pos">${escapeHtml(p.pos)}</span></div>`).join('');
                 list.style.display = 'block';
             });
-            list.addEventListener('click', e => {
-                const div = e.target.closest('[data-key]');
-                if (!div) return;
+            const pick = (div) => {
                 addPlayer(div.dataset.key);
                 input.value = ''; list.style.display = 'none';
+                input.focus();
+            };
+            list.addEventListener('click', e => {
+                const div = e.target.closest('[data-key]');
+                if (div) pick(div);
+            });
+            // Arrow keys move between the suggestions, Enter adds one (in the box
+            // it adds the first), Escape closes the list.
+            const items = () => [...list.querySelectorAll('[data-key]')];
+            input.addEventListener('keydown', e => {
+                if (list.style.display === 'none') return;
+                if (e.key === 'ArrowDown') { e.preventDefault(); const f = items()[0]; if (f) f.focus(); }
+                else if (e.key === 'Enter') { e.preventDefault(); const f = items()[0]; if (f) pick(f); }
+                else if (e.key === 'Escape') { list.style.display = 'none'; }
+            });
+            list.addEventListener('keydown', e => {
+                const all = items(), i = all.indexOf(document.activeElement);
+                if (e.key === 'ArrowDown') { e.preventDefault(); if (all[i + 1]) all[i + 1].focus(); }
+                else if (e.key === 'ArrowUp') { e.preventDefault(); (i > 0 ? all[i - 1] : input).focus(); }
+                else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (i >= 0) pick(all[i]); }
+                else if (e.key === 'Escape') { list.style.display = 'none'; input.focus(); }
             });
             document.addEventListener('click', e => {
                 if (!input.contains(e.target) && !list.contains(e.target)) list.style.display = 'none';

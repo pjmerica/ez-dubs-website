@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://formspree.io; font-src 'self'; base-uri 'self'; form-action 'self' https://formspree.io">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://formspree.io; font-src 'self'; base-uri 'self'; form-action 'self' https://formspree.io">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>EZ Dubs Analytics</title>
     <meta name="description" content="The EZ Dub Election Forecast for every 2026 Senate, House and governor race, plus data tools for sports and prediction markets.">
@@ -17,7 +17,7 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://ezdubsanalytics.com/assets/previews/home.png?v=c3565ef596">
-    <link rel="stylesheet" href="assets/site.css?v=box-score-6">
+    <link rel="stylesheet" href="assets/site.css?v=box-score-7">
     <style>
         /* The home page is a front page: a dateline, a lead story on the left
            (the election forecast since 2026-11-02: a Senate map and two tables),
@@ -265,18 +265,22 @@
                  who controls what, and the closest races, all from politics-data/summary.json.
                  Start/Sit moved to the top of the right column. -->
             <article class="lead">
-                <p class="kicker">The EZ Dub Election Forecast<span id="el-when"></span></p>
-                <h1 class="headline" id="el-head">Every 2026 race, and what's driving it</h1>
-                <p class="dek" id="el-dek">The model's chance for every Senate, House and governor race, built from the polls, the money, each seat's history and the national mood. Open any race to see what's driving it.</p>
+                <!-- The forecast is locked and final, so its final copy is written here
+                     (2026-12-26): the placeholder headline used to be replaced 0.7 s after
+                     load, pushing the page down 75px on phones. The script still fills the
+                     same text from summary.json. -->
+                <p class="kicker">The EZ Dub Election Forecast<span id="el-when"> · Final</span></p>
+                <h1 class="headline" id="el-head">The forecast had Democrats at 82% for the Senate and 96% for the House</h1>
+                <p class="dek" id="el-dek">How every Senate, House and governor race looked to the model before the votes were counted, and what was driving each one.</p>
                 <p class="el-cta">
                     <a class="btn-solid" href="dashboards/politics-map/">Open the forecast map &rarr;</a>
                     <a class="btn-line" href="dashboards/politics-forecast/">Every race &rarr;</a>
                 </p>
-                <div class="el-odds" id="el-odds" hidden>
-                    <a href="dashboards/politics-map/#senate"><span class="k">Senate</span><b id="el-o-sen"></b><span class="w" id="el-w-sen"></span><span class="go">Senate map &rarr;</span></a>
-                    <a href="dashboards/politics-map/#house"><span class="k">House</span><b id="el-o-house"></b><span class="w" id="el-w-house"></span><span class="go">House map &rarr;</span></a>
+                <div class="el-odds" id="el-odds">
+                    <a href="dashboards/politics-map/#senate"><span class="k">Senate</span><b id="el-o-sen">82%</b><span class="w" id="el-w-sen">chance Democrats win · Republicans 16%</span><span class="go">Senate map &rarr;</span></a>
+                    <a href="dashboards/politics-map/#house"><span class="k">House</span><b id="el-o-house">96%</b><span class="w" id="el-w-house">chance Democrats win · Republicans 3%</span><span class="go">House map &rarr;</span></a>
                 </div>
-                <p class="el-lock" id="el-lock" hidden></p>
+                <p class="el-lock" id="el-lock">Locked at 6 p.m. Eastern on Election Day, Nov. 3. These are the forecast's final numbers; they don't change as results come in.</p>
                 <div id="el-error" hidden></div>
                 <div id="el-body" hidden>
                     <figure class="el-map" id="el-map-fig" hidden>
@@ -430,7 +434,13 @@
             try {
                 const [weekly, sleeper, lines] = await Promise.all([getJSON(DATA + 'weekly.json'), getJSON(DATA + 'sleeper_players.json'),
                     getJSON(DATA + 'gamelines.json').catch(() => ({}))]);
-                const who = new Map(Object.values(sleeper.players || {}).map((p) => [p[0], p]));
+                // By a loose name key, as the NFL app matches them: Kalshi writes
+                // "Brian Robinson" where Sleeper has "Brian Robinson Jr.", and an
+                // exact match dropped him from the table (2026-12-26).
+                const nameKey = (n) => String(n || '').toLowerCase().replace(/\s+(jr|sr|ii|iii|iv|v)\.?$/, '')
+                    .replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+                const byKey = new Map(Object.values(sleeper.players || {}).map((p) => [nameKey(p[0]), p]));
+                const who = { get: (n) => byKey.get(nameKey(n)) };
                 if (weekly.week) {
                     $('week-kicker').textContent = ` · Week ${weekly.week}`;
                     $('week-dateline').textContent = `Week ${weekly.week}`;
@@ -585,11 +595,11 @@
             let svg = '';
             for (const [ab, st] of Object.entries(M.states || {})) {
                 const r = races[ab];
-                if (!r) { svg += `<path d="${st.d}" data-st="${ab}" style="fill:var(--no-race)" aria-hidden="true"></path>`; continue; }
+                if (!r) { svg += `<path d="${esc(st.d)}" data-st="${esc(ab)}" style="fill:var(--no-race)" aria-hidden="true"></path>`; continue; }
                 n[tier(r.p) === 'tossup' ? 'T' : r.side]++;
                 const label = `${st.name} Senate${r.special ? ' (special)' : ''}: ${surname(r.fav)} ${pct(r.p)}, ${rating(r)}. Open what's driving it.`;
-                svg += `<a href="dashboards/politics-forecast/#${encodeURIComponent(r.id)}" data-st="${ab}" aria-label="${esc(label)}">` +
-                       `<path d="${st.d}" style="fill:${fillOf(r)}"></path></a>`;
+                svg += `<a href="dashboards/politics-forecast/#${encodeURIComponent(r.id)}" data-st="${esc(ab)}" aria-label="${esc(label)}">` +
+                       `<path d="${esc(st.d)}" style="fill:${esc(fillOf(r))}"></path></a>`;
             }
             const map = $('el-map'), tip = $('el-tip'), fig = $('el-map-fig');
             map.innerHTML = svg + '<path class="el-hl" id="el-hl" d=""></path>';
@@ -601,8 +611,8 @@
                 const st = M.states[ab], r = races[ab];
                 if (!r) return `<div class="t">${esc(st.name)}</div><div class="r">No Senate race this year</div>`;
                 const cs = (r.cands || []).filter((c) => c[2] >= 0.005);
-                return `<div class="t">${esc(st.name)} Senate${r.special ? ' (special)' : ''}</div><div class="r">${rating(r)}</div>` +
-                    cs.map(([nm, pty, w]) => `<div class="c"><span>${esc(surname(nm))} (${pty})</span><b>${esc(pct(w))}</b></div>`).join('') +
+                return `<div class="t">${esc(st.name)} Senate${r.special ? ' (special)' : ''}</div><div class="r">${esc(rating(r))}</div>` +
+                    cs.map(([nm, pty, w]) => `<div class="c"><span>${esc(surname(nm))} (${esc(pty)})</span><b>${esc(pct(w))}</b></div>`).join('') +
                     `<div class="go">${pointer === 'touch' ? 'Tap again' : 'Click'} for what's driving it</div>`;
             };
             // place the card beside a point given in the figure's own pixels, kept inside it

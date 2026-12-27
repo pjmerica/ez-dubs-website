@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://formspree.io; font-src 'self'; base-uri 'self'; form-action 'self' https://formspree.io">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://formspree.io; font-src 'self'; base-uri 'self'; form-action 'self' https://formspree.io">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Prediction Market Arbitrage Calculator | EZ Dubs Analytics</title>
     <meta name="description" content="Lock in equal payoffs across two betting markets. Free, no login.">
@@ -17,7 +17,7 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://ezdubsanalytics.com/assets/previews/arb-calculator.png?v=47f79a3109">
-    <link rel="stylesheet" href="../../assets/site.css?v=box-score-6">
+    <link rel="stylesheet" href="../../assets/site.css?v=box-score-7">
     <style>
         main { max-width: 860px; margin: 0 auto; padding: 36px 24px 24px; }
         h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); margin: 0 0 12px; }
@@ -417,6 +417,11 @@
                 // likewise excluded: a certainty has no counterparty.
                 if (!isFinite(v)) {
                     setFieldError(id, 'Not a number. Use a decimal point, like 0.42 for 42 cents.');
+                    anyRangeBad = true;
+                } else if (v > 1 && v < 100) {
+                    // Kalshi shows prices in cents, so "42" is the usual slip
+                    // (2026-12-26); the generic message blamed "no market".
+                    setFieldError(id, `Enter prices as dollars: ${+(v / 100).toFixed(4)} for ${v}\u00a2.`);
                     anyRangeBad = true;
                 } else if (v <= 0 || v >= 1) {
                     setFieldError(id, 'Must be between 0 and 1, exclusive. A price of 0 or 1 means there is no market on that side.');

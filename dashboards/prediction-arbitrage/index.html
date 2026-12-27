@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://formspree.io; font-src 'self'; base-uri 'self'; form-action 'self' https://formspree.io">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://formspree.io; font-src 'self'; base-uri 'self'; form-action 'self' https://formspree.io">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Today's Arbitrage Picks | EZ Dubs Analytics</title>
     <meta name="description" content="Where prediction markets like Kalshi and Polymarket disagree on the same outcomes, refreshed every few hours.">
@@ -17,7 +17,7 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://ezdubsanalytics.com/assets/previews/prediction-arbitrage.png?v=2087ee6944">
-    <link rel="stylesheet" href="../../assets/site.css?v=box-score-6">
+    <link rel="stylesheet" href="../../assets/site.css?v=box-score-7">
     <style>
         main { max-width: 1120px; margin: 0 auto; padding: 36px 24px 24px; }
         h1 { font-size: clamp(2.4rem, 5vw, 3.4rem); margin: 0 0 10px; }
@@ -162,6 +162,8 @@
         }
         .gate-form button:hover { background: var(--red); }
         .gate-error { color: var(--red); font-weight: 600; font-size: 0.95rem; margin-top: 10px; min-height: 1em; }
+        /* Focus moves here on unlock so keyboard users start at the picks; it is not a control, so no ring. */
+        #gated:focus { outline: none; }
         .gate-prelude { margin-bottom: 22px; }
         .gate-prelude .prelude-label {
             font-family: var(--display); font-weight: 700; font-size: 1rem;
@@ -287,20 +289,20 @@
         <details class="flag-legend">
             <summary>What do the flags mean?</summary>
             <dl>
-                <dt>wide_spread_a / wide_spread_b</dt>
+                <dt>Wide spread</dt>
                 <dd>The bid–ask spread on the flagged side (A or B) is wider than 15 cents. You can't actually buy at the mid-price; you'd be paying closer to the ask, which can eat the whole edge.</dd>
 
-                <dt>thin_depth_a / thin_depth_b</dt>
+                <dt>Thin order book</dt>
                 <dd>Less than $20 of size is available on the flagged side at within 3 cents of the best price. The arb might disappear before you can fill anything meaningful.</dd>
 
-                <dt>one_sided_a / one_sided_b</dt>
+                <dt>One-sided market</dt>
                 <dd>The flagged side has an ask but no bid (or vice versa). The market is effectively one-directional; the "price" we see may not be one you can actually trade against.</dd>
 
-                <dt>inferred_a / inferred_b</dt>
+                <dt>No recent trade</dt>
                 <dd>The probability on the flagged side was inferred from the order book (mid of best bid/ask) because there was no recent trade to anchor on. Possibly a stale or illiquid market.</dd>
             </dl>
             <div class="legend-foot">
-                A flagged arb isn't necessarily fake. It's just one the upstream scanner thinks you should look at carefully before staking. Use the chip above to hide them.
+                A flagged arb isn't necessarily fake. It's just one the upstream scanner thinks you should look at carefully before staking. Use the Suspicious chip over the picks to hide them.
             </div>
         </details>
 
@@ -323,21 +325,21 @@
                 <input type="password" id="gate-input" placeholder="Password" autocomplete="off" aria-label="Password">
                 <button type="submit">Unlock</button>
             </form>
-            <div class="gate-error" id="gate-error"></div>
+            <div class="gate-error" id="gate-error" role="alert"></div>
         </div>
 
         <div id="gated" style="display:none;">
             <div class="filter-row">
                 <div class="chip-group">
                     <span class="label">Sort</span>
-                    <button class="chip sort-chip active" data-sort="return">Best return</button>
-                    <button class="chip sort-chip" data-sort="annual">Best per year</button>
-                    <button class="chip sort-chip" data-sort="volume">Highest volume</button>
+                    <button class="chip sort-chip active" data-sort="return" aria-pressed="true">Best return</button>
+                    <button class="chip sort-chip" data-sort="annual" aria-pressed="false">Best per year</button>
+                    <button class="chip sort-chip" data-sort="volume" aria-pressed="false">Highest volume</button>
                 </div>
                 <div class="chip-group">
                     <span class="label">Suspicious</span>
-                    <button class="chip susp-chip" data-susp="hide">Hide</button>
-                    <button class="chip susp-chip active" data-susp="all">Include</button>
+                    <button class="chip susp-chip" data-susp="hide" aria-pressed="false">Hide</button>
+                    <button class="chip susp-chip active" data-susp="all" aria-pressed="true">Include</button>
                 </div>
             </div>
 
@@ -649,16 +651,20 @@
 
         document.querySelectorAll('.sort-chip').forEach(btn => {
             btn.addEventListener('click', () => {
-                document.querySelectorAll('.sort-chip').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
+                document.querySelectorAll('.sort-chip').forEach(b => {
+                    b.classList.toggle('active', b === btn);
+                    b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+                });
                 sortBy = btn.dataset.sort;
                 render();
             });
         });
         document.querySelectorAll('.susp-chip').forEach(btn => {
             btn.addEventListener('click', () => {
-                document.querySelectorAll('.susp-chip').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
+                document.querySelectorAll('.susp-chip').forEach(b => {
+                    b.classList.toggle('active', b === btn);
+                    b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+                });
                 suspMode = btn.dataset.susp;
                 render();
             });
@@ -704,6 +710,10 @@
                     sessionStorage.setItem(UNLOCK_KEY, '1');
                     errEl.textContent = '';
                     unlock();
+                    // The form just vanished; put keyboard focus on the picks.
+                    const gated = document.getElementById('gated');
+                    gated.setAttribute('tabindex', '-1');
+                    gated.focus();
                 } else {
                     errEl.textContent = 'Wrong password.';
                     input.select();
