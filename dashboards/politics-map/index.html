@@ -412,6 +412,44 @@
 
         .list h3 { font-family: var(--display); font-weight: 800; font-size: 1.4rem; letter-spacing: 0.02em; color: var(--ink); }
         .mut { color: var(--muted); }
+        /* ---- Hand edits, 2026-12-27 (user's call). The page is locked, so pull_politics.py no
+           longer rebuilds it; a re-run would drop these along with the markup and script changes. ---- */
+        /* The race card sits beside the map on a wide screen and under it below that, never over
+           it. As a fixed panel it covered New England (on a phone, the whole map), so another
+           state could not be tapped without closing it, and at z-index 120 it hid the site menus. */
+        .detail {
+            position: static; top: auto; right: auto; width: auto; max-height: none; overflow: visible;
+            z-index: auto; margin-top: 14px; box-shadow: none; animation: none;
+        }
+        .detail-hint { font-family: var(--mono); font-size: 0.8rem; line-height: 1.5; color: var(--muted); padding: 12px 14px; }
+        @media (min-width: 1100px) {
+            .mapgrid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
+            .detail {
+                margin-top: 0; position: sticky; top: calc(var(--nav-h, 60px) + 12px);
+                max-height: calc(100vh - var(--nav-h, 60px) - 24px); overflow-y: auto;
+            }
+        }
+        @media (max-width: 1099px) { .detail.idle { display: none; } }
+        /* Find a race: on a phone the small states are a few pixels wide and their labels are
+           hidden, and the map itself takes no keyboard focus, so every race is in this list too. */
+        .pick { display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; margin: 0 0 10px; }
+        .pick label { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; color: var(--muted); }
+        .pick select {
+            font-family: var(--mono); font-size: 0.85rem; color: var(--ink); background: var(--field);
+            border: 1px solid var(--rule); border-radius: 0; min-height: 38px; padding: 4px 8px; max-width: 100%;
+        }
+        .pick select:focus-visible { outline: 2px solid var(--red); outline-offset: 1px; }
+        /* On a phone the race table scrolls in its own box with its header and race column
+           pinned, so each column's meaning stays in view (Show all lists 435 House seats). */
+        @media (max-width: 600px) {
+            .list .tw { max-height: 75vh; overflow: auto; }
+            .list .tbl thead th { position: sticky; top: 0; z-index: 2; background: var(--paper); }
+            .list .tbl th:first-child, .list .tbl td:first-child {
+                position: sticky; left: 0; z-index: 1; background: var(--paper);
+                white-space: normal; min-width: 104px; max-width: 132px; box-shadow: 1px 0 0 var(--rule-faint);
+            }
+            .list .tbl thead th:first-child { z-index: 3; }
+        }
     </style>
 </head>
 <body>
@@ -507,13 +545,16 @@
   </div>
 
   <div class="ctl" id="ctl" aria-live="polite"></div>
+  <div class="pick"><label for="pick">Find a race</label><select id="pick"></select></div>
+  <div class="mapgrid">
   <div class="mapcard">
     <div class="zoom" id="zoom"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="all" id="zoom-all">All states</button></div>
     <div class="mapscroll" tabindex="0"><svg id="map" viewBox="0 0 975 610" role="img" aria-label="Map of 2026 races shaded by confidence"></svg></div>
     <div class="legend" id="legend"></div>
     <div class="note" id="note"></div>
   </div>
-  <div class="detail" id="detail"></div>
+  <div class="detail idle" id="detail" role="region" aria-label="Selected race"></div>
+  </div>
 
   <section class="list">
     <h3 id="list-title">Least certain first</h3>
@@ -524,7 +565,7 @@
   <section class="how">
     <h3>How to read it</h3>
     <ul>
-      <li><b>Click or tap a race</b> for its numbers in a panel on the right; <b>What's driving this prediction?</b> opens the same explainer as the forecast page: every candidate, the markets and the factors behind the numbers, each defined. On the district map the first tap zooms to the state.</li>
+      <li><b>Click or tap a race</b>, or pick it from <b>Find a race</b>, for its numbers beside the map (under it on a phone); <b>What's driving this prediction?</b> opens the same explainer as the forecast page: every candidate, the markets and the factors behind the numbers, each defined. On the district map the first tap zooms to the state.</li>
       <li><b>Four views:</b> <b>Margin</b> shades each race by the model's projected margin of victory in points, <b>Win %</b> by the favored party's chance to win (the model's or a market's), <b>Win % model vs market</b> by how far the model's win chance is from Kalshi or Polymarket, and <b>Margin vs markets</b> by how far the model's margin is from Polymarket's.</li>
       <li><b>Market margins:</b> on the Margin view, <b>Kalshi</b> shades each race by its average margin, the probability-weighted result implied by its margin brackets ("Talarico by 2-4%", straight bets on the final margin in 16 headline races) or else its "Democrats win by at least N points" markets; <b>Polymarket</b> by the median of its bracket ladder ("Democrat by 3-6%", normalized to 100%). Most races list only the favorite's side; a race stays gray when the markets don't price enough of the outcome to read.</li>
       <li><b>Margin:</b> the margin model's projected lead of the front-runner over the runner-up, in points; deep blue or red is a margin of 30+ points, light is a close race, gold is under 1 point. The margin comes from a separate model from the win chance, so in a few close races the two pick different leaders ("Models split"). Where the top two are from the same party (California's top-two, Louisiana's all-party first round) the shade is that party's color and the margin is between the two of them.</li>
@@ -543,10 +584,10 @@
   </section>
 </div>
 <div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title" aria-hidden="true">
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title" aria-hidden="true">
   <div class="d-head"><div><h3 id="d-title"></h3><p id="d-sub"></p></div><button class="x" id="d-close" aria-label="Close">&times;</button></div>
   <div class="d-body" id="d-body"></div>
-</aside>
+</div>
 <div class="tip" id="tip"></div>
     </main>
 
@@ -565,7 +606,6 @@
     <script src="../politics-data/forecast_data.js?v=a2ac826d80"></script>
     <script src="../politics-data/data.js?v=86cfddcc81"></script>
     <script src="../politics-data/us_map_geo.js?v=cf48737e38"></script>
-    <script src="../politics-data/us_house_2026_geo.js?v=b3fd00368d"></script>
     <script>
     // The forecast was locked at 6 p.m. Eastern on Election Day (LOCK_AT in the script).
     if (Date.now() >= 1793746800000) document.getElementById('pol-lock').textContent = "Locked at 6 p.m. Eastern on Election Day, Nov. 3. These are the forecast's final numbers; they don't change as results come in.";
@@ -578,13 +618,14 @@
         const nav = document.querySelector('.site-nav');
         const setNav = () => document.documentElement.style.setProperty('--nav-h', (nav ? nav.offsetHeight : 0) + 'px');
         setNav(); addEventListener('resize', setNav);
+        // re-measured whenever the nav changes size (the race card sticks below it)
+        if (window.ResizeObserver && nav) new ResizeObserver(setNav).observe(nav);
         // The data files declare top-level consts, which are not window
         // properties, so each is tested by name.
         const missing = [];
         if (typeof FORECAST === 'undefined') missing.push('forecast_data.js');
         if (typeof RACES === 'undefined') missing.push('data.js');
         if (typeof US_MAP === 'undefined') missing.push('us_map_geo.js');
-        if (typeof US_HOUSE === 'undefined') missing.push('us_house_2026_geo.js');
         if (!missing.length) return;
         const el = document.getElementById('pol-load-error');
         el.className = 'load-error'; el.setAttribute('role', 'alert');
@@ -600,7 +641,11 @@
   const F = (typeof FORECAST !== 'undefined') ? FORECAST : { races: [] };
   const BALLOT = (typeof RACES !== 'undefined') ? RACES : [];
   const M = (typeof US_MAP !== 'undefined') ? US_MAP : null;
-  const H = (typeof US_HOUSE !== 'undefined') ? US_HOUSE : null;
+  let H = (typeof US_HOUSE !== 'undefined') ? US_HOUSE : null;
+  // The House shapes (1 MB) load only once the House tab is opened (hand edit 2026-12-27): the
+  // Senate and governor maps never use them, and every visitor used to download them.
+  const HOUSE_SRC = '../politics-data/us_house_2026_geo.js?v=b3fd00368d';
+  let houseState = H ? 'ready' : 'idle';   // idle | loading | ready | failed
   const VENUE = { kalshi: 'Kalshi', polymarket: 'Polymarket' };
   const sources = () => Object.keys(VENUE);
   const PARTY = { DEM: 'D', REP: 'R', IND: 'I' };
@@ -1262,7 +1307,13 @@
   function detail() {
     const el = document.getElementById('detail');
     if (!el) return;
-    if (!st.sel) { el.innerHTML = ''; return; }
+    fillPick();
+    if (pick) pick.value = st.sel && ballot[st.office][st.sel] ? st.sel : '';
+    if (el.classList) el.classList.toggle('idle', !st.sel);
+    if (!st.sel) {
+      el.innerHTML = `<p class="detail-hint">Click ${st.office === 'House' ? 'a district' : 'a state'} on the map, or pick one from Find a race, for its numbers here.</p>`;
+      return;
+    }
     const r = fc[st.office][st.sel];
     el.innerHTML = `<div class="card"><button class="x" data-close aria-label="Close">&times;</button>${body(st.office, st.sel)}` +
       (r ? `<div class="meta" style="margin-top:10px;align-items:center"><button class="why big" data-why="${st.office}|${st.sel}">What's driving this prediction?</button>` +
@@ -1418,7 +1469,7 @@
     const ex = r.explain;
     if (ex && (ex.win || ex.margin))
       h += `<div class="sec xp"><h4>What's driving this prediction</h4><div class="tabs2" id="ex-tabs" role="group" aria-label="Which number to explain">` +
-        `<button data-k="win" class="on">Win chance</button>${ex.margin ? '<button data-k="margin">Margin</button>' : ''}</div><div id="ex-pane">${explainPane(r, 'win')}</div></div>`;
+        `<button data-k="win" class="on" aria-pressed="true">Win chance</button>${ex.margin ? '<button data-k="margin" aria-pressed="false">Margin</button>' : ''}</div><div id="ex-pane">${explainPane(r, 'win')}</div></div>`;
     else h += '<div class="sec"><div class="hint">No explainer available for this race.</div></div>';
     const hasM = r.cands.some(c => c.margin != null);
     h += `<div class="sec"><h4>Candidates</h4><table class="tbl dt"><thead><tr><th>Candidate</th>${th('chance', 'Win', 1)}` +
@@ -1448,7 +1499,7 @@
     if (tabs2) tabs2.addEventListener('click', e => {
       const bt = btn(e);
       if (!bt || !bt.dataset || !bt.dataset.k) return;
-      for (const x of tabs2.querySelectorAll('button')) x.classList.toggle('on', x === bt);
+      for (const x of tabs2.querySelectorAll('button')) { x.classList.toggle('on', x === bt); x.setAttribute('aria-pressed', x === bt ? 'true' : 'false'); }
       setText('ex-pane', explainPane(r, bt.dataset.k));
     });
     drawer._back = drawer._back || document.activeElement;
@@ -1475,13 +1526,114 @@
   if (dclose) dclose.addEventListener('click', closeDrawer);
   if (scrim) scrim.addEventListener('click', closeDrawer);
   function setText(id, html) { const el = document.getElementById(id); if (el) el.innerHTML = html; }
+  // ---------- hand edits, 2026-12-27 ----------
+  function needHouse() {
+    if (houseState !== 'idle') return;
+    houseState = 'loading';
+    const s = document.createElement('script');
+    s.src = HOUSE_SRC;
+    s.onload = () => {
+      H = (typeof US_HOUSE !== 'undefined') ? US_HOUSE : null;
+      if (!H) return houseFailed();
+      houseState = 'ready';
+      // a #house-tx-28 link (or a pick made while loading) waited for the shapes to zoom to its state
+      if (districtMap() && st.sel && !st.vb) { st.zst = st.sel.split('-')[0]; st.vb = boxFor(st.zst); }
+      render();
+    };
+    s.onerror = houseFailed;
+    document.body.appendChild(s);
+  }
+  function houseFailed() {
+    houseState = 'failed';
+    st.hv = 'tiles'; mark(hvs, 'h', 'tiles');
+    const el = document.getElementById('pol-load-error');
+    if (el && el.hidden) {
+      el.className = 'load-error'; el.setAttribute('role', 'alert');
+      const s = document.createElement('strong'); s.textContent = 'The House district map could not be loaded.';
+      const w = document.createElement('span'); w.className = 'why'; w.textContent = '(missing: us_house_2026_geo.js)';
+      el.append(s, 'Refresh the page to try again; the House squares work without it. ', w);
+      el.hidden = false;
+    }
+    render();
+  }
+  // Find a race: every race on the ballot for the open office
+  const pick = document.getElementById('pick');
+  function fillPick() {
+    if (!pick || pick.dataset.office === st.office) return;
+    pick.dataset.office = st.office;
+    const byName = (a, b) => (NAMES[a] || a).localeCompare(NAMES[b] || b);
+    const opt = (k, text) => `<option value="${esc(k)}">${esc(text)}</option>`;
+    let h = `<option value="">${st.office === 'House' ? 'Pick a district' : 'Pick a state'}</option>`;
+    if (st.office === 'House') {
+      const by = {};
+      for (const k of Object.keys(ballot.House)) { const ab = k.split('-')[0]; (by[ab] = by[ab] || []).push(k); }
+      for (const ab of Object.keys(by).sort(byName)) {
+        const ks = by[ab].sort((a, b) => parseInt(a.split('-')[1], 10) - parseInt(b.split('-')[1], 10));
+        h += `<optgroup label="${esc(NAMES[ab] || ab)}">${ks.map(k => opt(k, label('House', k, fc.House[k]))).join('')}</optgroup>`;
+      }
+    } else {
+      for (const k of Object.keys(ballot[st.office]).sort(byName)) {
+        const r = fc[st.office][k];
+        h += opt(k, (NAMES[k] || k) + (r && r.special ? ' (special)' : ''));
+      }
+    }
+    pick.innerHTML = h;
+  }
+  // below the wide layout the card sits under the map: if a tap or a pick left it off screen,
+  // scroll its top to mid-screen, keeping some of the map in view
+  function revealCard() {
+    const el = document.getElementById('detail');
+    if (!el || !st.sel || !el.getBoundingClientRect || !window.matchMedia || matchMedia('(min-width: 1100px)').matches) return;
+    const top = el.getBoundingClientRect().top;
+    if (top > innerHeight - 120) scrollBy({ top: top - innerHeight * 0.5, behavior: 'smooth' });
+  }
+  if (pick) pick.addEventListener('change', () => {
+    const k = pick.value;
+    if (!k) { unselect(); return; }
+    st.sel = k;
+    if (districtMap()) { st.zst = k.split('-')[0]; st.vb = boxFor(st.zst); }
+    hideTip(); hash(); render(); revealCard();
+  });
+  // the four button rows are tablists: aria-selected on the chosen tab, one tab stop per row,
+  // and the arrow keys (Home, End) move between its tabs
+  function syncTabs() {
+    for (const g of document.querySelectorAll('[role="tablist"]')) {
+      const bs = Array.from(g.querySelectorAll('[role="tab"]'));
+      const vis = bs.filter(b => b.style.display !== 'none');
+      const on = vis.find(b => b.classList.contains('on')) || vis[0];
+      for (const b of bs) { b.setAttribute('aria-selected', b.classList.contains('on') ? 'true' : 'false'); b.tabIndex = b === on ? 0 : -1; }
+    }
+  }
+  document.addEventListener('keydown', e => {
+    const t = e.target && e.target.closest ? e.target.closest('[role="tab"]') : null;
+    if (!t || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+    const bs = Array.from(t.parentNode.querySelectorAll('[role="tab"]')).filter(b => b.style.display !== 'none');
+    const i = bs.indexOf(t), n = bs.length;
+    const j = e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + n) % n;
+    e.preventDefault(); bs[j].focus(); bs[j].click();
+  });
+  // Tab and Shift+Tab stay inside the open explainer: it is a modal dialog (aria-modal)
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Tab' || !isOpen()) return;
+    const fs = Array.from(drawer.querySelectorAll('a[href], button:not([disabled]), select, input, [tabindex]:not([tabindex="-1"])'))
+      .filter(x => x.getClientRects().length);
+    if (!fs.length) return;
+    const first = fs[0], last = fs[fs.length - 1], a = document.activeElement;
+    if (!drawer.contains(a)) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && a === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && a === last) { e.preventDefault(); first.focus(); }
+  });
   function render() {
     const office = st.office, dm = districtMap();
-    const out = !M ? { svg: '', box: '0 0 975 610' } : office === 'House' ? (dm ? drawDistricts() : drawHouse()) : drawStates(office);
+    if (office === 'House') needHouse();
+    const houseWait = office === 'House' && st.hv === 'map' && !H && houseState !== 'failed';
+    const out = !M ? { svg: '', box: '0 0 975 610' }
+      : houseWait ? { svg: '<text class="tl" x="487" y="300" text-anchor="middle" style="font-size:22px">Loading the district map…</text>', box: '0 0 975 610' }
+      : office === 'House' ? (dm ? drawDistricts() : drawHouse()) : drawStates(office);
     if (svg) {
       svg.setAttribute('viewBox', out.box);
       if (svg.classList) {
-        svg.classList.toggle('tiles', office === 'House' && !dm);
+        svg.classList.toggle('tiles', office === 'House' && !dm && !houseWait);
         svg.classList.toggle('zoomed', dm && !!st.vb);
       }
       svg.innerHTML = out.svg;
@@ -1496,6 +1648,7 @@
     const what = office === 'House' ? 'districts' : `${office.toLowerCase()} races`;
     const nrd = H && H.districts ? Object.values(H.districts).filter(d => d.rd).length : 0;
     const houseNote = office !== 'House' ? ''
+      : houseWait ? ' Loading the district map (1 MB)…'
       : dm ? ` Districts are drawn on the lines in force for November 3; ${nrd} were redrawn since 2024. Click a state to zoom in, then drag to move around.`
       : ' Each square is a district; squares run from the most Democratic to the most Republican, so their order isn’t geographic.';
     const src = cur(), V = VENUE[src];
@@ -1570,7 +1723,7 @@
     if (st.sel) h += '-' + st.sel.toLowerCase();
     try { history.replaceState(null, '', '#' + h); } catch (err) { /* file:// or sandbox */ }
   }
-  function mark(group, attr, val) { if (group) for (const x of group.querySelectorAll('button')) x.classList.toggle('on', x.dataset[attr] === val); }
+  function mark(group, attr, val) { if (group) for (const x of group.querySelectorAll('button')) x.classList.toggle('on', x.dataset[attr] === val); syncTabs(); }
   const btn = e => e.target && e.target.closest ? e.target.closest('button') : null;
 
   if (tabs) tabs.addEventListener('click', e => {
@@ -1654,13 +1807,13 @@
         // from the whole-country view a click zooms to the district's state; zoomed in, it selects
         if (!st.vb) { st.zst = k.split('-')[0]; st.vb = boxFor(st.zst); st.sel = k; }
         else st.sel = st.sel === k ? null : k;
-        hideTip(); hash(); render();
+        hideTip(); hash(); render(); revealCard();
         return;
       }
       st.sel = st.sel === k ? null : k;
       for (const x of svg.querySelectorAll('.sel')) x.classList.remove('sel');
       if (st.sel && e.target.classList) e.target.classList.add('sel');
-      hideTip(); hash(); detail();
+      hideTip(); hash(); detail(); revealCard();
     });
   }
   document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (isOpen()) closeDrawer(); else if (st.sel) unselect(); else if (st.vb) zoomTo(null); });

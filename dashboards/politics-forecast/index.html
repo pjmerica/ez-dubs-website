@@ -224,9 +224,9 @@
         .pill { font-family: var(--mono); font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; }
         .pb { color: var(--paper); font-family: var(--mono); font-weight: 600; }
         .chip { font-family: var(--mono); background: none; border: 1px solid var(--rule-soft); color: var(--muted); }
-        .chip.warn, .warn, .rnote, .xnote, .card .note { color: var(--amber); }
+        .chip.warn, .warn, .rnote, .xnote, .card .note, .drawer .note { color: var(--amber); }
         .chip.warn { border-color: var(--amber); }
-        .xnote, .card .note {
+        .xnote, .card .note, .drawer .note {
             background: none; border: 0; border-left: 3px solid var(--amber);
             padding: 3px 0 3px 10px; font-size: 0.8rem;
         }
@@ -373,6 +373,17 @@
             .tbl.inp td:first-child { min-width: 150px; }
             .xp-cnt { display: none; }
         }
+        /* ---- Hand edits, 2026-12-27 (user's call). The page is locked, so pull_politics.py no
+           longer rebuilds it; a re-run would drop these along with the markup and script changes. ---- */
+        /* A link to a race (the map's "Open this race in the forecast") lands below the sticky nav
+           and the filter bar; --ctl-h is the bar's height, set beside --nav-h. */
+        .card, .inputs { scroll-margin-top: calc(var(--nav-h, 60px) + var(--ctl-h, 64px) + 12px); }
+        @media (max-width: 600px) {
+            .card, .inputs { scroll-margin-top: calc(var(--nav-h, 56px) + 12px); }
+            /* each group of inputs scrolls in its own box with its header pinned */
+            .inputs .tw { max-height: 75vh; overflow: auto; }
+            .inputs .tbl thead th { position: sticky; top: 0; z-index: 1; background: var(--paper); }
+        }
     </style>
 </head>
 <body>
@@ -449,9 +460,9 @@
 </div>
 
 <div class="controls"><div class="wrap">
-  <div class="seg" id="office-seg">
-    <button data-v="all" class="on">All</button><button data-v="Senate">Senate</button>
-    <button data-v="Governor">Governor</button><button data-v="House">House</button>
+  <div class="seg" id="office-seg" role="group" aria-label="Office">
+    <button data-v="all" class="on" aria-pressed="true">All</button><button data-v="Senate" aria-pressed="false">Senate</button>
+    <button data-v="Governor" aria-pressed="false">Governor</button><button data-v="House" aria-pressed="false">House</button>
   </div>
   <select id="rating-sel" aria-label="Rating filter">
     <option value="all">All ratings</option>
@@ -474,8 +485,8 @@
     <option value="rep">Most Republican</option>
     <option value="gap">Biggest gap vs markets</option>
   </select>
-  <input id="q" type="search" placeholder="Search state or candidate">
-  <span class="count" id="count"></span>
+  <input id="q" type="search" placeholder="Search state or candidate" aria-label="Search races by state or candidate">
+  <span class="count" id="count" role="status"></span>
 </div></div>
 
 <div class="wrap">
@@ -504,10 +515,10 @@
 </div>
 
 <div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title" aria-hidden="true">
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title" aria-hidden="true">
   <div class="d-head"><div><h3 id="d-title"></h3><p id="d-sub"></p></div><button class="x" id="d-close" aria-label="Close">×</button></div>
   <div class="d-body" id="d-body"></div>
-</aside>
+</div>
 <div class="tip" id="tip"></div>
     </main>
 
@@ -536,6 +547,12 @@
         const nav = document.querySelector('.site-nav');
         const setNav = () => document.documentElement.style.setProperty('--nav-h', (nav ? nav.offsetHeight : 0) + 'px');
         setNav(); addEventListener('resize', setNav);
+        // the filter bar's height, for the race cards' scroll margin; re-measured whenever it changes
+        // size (it wraps differently once the web fonts arrive), and the nav's with it
+        const ctl = document.querySelector('.controls');
+        const setCtl = () => document.documentElement.style.setProperty('--ctl-h', (ctl ? ctl.offsetHeight : 0) + 'px');
+        setCtl(); addEventListener('resize', setCtl);
+        if (window.ResizeObserver) { const ro = new ResizeObserver(() => { setNav(); setCtl(); }); if (nav) ro.observe(nav); if (ctl) ro.observe(ctl); }
         // The data files declare top-level consts, which are not window
         // properties, so each is tested by name.
         const missing = [];
@@ -717,6 +734,10 @@
     return el;
   }
 
+  // each card is built once and reused (hand edit 2026-12-27): every keystroke in the search
+  // box used to rebuild all 506
+  const cardEls = new Map();
+  const cardFor = r => { let el = cardEls.get(r); if (!el) { el = card(r); cardEls.set(r, el); } return el; };
   function render() {
     let rs = races.slice();
     if (state.office !== 'all') rs = rs.filter(r => r.office === state.office);
@@ -735,25 +756,31 @@
       gap: (a, b) => (b._mk && !b.split ? Math.abs(b._mk.model - b._mk.mkt) : -1) - (a._mk && !a.split ? Math.abs(a._mk.model - a._mk.mkt) : -1),
     };
     rs.sort(by[state.sort]);
-    const g = document.getElementById('grid'); g.innerHTML = '';
+    const g = document.getElementById('grid');
     if (!rs.length) g.innerHTML = '<div class="empty">No races match.</div>';
-    rs.forEach(r => g.appendChild(card(r)));
+    else g.replaceChildren(...rs.map(cardFor));
     document.getElementById('count').textContent = `${rs.length} race${rs.length === 1 ? '' : 's'}`;
   }
 
   document.querySelectorAll('#office-seg button').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('#office-seg button').forEach(x => x.classList.toggle('on', x === b));
+    document.querySelectorAll('#office-seg button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
     state.office = b.dataset.v; render(); }));
   document.getElementById('rating-sel').addEventListener('change', e => { state.rating = e.target.value; render(); });
   document.getElementById('sort-sel').addEventListener('change', e => { state.sort = e.target.value; render(); });
   document.getElementById('basis-sel').addEventListener('change', e => { state.basis = e.target.value; render(); });
-  document.getElementById('q').addEventListener('input', e => { state.q = e.target.value.trim().toLowerCase(); render(); });
+  // the search filters once typing pauses
+  let qTimer = null;
+  document.getElementById('q').addEventListener('input', e => {
+    const v = e.target.value.trim().toLowerCase();
+    clearTimeout(qTimer); qTimer = setTimeout(() => { state.q = v; render(); }, 150);
+  });
 
   function jumpTo(r) {
+    clearTimeout(qTimer);
     state.office = 'all'; state.rating = 'all'; state.basis = 'all'; state.q = '';
     document.getElementById('basis-sel').value = 'all';
     document.getElementById('q').value = ''; document.getElementById('rating-sel').value = 'all';
-    document.querySelectorAll('#office-seg button').forEach(x => x.classList.toggle('on', x.dataset.v === 'all'));
+    document.querySelectorAll('#office-seg button').forEach(x => { x.classList.toggle('on', x.dataset.v === 'all'); x.setAttribute('aria-pressed', x.dataset.v === 'all' ? 'true' : 'false'); });
     render();
     const el = document.getElementById(r.id);
     if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1400); }
@@ -769,6 +796,17 @@
   document.getElementById('d-close').addEventListener('click', closeDrawer);
   scrim.addEventListener('click', closeDrawer);
   addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+  // Tab and Shift+Tab stay inside the open explainer: it is a modal dialog (aria-modal)
+  addEventListener('keydown', e => {
+    if (e.key !== 'Tab' || !drawer.classList.contains('on')) return;
+    const fs = Array.from(drawer.querySelectorAll('a[href], button:not([disabled]), select, input, [tabindex]:not([tabindex="-1"])'))
+      .filter(x => x.getClientRects().length);
+    if (!fs.length) return;
+    const first = fs[0], last = fs[fs.length - 1], a = document.activeElement;
+    if (!drawer.contains(a)) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && a === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && a === last) { e.preventDefault(); first.focus(); }
+  });
   document.getElementById('d-body').addEventListener('click', e => { if (e.target.closest && e.target.closest('a[href="#inputs"]')) closeDrawer(); });
 
   // ===== EXPLAINER: what's driving a race's prediction (2026-11-01) =====
@@ -909,7 +947,7 @@
     const hasEx = ex && (ex.win || ex.margin);
     html += hasEx
       ? `<div class="sec xp"><h4>What's driving this prediction</h4><div class="tabs2" role="group" aria-label="Which number to explain">` +
-        `<button data-k="win" class="on">Win chance</button>${ex.margin ? '<button data-k="margin">Margin</button>' : ''}</div><div id="ex-pane"></div></div>`
+        `<button data-k="win" class="on" aria-pressed="true">Win chance</button>${ex.margin ? '<button data-k="margin" aria-pressed="false">Margin</button>' : ''}</div><div id="ex-pane"></div></div>`
       : '<div class="sec"><div class="hint">No explainer available for this race.</div></div>';
     // no-polls races have no poll average; their margin comes from the no-polls margin model
     // (2026-10-29), blank in an uncontested race
@@ -939,7 +977,7 @@
       const pane = document.getElementById('ex-pane');
       const show = k => { pane.innerHTML = XP.pane(r, k, XO); };
       body.querySelectorAll('.tabs2 button').forEach(b => b.addEventListener('click', () => {
-        body.querySelectorAll('.tabs2 button').forEach(x => x.classList.toggle('on', x === b)); show(b.dataset.k); }));
+        body.querySelectorAll('.tabs2 button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); show(b.dataset.k); }));
       show('win');
     }
     drawer._back = drawer._back || document.activeElement;

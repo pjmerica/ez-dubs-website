@@ -76,6 +76,29 @@ publishes them on its own Pages site; the user gave permission to edit that repo
   the data finished loading, ~5 s on a slow phone), and the map's notes no
   longer say it "updates with every model run". A re-run would revert both. The cron can be
   turned off once the user is done with the election pages.
+- **Usability hand edits to both locked pages (user's call, 2026-12-27).** Made
+  in the generated `index.html` files (each block is marked "Hand edits,
+  2026-12-27"), not in `pull_politics.py` or `scripts/politics/*.css`, so a
+  re-run of the pull would drop them too. On the map: the race card sits beside
+  the map at 1100px and up (sticky, with a hint when no race is picked) and
+  under it below that, instead of a fixed panel that covered New England, the
+  whole map on a phone and, at z-index 120, the site's menus; a **Find a race**
+  list above the map holds every race on the ballot (the small states were a
+  few pixels wide on a phone, and the map takes no keyboard focus); the 1 MB
+  House shapes load only when the House tab opens (`needHouse`, same `?v=`
+  URL; if they fail the House view falls back to the squares with the one
+  `.load-error` notice), so the load check no longer requires `US_HOUSE`; the
+  four control rows are real tablists (`aria-selected`, one tab stop, arrow
+  keys); on a phone the race table scrolls in its own box with its header and
+  race column pinned. On Race by Race: each card is built once and reused, and
+  the search waits 150ms for a pause (each keystroke rebuilt 506 cards); a
+  linked race lands below the sticky nav and filter bar (`--ctl-h`, measured
+  by a ResizeObserver because the bar wraps differently once the fonts load);
+  the office buttons carry `aria-pressed`, the count is a status; on a phone
+  each inputs table pins its header. On both: the explainer keeps Tab inside
+  it while open, its Win chance/Margin buttons carry `aria-pressed`, and it is
+  a `div role="dialog"` (axe does not allow that role on `aside`; CI audits the
+  pages with the explainer closed, so it never saw this).
 - **The forecast map's link preview is the current map (user, 2026-11-03).** A
   link shared on Reddit showed only the EDA logo. `pull_politics.py` runs
   `scripts/render_og_card.js` (puppeteer-core + Chrome; `CHROME_BIN` in CI,
