@@ -1870,7 +1870,9 @@
       if (p.isLocked) {
         // A locked starter with no stats has not played: say why when Sleeper
         // has him ruled out, otherwise only that his game has started.
-        const lockTag = p.actual != null ? "PLAYED"
+        const state = gameStatusOf(p);
+        const playing = p.actual != null && state === "in_game";
+        const lockTag = playing ? "PLAYING" : p.actual != null ? "PLAYED"
           : p.injury && p.injury.sidelined ? injuryLabel(p.injury) + ", did not play"
           : "Game kicked off";
         html += '<tr class="locked-row"><td>' + badge + "</td>" +
@@ -1883,7 +1885,9 @@
           '<td style="text-align:right"><span class="market-pts c-dim">' +
           (p.actual != null ? p.actual.toFixed(1) : "—") + "</span></td>" +
           '<td class="c-dim" style="font-size:12px">' +
-          (p.actual != null ? "final: slot spent" : "slot locked at kickoff") + "</td></tr>";
+          (playing ? "in progress: points so far"
+            : p.actual != null ? (state === "complete" ? "final: slot spent" : "slot spent")
+            : "slot locked at kickoff") + "</td></tr>";
         return;
       }
 
@@ -1910,9 +1914,13 @@
     swapCountCache.set(lg.leagueId, drawnSwaps);
     const banked = [...lockedBySlot.values()]
       .reduce((t, r) => t + (r.actual != null ? r.actual : 0), 0);
+    const stillPlaying = [...lockedBySlot.values()]
+      .filter((r) => r.actual != null && gameStatusOf(r) === "in_game").length;
     html += '<div class="sitstart-total">' +
       (banked > 0
-        ? "Banked " + banked.toFixed(1) + " + projected " + best.total.toFixed(1) +
+        ? "Banked " + banked.toFixed(1) +
+          (stillPlaying ? " so far (" + stillPlaying + " still playing)" : "") +
+          " + projected " + best.total.toFixed(1) +
           " = " + (banked + best.total).toFixed(1)
         : "Projected starters: " + best.total.toFixed(1)) +
       " pts</div>";
@@ -1939,12 +1947,15 @@
     }
 
     if (played.length) {
-      html += '<div class="sitstart-section" role="heading" aria-level="3">Already played this week</div>' +
+      const anyPlaying = played.some((r) => gameStatusOf(r) === "in_game");
+      html += '<div class="sitstart-section" role="heading" aria-level="3">' +
+        (anyPlaying ? "Played or playing this week" : "Already played this week") + "</div>" +
         '<div class="verdict" style="font-size:13px">' +
-        escapeHtml(played.map((r) => r.name + " (" + (r.position || "?") + ")").join(", ")) +
+        escapeHtml(played.map((r) => r.name + " (" + (r.position || "?") +
+          (gameStatusOf(r) === "in_game" ? ", playing" : "") + ")").join(", ")) +
         '<br /><span class="c-dim">Their games have kicked off, so the ' +
-        "books no longer quote them. Points already banked: the lineup " +
-        "above only covers who is left to play.</span></div>";
+        "books no longer quote them, and their points count as they come " +
+        "in: the lineup above only covers who is left to play.</span></div>";
     }
     if (unpriced.length) {
       // These are rostered players the optimizer could not rank, and saying so
@@ -2295,6 +2306,47 @@
     return Math.round(t * 100) / 100;
   }
 
+  /* Each game's state this week from Sleeper's schedule: "pre_game",
+   * "in_game" or "complete" (2026-12-27). Sleeper's stats fill in live, so
+   * "has stats" means a game has started, not that it is over: Zay Flowers
+   * read "PLAYED ... final: slot spent" with 2.3 points in the second
+   * quarter. Keyed by teamKey; null until read, and a failed read keeps the
+   * last answer (the labels then say "slot spent" without "final"). The
+   * schedule is not under /v1, and is ~3 KB gzipped, cached 10 minutes.
+   */
+  let gameStatus = null;
+  const SLEEPER_SCHEDULE = "https://api.sleeper.app/schedule/nfl/regular/";
+  async function loadGameStatus(season, week) {
+    const ctl = typeof AbortController === "function" ? new AbortController() : null;
+    const timer = ctl ? setTimeout(() => ctl.abort(), 8000) : null;
+    try {
+      const res = await fetch(SLEEPER_SCHEDULE + season,
+        ctl ? { signal: ctl.signal, cache: "no-cache" } : { cache: "no-cache" });
+      if (!res.ok) return gameStatus;
+      const games = await res.json();
+      if (!Array.isArray(games)) return gameStatus;
+      const m = new Map();
+      for (const g of games) {
+        if (!g || Number(g.week) !== Number(week)) continue;
+        if (g.home) m.set(teamKey(g.home), g.status);
+        if (g.away) m.set(teamKey(g.away), g.status);
+      }
+      gameStatus = m;
+    } catch (e) {
+      console.warn("Sleeper schedule unavailable", e);
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+    return gameStatus;
+  }
+  // A rostered player's team: a defense's player id is its team code.
+  const rosterTeam = (r) => r && (r.team ||
+    ((r.position === "DEF" || r.position === "DST") ? r.playerId : null));
+  const gameStatusOf = (r) => {
+    const t = rosterTeam(r);
+    return gameStatus && t ? gameStatus.get(teamKey(t)) || null : null;
+  };
+
   async function loadSleeperPlayed(season, week, force) {
     // Keyed by season and week, not just "already loaded". Both current callers
     // pass the same week so the old unconditional cache happened to be
@@ -2306,6 +2358,7 @@
     // Built aside and swapped in when complete: a redraw while the request is
     // out must not see an empty map, which reads as "nobody has played".
     const next = new Map();
+    const statusRead = loadGameStatus(season, week);
     try {
       const stats = await sleeperJson(
         "/stats/nfl/regular/" + season + "/" + week);
@@ -2324,11 +2377,12 @@
       // Not fatal: without it the lineup just cannot mark played slots. A
       // failed re-read keeps the flags this week already had.
       console.warn("Sleeper stats unavailable", e);
-      if (sleeperPlayed && sleeperPlayedKey === key) return sleeperPlayed;
+      if (sleeperPlayed && sleeperPlayedKey === key) { await statusRead; return sleeperPlayed; }
       // With none to keep, say so on the page: an empty map reads as "nobody
       // has played", and players from earlier games looked still to play.
       sleeperPlayedFailed = true;
     }
+    await statusRead;
     sleeperPlayed = next;
     sleeperPlayedKey = key;
     return sleeperPlayed;
@@ -3037,10 +3091,13 @@
     const wk = cache["weekly"] && cache["weekly"].week;
     if (sleeperLive && wk) {
       const before = sleeperPlayed;
+      const ssig = (m) => m ? [...m].map(([t, v]) => t + ":" + v).sort().join(",") : "";
+      const statusBefore = ssig(gameStatus);
       await loadSleeperPlayed(sleeperSeason(), wk, true);
       if (gen !== sleeperGen) return;    // signed out or in again meanwhile
       const sig = (m) => m ? [...m].map(([id, v]) => id + ":" + v.points).sort().join(",") : "";
       if (sig(before) !== sig(sleeperPlayed)) changed = true;
+      if (statusBefore !== ssig(gameStatus)) changed = true;
     }
     if (!changed) {
       // Scores still move during games even when no file did.
@@ -3166,10 +3223,18 @@
       for (const [entry, dir] of [[m.mine, "for"], [m.opp, "against"]]) {
         for (const pid of (entry.starters || [])) {
           if (!pid || pid === "0") continue;
-          // Already played: the result is banked, so he cannot be rooted for.
-          if (sleeperPlayed && sleeperPlayed.get(String(pid))) continue;
           const e = pmapEntry(pid);
           if (!e) continue;
+          // Played: his result is in, so he is nothing to root for. A game
+          // still going is different (2026-12-27): Sleeper's stats fill in
+          // live, so "has stats" took every player off this list at his first
+          // touch, while his game was on, which is when the list matters. He
+          // stays, marked as playing, while Sleeper's schedule says his game
+          // is in progress (without the schedule, stats still mean played).
+          const done = sleeperPlayed && sleeperPlayed.get(String(pid));
+          const playing = !!done &&
+            gameStatusOf({ team: e[2], position: e[1], playerId: pid }) === "in_game";
+          if (done && !playing) continue;
           // Nor can a starter Sleeper lists as ruled out (IR, Out, ...): he
           // will not score, so he is nothing to watch, and he was being counted
           // among the players who "can still move that number" (2026-10-25).
@@ -3195,6 +3260,7 @@
             const p = sp ? null : pool.get(normPlayerName(e[0]));
             rec = {
               name: e[0], position: pos, team: e[2],
+              playing, soFar: playing ? playedPoints(done, lg.scoring) : null,
               proj: sp ? sp.points
                 : (p ? leaguePoints(p.stats, lg.scoring, p.position || pos) : null),
               matchup: sp ? sp.matchup : (p ? p.matchup : null),
@@ -3299,6 +3365,8 @@
         '<span class="root-mark ' + (forMe ? "for" : "against") + '">' +
         (forMe ? "▲" : "▼") + "</span> " + escapeHtml(r.name) +
         (n > 1 ? ' <span class="league-count">&times;' + n + "</span>" : "") +
+        (r.playing ? ' <span class="injury-tag c-dim">playing' +
+          (r.soFar != null ? ", " + r.soFar.toFixed(1) + " so far" : "") + "</span>" : "") +
         // Which leagues, when there is more than one matchup to tell apart.
         (multi ? '<span class="root-leagues">' + escapeHtml(where.join(", ")) +
           (other.length ? " (but " + (forMe ? "theirs" : "yours") + " in " +
