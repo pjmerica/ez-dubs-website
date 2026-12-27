@@ -187,7 +187,14 @@
     WRRB_FLEX: "W/R",
     REC_FLEX: "W/T",
     DST: "DEF",
+    IDP_FLEX: "IDP",
   };
+  /* Defensive-player slots (2026-12-27). No market prices a linebacker, and
+   * the player map holds offense, kickers and defenses only, so an IDP slot
+   * read "nobody eligible" and the league's defenders "Not recognised ...
+   * usually a very recent signing". Both now say what is really going on. */
+  const IDP_SLOTS = new Set(["DL", "LB", "DB", "IDP_FLEX"]);
+  const IDP_SLOT_TEXT = "defensive player: no market prices these, so set this slot yourself";
 
   function slotLabel(slot) {
     return SLOT_LABELS[slot] || slot;
@@ -1247,7 +1254,8 @@
                       escapeHtml(slotLabel(r.slot)) + "</span>";
         if (!r.p) {
           html += '<tr class="bench-row"><td>' + badge +
-                  '</td><td colspan="5">nobody eligible</td></tr>';
+                  '</td><td colspan="5"' + (IDP_SLOTS.has(r.slot) ? ' class="c-dim">' + IDP_SLOT_TEXT
+                    : ">nobody eligible") + "</td></tr>";
           continue;
         }
         html += "<tr><td>" + badge + "</td>" +
@@ -1897,7 +1905,8 @@
                     escapeHtml(slotLabel(slot)) + "</span>";
       if (!p) {
         html += '<tr class="bench-row"><td>' + badge +
-                '</td><td colspan="5">nobody eligible</td></tr>';
+                '</td><td colspan="5"' + (IDP_SLOTS.has(slot) ? ' class="c-dim">' + IDP_SLOT_TEXT
+                  : ">nobody eligible") + "</td></tr>";
         return;
       }
       if (p.isLocked) {
@@ -2063,8 +2072,13 @@
         '<div class="verdict c-dim" style="font-size:13px">' +
         escapeHtml(unknownIds.map((r) => r.name).join(", ")) +
         "<br />These roster spots did not match a player in Sleeper's own " +
-        "player list, so nothing can be said about them. Usually a very " +
-        "recent signing; the list refreshes with the rest of the data.</div>";
+        "player list, so nothing can be said about them. " +
+        ((lg.slots || []).some((sl) => IDP_SLOTS.has(sl))
+          ? "This league starts defensive players, and those are here too: the " +
+            "list holds offense, kickers and team defenses only, since no market " +
+            "prices a linebacker. Otherwise it is usually a very recent signing."
+          : "Usually a very recent signing; the list refreshes with the rest of the data.") +
+        "</div>";
     }
     if (noMarket.length) {
       html += '<div class="sitstart-section" role="heading" aria-level="2">No game line</div>' +
