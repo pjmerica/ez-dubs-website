@@ -166,6 +166,12 @@
         }
         .gate-form button:hover { background: var(--red); }
         .gate-error { color: var(--red); font-weight: 600; font-size: 0.95rem; margin-top: 10px; min-height: 1em; }
+        .gate-help { color: var(--muted); font-size: 0.9rem; margin-top: 6px; }
+        /* After unlock the page scrolls to the picks; leave room for the sticky nav. */
+        #gated { scroll-margin-top: 90px; }
+        #gated:focus { outline: none; }
+        .sort-note, .how-to { color: var(--ink-2); font-size: 0.95rem; line-height: 1.5; margin: 0 0 10px; }
+        .how-to { border-left: 3px solid var(--rule); padding-left: 10px; }
         /* Focus moves here on unlock so keyboard users start at the picks; it is not a control, so no ring. */
         #gated:focus { outline: none; }
         .gate-prelude { margin-bottom: 22px; }
@@ -342,10 +348,11 @@
             <div class="gate-title">Password required</div>
             <div class="gate-sub">Enter the password to view today's arbitrage picks.</div>
             <form class="gate-form" id="gate-form">
-                <input type="password" id="gate-input" placeholder="Password" autocomplete="off" aria-label="Password">
+                <input type="password" id="gate-input" placeholder="Password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Password" aria-describedby="gate-error gate-help">
                 <button type="submit">Unlock</button>
             </form>
             <div class="gate-error" id="gate-error" role="alert"></div>
+            <p class="gate-help" id="gate-help">No password? Ask for one on the <a href="../../contact.html">Contact page</a>.</p>
         </div>
 
         <div id="gated" style="display:none;">
@@ -362,6 +369,9 @@
                     <button class="chip susp-chip active" data-susp="all" aria-pressed="true">Include</button>
                 </div>
             </div>
+
+            <p class="sort-note" id="sort-note">Sorted by return after fees, on the prices you can buy at now.</p>
+            <p class="how-to">Each pick is two bets on the same question that together pay $1 a pair whichever way it resolves. Buy the same number of contracts on both legs, at or under the prices shown. Prices move: if the first leg fills higher, run the numbers through the calculator before buying the second.</p>
 
             <p class="count-line">Showing <span id="count">0</span> arbitrage picks</p>
 
@@ -572,12 +582,14 @@
             warn.hidden = notes.length === 0;
         }
 
+        let arbsLoaded = false;
         async function load() {
             try {
                 const resp = await fetch('arbs.json', { cache: 'no-store' });
                 if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
                 const data = await resp.json();
                 arbs = data.arbs || [];
+                arbsLoaded = true;
                 showFreshness(data);
             } catch (e) {
                 const label = document.getElementById('generated-at');
@@ -760,6 +772,12 @@
                 </div>`;
         }
 
+        // One line under the chips says what the current sort ranks by.
+        const SORT_NOTES = {
+            return: 'Sorted by return after fees, on the prices you can buy at now.',
+            annual: 'Sorted by return per year: a small return that settles soon can beat a bigger one months away. Picks settling within a week, or with no settle date, come last.',
+            volume: 'Sorted by how much has traded on the two markets so far, combined, most first. It says how active a market is, not how much you can buy at these prices (a card says that when it is under $1,000).',
+        };
         document.querySelectorAll('.sort-chip').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.querySelectorAll('.sort-chip').forEach(b => {
@@ -767,6 +785,7 @@
                     b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
                 });
                 sortBy = btn.dataset.sort;
+                document.getElementById('sort-note').textContent = SORT_NOTES[sortBy];
                 render();
             });
         });
@@ -798,10 +817,11 @@
             document.getElementById('gate').style.display = 'none';
             document.getElementById('gated').style.display = 'block';
             document.getElementById('preview-wrap').style.display = 'none';
-            // If arbs are already fetched (from the initial load()), render
-            // the full grid now. Otherwise load() will call render() when it
-            // finishes since #gated is now visible.
-            if (arbs.length) render();
+            // If arbs.json is already in (from the initial load()), render
+            // the full grid now, empty or not (an empty day used to show
+            // "Showing 0" with no message). Otherwise load() calls render()
+            // when it finishes, since #gated is now visible.
+            if (arbsLoaded) render();
         }
 
         // Fetch arbs.json unconditionally so the free preview card can render
@@ -816,17 +836,27 @@
                 e.preventDefault();
                 const input = document.getElementById('gate-input');
                 const errEl = document.getElementById('gate-error');
-                const attempt = await sha256Hex(input.value);
+                // Phones capitalise the first letter and keyboards add a
+                // trailing space; neither should fail the password.
+                const typed = input.value.trim().toLowerCase();
+                if (!typed) {
+                    errEl.textContent = 'Type the password first.';
+                    input.focus();
+                    return;
+                }
+                const attempt = await sha256Hex(typed);
                 if (attempt === PASSWORD_HASH) {
                     sessionStorage.setItem(UNLOCK_KEY, '1');
                     errEl.textContent = '';
                     unlock();
-                    // The form just vanished; put keyboard focus on the picks.
+                    // The form just vanished; put keyboard focus on the picks
+                    // and scroll them clear of the sticky nav (scroll-margin).
                     const gated = document.getElementById('gated');
                     gated.setAttribute('tabindex', '-1');
-                    gated.focus();
+                    gated.focus({ preventScroll: true });
+                    gated.scrollIntoView({ block: 'start' });
                 } else {
-                    errEl.textContent = 'Wrong password.';
+                    errEl.textContent = "That isn't the password.";
                     input.select();
                 }
             });
