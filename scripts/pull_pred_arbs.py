@@ -73,6 +73,14 @@ EXCLUDED_URL_PAIRS = {
     # not an arb against the shorter PredictIt window.
     ("https://kalshi.com/markets/KXTRUMPPARDONS",
      "https://www.predictit.org/markets/detail/8549"),
+
+    # Greek PM after the next election (2026-12-27). Kalshi resolves every name
+    # No ("No one") the moment new elections are called before a government
+    # forms; Polymarket pays whoever is sworn in after the repeat election.
+    # Greece went to a repeat election in 2012 and 2023, and in that case the
+    # basket (YES on one, NO on the other) loses both legs. Shown as 6-8%.
+    ("https://kalshi.com/markets/kxgreekpm/",
+     "https://polymarket.com/event/next-prime-minister-of-greece"),
 }
 
 SOURCES = [
@@ -97,6 +105,30 @@ def _excluded_pair(url_a: str, url_b: str) -> bool:
         if (a.startswith(pa) and b.startswith(pb)) or (a.startswith(pb) and b.startswith(pa)):
             return True
     return False
+
+
+# Women's competitions (2026-12-27). The scanner matches markets by team
+# names, and a club's women's side has the same names, so a women's game was
+# paired with the men's game three times: Liga F against LaLiga (10-17, up to
+# 14.86%), EPL against the WSL (11-08), and the A-League Women against the
+# A-League Men (12-26). Each basket loses both legs when the two games go
+# different ways. Kalshi's question text does not say "women"; its series
+# code does. A pair is dropped when one side is a women's market and the
+# other is not.
+_WOMEN_TEXT = re.compile(
+    r"\b(?:women'?s|womens|women|wfc|ladies|frauen|femenin[oa]|f[eé]minine|wsl|nwsl|wnba|liga f)\b", re.I)
+_WOMEN_URL = re.compile(
+    r"kalshi\.com/markets/kx(?:aleaguew(?!inner)|ligaf|wsl|nwsl|wnba|ncaaw|uwcl|women)"
+    r"|polymarket\.com/event/(?:wsl|nwsl|ausw|wnba|uwcl|ligaf)-", re.I)
+
+
+def _womens(url: str, question: str) -> bool:
+    return bool(_WOMEN_URL.search(url or "") or _WOMEN_TEXT.search(question or ""))
+
+
+def _gender_differs(url_a: str, question_a: str, url_b: str, question_b: str) -> bool:
+    """True when one side is a women's market and the other is not."""
+    return _womens(url_a, question_a) != _womens(url_b, question_b)
 
 
 # A question's time window from its wording, as (first year, last year); None
@@ -217,6 +249,8 @@ def _normalize_race(r: dict, source_id: str) -> dict | None:
     if _excluded_pair(r["url_a"], r["url_b"]):
         return None
     if _windows_differ(r.get("question_a", ""), r.get("question_b", "")):
+        return None
+    if _gender_differs(r["url_a"], r.get("question_a", ""), r["url_b"], r.get("question_b", "")):
         return None
     # Min tradeable size: drop dust arbs when BOTH legs' depth is known
     # and the binding (smaller) side can't absorb MIN_TRADEABLE contracts

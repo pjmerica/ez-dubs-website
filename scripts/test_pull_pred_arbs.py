@@ -160,6 +160,44 @@ class MismatchedMarketTests(unittest.TestCase):
         self.assertIsNotNone(p._normalize_race(dict(_ROW), "pred-arbitrage"))
 
 
+class WomensMatchTests(unittest.TestCase):
+    """A women's game is not the men's game with the same club names (2026-12-27)."""
+
+    def test_the_three_past_mismatches_are_dropped(self):
+        cases = [
+            ("https://kalshi.com/markets/kxaleaguewbtts/kxaleaguewbtts-26dec27adlccm",
+             "Adelaide United vs Central Coast Mariners: BTTS",
+             "https://polymarket.com/event/aus-ade-ccm-2026-12-27-more-markets/aus-ade-ccm-2026-12-27-btts",
+             "Adelaide United FC vs. Central Coast Mariners FC: Both Teams to Score"),
+            ("https://kalshi.com/markets/kxeplbtts/kxeplbtts-26nov08munavl",
+             "Manchester United vs Aston Villa: BTTS",
+             "https://polymarket.com/event/wsl-avl-mnu-2026-11-08-more-markets/wsl-avl-mnu-2026-11-08-btts",
+             "Aston Villa WFC vs. Manchester United WFC: Both Teams to Score"),
+            ("https://kalshi.com/markets/kxligafgame/kxligafgame-26oct17athval",
+             "Athletic vs Valencia: Tie",
+             "https://polymarket.com/event/lal-val-bil-2026-10-17/lal-val-bil-2026-10-17-draw",
+             "Will Valencia CF vs. Athletic Club end in a draw?"),
+        ]
+        for ua, qa, ub, qb in cases:
+            self.assertTrue(p._gender_differs(ua, qa, ub, qb), ua)
+            self.assertTrue(p._gender_differs(ub, qb, ua, qa), ua)
+
+    def test_same_competition_is_kept(self):
+        self.assertFalse(p._gender_differs(
+            "https://kalshi.com/markets/kxaleaguebtts/kxaleaguebtts-26dec27aduccm", "Adelaide vs CCM: BTTS",
+            "https://polymarket.com/event/aus-ade-ccm-2026-12-27-btts", "Adelaide United FC vs. CCM FC: BTTS"))
+        self.assertFalse(p._gender_differs(
+            "https://kalshi.com/markets/kxwslgame/kxwslgame-x", "Arsenal vs Chelsea",
+            "https://polymarket.com/event/wsl-ars-che", "Arsenal WFC vs. Chelsea FC Women"))
+        # A men's A-League winner series must not read as women's.
+        self.assertFalse(p._womens("https://kalshi.com/markets/kxaleaguewinner/x", "A-League winner"))
+
+    def test_greek_pm_pair_is_excluded(self):
+        self.assertTrue(p._excluded_pair(
+            "https://kalshi.com/markets/kxgreekpm/kxgreekpm-27jul25",
+            "https://polymarket.com/event/next-prime-minister-of-greece-20260714160853421/will-nikos-dendias-be-the-next-prime-minister-of-greece"))
+
+
 class PublishedErrorTests(unittest.TestCase):
     """arbs.json is served on the live site: an error must not carry the upstream URL."""
 
