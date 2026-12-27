@@ -259,6 +259,20 @@ Worth knowing to answer questions about them:
 - **An injury tag** next to a player is Sleeper's own status. When a player has no
   line at all, the page says whether an injury explains it — "IR (Hamstring)" is a
   different instruction from "no book has priced him yet".
+  Vegas Projections carries the same tags beside the lines (2026-12-27), so a
+  player ruled out with his lines still posted (Michael Mayer, Out, 6.2) does not
+  read as a 6-point play. Sleeper's short codes are spelled out ("Not active",
+  "Suspended", "PUP list"; `STATUS_WORDS`).
+- **A game in progress is not "final"** (2026-12-27). Sleeper's stats fill in
+  live, so the game state comes from Sleeper's schedule: a starter whose game is
+  on reads "PLAYING, in progress", and Root For/Against keeps him, with his
+  points so far.
+- **Best-ball leagues** (2026-12-27): Sleeper keeps the highest scorers, so no
+  slot is locked. Everyone who has played competes for the slots on his points
+  (a player still playing on the larger of his points so far and his
+  pre-kickoff projection), beside the projections of those still to play, and
+  free agents are measured against that lineup. Before, an IR "starter" held a
+  slot at zero while a bench back's 21 points were ignored.
 - **A tag ending "? N books priced him"** (2026-12-03) is a sidelining status the
   sportsbooks contradict: four or more books posted a yardage, receptions or
   passing prop for this week's game, or seven his touchdown (two books of

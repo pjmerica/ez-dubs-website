@@ -314,6 +314,15 @@ says "so far (N still playing)", and Root For/Against keeps him, tagged
 "playing, N so far". If the schedule can't be read the labels say "slot
 spent" without "final" and Root For/Against drops played starters as before.
 
+**Best-ball leagues lock no slot (2026-12-27).** Sleeper keeps a best-ball
+team's highest scorers, so Start/Sit lets everyone who has played compete for
+the slots on his points (one still playing on the larger of his points so far
+and his pre-kickoff projection) beside the projections of those still to
+play. It had treated best ball like a managed league: an IR "starter" held QB
+at zero while a bench back's 21 points were ignored. Vegas Projections shows
+Sleeper's injury tag beside each player's lines since the same day (an Out
+tight end with his lines still up read as a 6-point play).
+
 **League scoring, as Sleeper scores it (2026-12-26).** Points already played
 are the stats Sleeper recorded times the league's `scoring_settings`
 (`playedPoints`; it matched Sleeper's own totals for all 170 rostered players

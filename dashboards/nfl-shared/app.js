@@ -1816,10 +1816,39 @@
     // Slots held by a player who has already played are spent -- the optimizer
     // fills only what is still changeable, so a locked starter is not counted
     // as an opening.
-    const { lockedBySlot, freeSlots } =
-      spendSlots(slots, played.filter((r) => r.locked && r.position));
+    /* Best ball (2026-12-27): Sleeper sets the lineup from results, so no
+     * slot is held for a "starter" whose game has started, and everyone who
+     * has played competes for the slots on the points he scored (so far, if
+     * his game is on) beside the projections of those still to play. Before,
+     * an IR quarterback held the QB slot at zero, a running back's 21 points
+     * were ignored while a 0.4-point touchdown line filled his slot, and every
+     * free agent's gain was measured against that lineup. A player whose game
+     * is still on competes on the larger of his points so far and his own
+     * lines' projection from before kickoff: his partial score alone would
+     * lose his slot to anyone still to play.
+     */
+    const preKickoff = (r, pos) => {
+      if (pos === "K" || pos === "DEF") {
+        const sp = specialPoints(pos, r.team || r.playerId, lg.scoring);
+        return sp ? sp.points : 0;
+      }
+      const p = pool.get(normPlayerName(r.name));
+      return p && p.stats ? leaguePoints(p.stats, lg.scoring, pos) : 0;
+    };
+    const playedIn = lg.bestBall
+      ? played.filter((r) => r.actual != null && r.position).map((r) => {
+          const pos = r.position === "DST" ? "DEF" : r.position;
+          const live = gameStatusOf(r) === "in_game";
+          return { ...r, position: pos, matchup: null, stats: null,
+            points: live ? Math.max(r.actual, preKickoff(r, pos)) : r.actual,
+            wasStarter: r.starter, isPlayed: true };
+        })
+      : [];
+    const candidates = scored.concat(playedIn);
+    const { lockedBySlot, freeSlots } = spendSlots(slots,
+      lg.bestBall ? [] : played.filter((r) => r.locked && r.position));
 
-    const best = bestLineupForSlots(scored, freeSlots.map((f) => f.slot));
+    const best = bestLineupForSlots(candidates, freeSlots.map((f) => f.slot));
     const startingNames = new Set(best.picks.filter(Boolean).map((p) => p.name));
     const bench = scored.filter((p) => !startingNames.has(p.name))
       .sort((a, b) => b.points - a.points);
@@ -1840,8 +1869,9 @@
     if (lg.bestBall) {
       html += '<div class="verdict bb-note"><strong>Best ball:</strong> Sleeper ' +
         "starts your highest scorers automatically once the games are played, " +
-        "so there is no lineup to set here. Below is the market's projected " +
-        "best lineup, and Best available is still worth a look.</div>";
+        "so there is no lineup to set here. Below is the best lineup from the " +
+        "points already scored and the market's projections for those still " +
+        "to play, and Best available is still worth a look.</div>";
     }
 
     html += '<div class="table-wrap" tabindex="0"><table class="slot-table"><thead><tr>' +
@@ -1851,7 +1881,10 @@
     // Re-expand the optimizer's answer back over the full slot list, so locked
     // slots render in place rather than the lineup appearing to shift up.
     const fullPicks = new Array(slots.length).fill(null);
-    freeSlots.forEach((f, k) => { fullPicks[f.i] = best.picks[k] || null; });
+    freeSlots.forEach((f, k) => {
+      const pk = best.picks[k] || null;
+      fullPicks[f.i] = pk && pk.isPlayed ? { ...pk, isLocked: true } : pk;
+    });
     for (const [idx, r] of lockedBySlot) {
       fullPicks[idx] = { ...r, points: r.actual != null ? r.actual : 0, isLocked: true };
     }
@@ -1886,7 +1919,9 @@
           (p.actual != null ? p.actual.toFixed(1) : "—") + "</span></td>" +
           '<td class="c-dim" style="font-size:12px">' +
           (playing ? "in progress: points so far"
-            : p.actual != null ? (state === "complete" ? "final: slot spent" : "slot spent")
+            : p.actual != null
+              ? (state === "complete" ? (lg.bestBall ? "final" : "final: slot spent")
+                : (lg.bestBall ? "scored" : "slot spent"))
             : "slot locked at kickoff") + "</td></tr>";
         return;
       }
@@ -1912,16 +1947,21 @@
     html += "</tbody></table></div>";
     // The chip badge is derived from this, not recomputed.
     swapCountCache.set(lg.leagueId, drawnSwaps);
-    const banked = [...lockedBySlot.values()]
+    const pickedPlayed = best.picks.filter((p) => p && p.isPlayed);
+    const bankedRows = [...lockedBySlot.values(), ...pickedPlayed];
+    const banked = bankedRows
       .reduce((t, r) => t + (r.actual != null ? r.actual : 0), 0);
-    const stillPlaying = [...lockedBySlot.values()]
+    const stillPlaying = bankedRows
       .filter((r) => r.actual != null && gameStatusOf(r) === "in_game").length;
+    // best.total counts a best-ball lineup's played picks too, at the value
+    // they competed on; what is left is the projection of those still to play
+    const projectedRest = best.total - pickedPlayed.reduce((t, r) => t + r.points, 0);
     html += '<div class="sitstart-total">' +
       (banked > 0
         ? "Banked " + banked.toFixed(1) +
           (stillPlaying ? " so far (" + stillPlaying + " still playing)" : "") +
-          " + projected " + best.total.toFixed(1) +
-          " = " + (banked + best.total).toFixed(1)
+          " + projected " + projectedRest.toFixed(1) +
+          " = " + (banked + projectedRest).toFixed(1)
         : "Projected starters: " + best.total.toFixed(1)) +
       " pts</div>";
 
@@ -1955,7 +1995,9 @@
           (gameStatusOf(r) === "in_game" ? ", playing" : "") + ")").join(", ")) +
         '<br /><span class="c-dim">Their games have kicked off, so the ' +
         "books no longer quote them, and their points count as they come " +
-        "in: the lineup above only covers who is left to play.</span></div>";
+        "in: " + (lg.bestBall
+          ? "in best ball they compete for the slots above on those points."
+          : "the lineup above only covers who is left to play.") + "</span></div>";
     }
     if (unpriced.length) {
       // These are rostered players the optimizer could not rank, and saying so
@@ -2034,7 +2076,7 @@
 
     if (lg.rosteredKeys) {
       html += freeAgentTable(
-        freeAgentsFor(lg, lg.rosteredKeys, scored, freeSlots.map((f) => f.slot)), lg);
+        freeAgentsFor(lg, lg.rosteredKeys, candidates, freeSlots.map((f) => f.slot)), lg);
     }
     $out.innerHTML = html;
     // The chip for this league now has a real count instead of an estimate, so
@@ -3155,9 +3197,15 @@
   }
 
   // One phrase for a row or a list: "IR (Hamstring)" or "Questionable (Thigh)".
+  // Sleeper's rarer codes, spelled out on the page (2026-12-27): "NA" read as
+  // "no data". Out, IR, Doubtful and Questionable are left as they are.
+  const STATUS_WORDS = { NA: "Not active", Sus: "Suspended", DNR: "Did not report",
+                         COV: "COVID list", PUP: "PUP list" };
+  const statusWord = (s) => STATUS_WORDS[s] || s;
+
   function injuryLabel(inj) {
     if (!inj) return "";
-    const base = inj.status + (inj.bodyPart ? " (" + inj.bodyPart + ")" : "");
+    const base = statusWord(inj.status) + (inj.bodyPart ? " (" + inj.bodyPart + ")" : "");
     // Visible text, not just a tooltip: phones have no hover.
     return inj.overruled ? base + "? " + inj.overruled + " books priced him" : base;
   }
@@ -3165,7 +3213,7 @@
   function injuryTitle(inj) {
     // Every tag says where its status came from and when (2026-12-09).
     if (!inj || !inj.overruled) return "Sleeper injury status. " + injurySourceLong();
-    return "Sleeper lists him as " + inj.status + ", but " + inj.overruled +
+    return "Sleeper lists him as " + statusWord(inj.status) + ", but " + inj.overruled +
       " sportsbooks have posted his props for this game, which they do not do " +
       "for a player who is ruled out. The status is probably left over from an " +
       "earlier report, or he is about to be activated. Check before kickoff. " +
@@ -3951,6 +3999,11 @@
         team: (s && s[2]) || "",
         lines, src,
         tdOnly: priced.length === 1 && priced[0] === "any_tds",
+        // Sleeper's status beside the lines (2026-12-27): a book can leave a
+        // stale line up for a player ruled out, and this table showed him with
+        // no warning (Michael Mayer, Out, at 6.2 points on one book's line).
+        // The points stay the lines'; only the tag is added.
+        injury: marketInjury(injuryByName(pp.name, position), pp.name),
         started: playerHasKickedOff(pp),
         pts: { ppr: pointsFromLines(lines, "ppr"), half: pointsFromLines(lines, "half"),
                std: pointsFromLines(lines, "std") },
@@ -4136,6 +4189,8 @@
     for (const r of shown) {
       const game = gameLabel(r.matchup) || "-";
       const tags = (r.tdOnly ? ' <span class="proj-tag">Only TD priced</span>' : "") +
+        (r.injury ? ' <span class="injury-tag" title="' + escapeHtml(injuryTitle(r.injury)) + '">' +
+          escapeHtml(injuryLabel(r.injury)) + "</span>" : "") +
         (r.started ? ' <span class="injury-tag c-dim">Kicked off</span>' : "");
       html += "<tr" + (r.started ? ' class="locked-row"' : "") + ">" +
         '<td class="player-name"><span class="pname">' + escapeHtml(r.name) + "</span>" +
