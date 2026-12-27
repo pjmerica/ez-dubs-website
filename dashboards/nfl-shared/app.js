@@ -322,26 +322,6 @@
     return Math.round(mid * 100) / 100;
   }
 
-  /* Yardage lines are the books' 50/50 point, and a game's yards are skewed
-   * (a quiet game cannot go below zero, a big one can run long), so the
-   * average sits above the line. Weeks 1-15 of the lines archive: receiving
-   * yards averaged 4.9 over the line (+/-0.5, 2,730 player-games), rushing 3.2
-   * (+/-0.7, 1,329), the same in both halves of the season; a 9-yard receiving
-   * line averaged 14.6. Passing yards (+3.3 +/-3.4) showed no clear gap, and
-   * receptions and touchdowns are already expected counts. Fantasy points are
-   * an average, so a market yardage line is scored at line + this; a
-   * season-projection fill is an average already and is not. (2026-12-26)
-   */
-  const YDS_LINE_TO_MEAN = { rec_yds: 4.9, rush_yds: 3.2 };
-  function marketMean(k, v) {
-    return v == null ? v : v + (YDS_LINE_TO_MEAN[k] || 0);
-  }
-  function marketMeans(lines) {
-    const out = {};
-    for (const k of Object.keys(lines)) out[k] = marketMean(k, lines[k]);
-    return out;
-  }
-
   // Half-PPR points from a set of market lines.
   //
   // This reads through the book filter. It did not, which meant the Manual
@@ -352,8 +332,7 @@
   function weeklyPoints(stats, format) {
     const v = {};
     for (const k of ["pass_yds", "pass_tds", "rush_yds", "rec_yds", "any_tds", "receptions"]) {
-      const line = lineUnderFilter(stats[k]);
-      v[k] = stats[k] && stats[k].lineSource === "projected" ? line : marketMean(k, line);
+      v[k] = lineUnderFilter(stats[k]);
     }
     return pointsFromLines(v, format);
   }
@@ -385,16 +364,9 @@
   function leaguePoints(stats, scoring, position) {
     // Same book filter Start/Sit uses, so a book unticked on either tab means
     // the same thing: re-derive the line from only the books still selected.
-    // line: the market line as filtered; g: what it scores, an average
-    // (marketMean), except a season-projection fill, which is one already.
-    const line = (k) => {
-      const v = lineUnderFilter(stats[k]);
-      return v == null ? 0 : v;
-    };
     const g = (k) => {
       const v = lineUnderFilter(stats[k]);
-      if (v == null) return 0;
-      return stats[k].lineSource === "projected" ? v : marketMean(k, v);
+      return v == null ? 0 : v;
     };
     // Yardage and TD rates come from the league (2026-10-19). They were
     // hard-coded to Sleeper's defaults, so a league paying 1 point per 20
@@ -431,8 +403,7 @@
     // completion, and every QB about 0.7 high on his interceptions, which
     // tilted superflex calls toward quarterbacks.
     const CARRIES_PER_RUSH_YD = 0.26, CMP_PER_PASS_YD = 0.090, INT_PER_PASS_YD = 0.0032;
-    // The ratios are per yard of LINE, as they were measured.
-    const rushYds = line("rush_yds"), passYds = line("pass_yds");
+    const rushYds = g("rush_yds"), passYds = g("pass_yds");
     pts += rushYds * CARRIES_PER_RUSH_YD * rate("rush_att", 0);
     pts += passYds * CMP_PER_PASS_YD * rate("pass_cmp", 0);
     pts += passYds * INT_PER_PASS_YD * rate("pass_int", 0);
@@ -3480,9 +3451,9 @@
           lines.any_tds = spreadNoTDs || consensus.any_tds == null ? consensus.any_tds
             : lines.any_tds / (margin.get(id) || 1);
         }
-        return { id, priced: s.priced, pts: pointsFromLines(marketMeans(lines), "half") };
+        return { id, priced: s.priced, pts: pointsFromLines(lines, "half") };
       }).sort((a, b) => a.pts - b.pts);
-      const cons = pointsFromLines(marketMeans(consensus), "half");
+      const cons = pointsFromLines(consensus, "half");
       rows.push({
         name: pp.name, position: pp.position, matchup: pp.matchup, cons, dots,
         low: dots[0], high: dots[dots.length - 1],
@@ -3760,8 +3731,8 @@
         lines, src,
         tdOnly: priced.length === 1 && priced[0] === "any_tds",
         started: playerHasKickedOff(pp),
-        pts: { ppr: pointsFromLines(marketMeans(lines), "ppr"), half: pointsFromLines(marketMeans(lines), "half"),
-               std: pointsFromLines(marketMeans(lines), "std") },
+        pts: { ppr: pointsFromLines(lines, "ppr"), half: pointsFromLines(lines, "half"),
+               std: pointsFromLines(lines, "std") },
       });
     }
     return rows;

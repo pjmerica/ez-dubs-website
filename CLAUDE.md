@@ -133,12 +133,16 @@ alone had called CJ Williams a QB and David Martin-Robinson a WR, and left 46
 lined backups with no position, so none could be offered as a free agent.
 `tests/positions.test.js` and `apps_agree` (upstream) cover it.
 
-**Model refits (2026-12-26, from the lines archive, weeks 1-15).** Receiving
-and rushing yardage lines are scored at line + 4.9 and + 3.2 yards
-(`YDS_LINE_TO_MEAN`, shared by Start/Sit, Book Spread and Vegas Projections),
-the defense model was refit (score SD 8.5, measured rates, yards allowed
-counted where a league scores them), and Book Spread divides out each book's
-touchdown margin and can leave touchdowns out. Detail in NFL_REDRAFT.md.
+**Projections are the Vegas lines translated to fantasy points, nothing more
+(user's rule, 2026-12-27).** Don't adjust a priced stat toward actual results:
+a 2026-12-26 change that scored yardage lines at their measured average (line
++ 4.9 receiving, + 3.2 rushing) was removed at the user's request. Only what no
+market prices is modelled: defenses and kickers (from the game line; the
+defense model was refit 2026-12-26, score SD 8.5, yards allowed counted where a
+league scores them) and stats a league scores that have no line (carries,
+completions, interceptions, from the yardage lines). Book Spread divides out
+each book's touchdown margin (from that week's lines alone, not results) and
+can leave touchdowns out. Detail in NFL_REDRAFT.md.
 
 **`data.json` is Sleeper's (RotoWire) season projections since 2026-12-05**,
 not FantasyPros: FantasyPros now draws its table in the browser, and every

@@ -205,14 +205,12 @@ updating before it can be trusted.
 Worth knowing to answer questions about them:
 
 - **Projections come from betting markets**, not rankings. A receiver's yardage
-  line of 67.5 becomes 7.24 points: receiving and rushing yardage lines are
-  scored at the average they imply, the line plus 4.9 and 3.2 yards
-  (`YDS_LINE_TO_MEAN`, 2026-12-26). Over weeks 1-15 of 2026 players beat those
-  lines by that much on average (2,730 and 1,329 player-games, both halves of
-  the season alike), because a few big games lift the average above the
-  typical game a line is set at. Passing yards, receptions and touchdowns
-  showed no such gap and are scored as posted. The chips and tables still show
-  the line itself.
+  line of 67.5 becomes 6.75 points. **Every priced stat is the line itself,
+  translated to fantasy points (user's rule, 2026-12-27).** A 2026-12-26 change
+  scored receiving and rushing lines at their measured average (line + 4.9 and
+  + 3.2 yards, from weeks 1-15 results) and was removed the next day: the pages
+  report what the markets say, not a calibration against outcomes. Don't add
+  one back unasked.
 - **Each league's own scoring** is read from Sleeper, so the same player scores
   differently across leagues — including D/ST, where one of these leagues pays 10
   for a shutout and another 5.
