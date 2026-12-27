@@ -1866,6 +1866,15 @@
       // Same labels as the slot badges below; raw, the summary read "WRRB_FLEX".
       escapeHtml(slots.map(slotLabel).join(" / ")) + "</div>";
 
+    // No opponent this week while others in the league have one: out of the
+    // playoffs or on a bye, so this lineup does not count (2026-12-27). Not
+    // said when nobody is paired yet (see idleReason).
+    if (idleReason(lg) === "benched") {
+      html += '<div class="verdict"><strong>No matchup this week.</strong> Your team ' +
+        "is out of the playoffs or on a bye in this league, so this lineup does " +
+        "not count. The suggestions below are for reference only.</div>";
+    }
+
     /* Best-ball leagues have no lineup to set.
      *
      * Sleeper scores each best-ball roster from its top performers once the
@@ -2223,6 +2232,12 @@
           '" data-idx="' + i + '" title="Best ball: Sleeper sets this lineup ' +
           'automatically">' + escapeHtml(lg.name || "League " + (i + 1)) +
           ' <span class="chip-bb">auto</span></button>';
+      }
+      if (idleReason(lg) === "benched") {
+        return '<button class="chip' + (i === sleeperLeagueIdx ? " active" : "") + pressed(i) +
+          '" data-idx="' + i + '" title="No matchup this week: out of the playoffs ' +
+          'or on a bye">' + escapeHtml(lg.name || "League " + (i + 1)) +
+          ' <span class="chip-bb">no game</span></button>';
       }
       const n = swapCountFor(lg);
       const badge = n
@@ -2658,10 +2673,17 @@
       // tracks the visible view by class rather than a variable, so ask the DOM
       // -- referencing a currentView here (as the sibling app has) threw and
       // surfaced as "Sleeper request failed".
+      // The matchups are read for Start/Sit too (2026-12-27), to say when a
+      // team has no game this week; its view is redrawn only if one has none.
       const $rt = document.getElementById("rooting-view");
-      if ($rt && !$rt.classList.contains("hidden")) {
-        loadRootingData().then(renderRooting);
-      }
+      loadRootingData().then(() => {
+        if (stale() || !sleeperLive) return;
+        if ($rt && !$rt.classList.contains("hidden")) renderRooting();
+        if (sleeperLive.leagues.some((l) => idleReason(l) === "benched")) {
+          renderSleeperChips();
+          renderSleeper();
+        }
+      });
     } catch (e) {
       if (!stale()) {
         console.warn("Sleeper sign-in failed", e);
@@ -3318,6 +3340,18 @@
     };
   }
 
+  /* Why a league has no matchup for this team this week (2026-12-27), or
+   * null if it has one or the matchups have not loaded. "benched": others in
+   * the league are paired and this team is not (out of the playoffs, or a
+   * bye). "unpaired": nobody is paired yet. Sleeper lists a playoff week's
+   * rows with no matchup ids until the round before is final, and a league
+   * past its last week has none, so this must not read as "out". */
+  function idleReason(lg) {
+    const bundle = cache["matchups"] && cache["matchups"][lg.leagueId];
+    if (!bundle || matchupFor(lg)) return null;
+    return (bundle.rows || []).some((r) => r && r.matchup_id != null) ? "benched" : "unpaired";
+  }
+
   // player_id -> { for: [league], against: [league], proj, ... } across every
   // league, counting only players still to play.
   function aggregateRooting() {
@@ -3519,19 +3553,29 @@
     const failedMatchups = sleeperLive.leagues.filter((lg) =>
       cache["matchups"] && cache["matchups"][lg.leagueId] === null);
     // Leagues Sleeper answered for but where this team has no opponent this
-    // week: out of the fantasy playoffs, on a playoff bye, or past the last
-    // fantasy week. They used to drop out of the totals without a word, which
-    // in playoff week looks like a league gone missing (2026-12-27).
-    const idle = sleeperLive.leagues.filter((lg) =>
-      cache["matchups"] && cache["matchups"][lg.leagueId] && !matchupFor(lg));
-    const idleWhy = ": out of the playoffs, on a playoff bye, or past the league's last week.";
+    // week. They used to drop out of the totals without a word, which in
+    // playoff week looks like a league gone missing (2026-12-27). Two cases:
+    // nobody in the league is paired yet (Sleeper lists a playoff week's rows
+    // with no matchup ids until the round before is final, and a league past
+    // its last week has none), or others are paired and this team is not (out
+    // of the playoffs, or a bye). Calling the first "out of the playoffs" would
+    // be wrong for a day or two every playoff week.
+    const idle = sleeperLive.leagues.filter((lg) => idleReason(lg));
+    const benched = idle.filter((lg) => idleReason(lg) === "benched");
+    const unpaired = idle.filter((lg) => idleReason(lg) === "unpaired");
+    const names = (ls) => escapeHtml(ls.map((lg) => lg.name).join(", "));
+    const idleNotes = (benched.length
+        ? "No matchup this week in " + names(benched) + ": out of the playoffs or on a bye. " : "") +
+      (unpaired.length
+        ? "Sleeper has not paired this week's matchups in " + names(unpaired) +
+          ": playoff pairings appear once last week's scores are final, and a " +
+          "league whose season is over has none." : "");
     if (!agg || !agg.matchups.length) {
       $out.innerHTML = failedMatchups.length
         ? '<div class="verdict">Sleeper did not return this week\'s matchups, so there ' +
           "is nothing to root for yet. Try again in a minute.</div>"
         : idle.length
-          ? '<div class="empty">None of your teams has a matchup this week (' +
-            escapeHtml(idle.map((lg) => lg.name).join(", ")) + ")" + idleWhy + "</div>"
+          ? '<div class="empty">None of your teams has a matchup to root for yet. ' + idleNotes + "</div>"
           : '<div class="empty">No matchups found for this week.</div>';
       return;
     }
@@ -3547,10 +3591,7 @@
         escapeHtml(failedMatchups.map((lg) => lg.name).join(", ")) +
         ", so the totals below leave " + (failedMatchups.length === 1 ? "it" : "them") +
         " out. Reload to try again.</div>" : "") +
-      (idle.length
-        ? '<div class="coverage-note">No matchup this week in ' +
-          escapeHtml(idle.map((lg) => lg.name).join(", ")) + idleWhy + "</div>"
-        : "");
+      (idle.length ? '<div class="coverage-note">' + idleNotes + "</div>" : "");
 
     // One combined position across every matchup. Listing each league would
     // put the arithmetic back on you, which is what the aggregate exists to
