@@ -35,6 +35,9 @@ on:
       test_kickoffs:
         description: "Testing only: comma-separated ISO kickoff times to add to the slate"
         default: ""
+      served_through:
+        description: "Set by the workflow: the target the previous hop served"
+        default: ""
 
 permissions:
   contents: read
@@ -56,30 +59,48 @@ jobs:
         with:
           python-version: '3.12'
 
+      # Inputs reach the shell as environment variables, never pasted into the
+      # script text (2026-12-26), so a typed-in value cannot become a command.
       - name: Wait for the next kickoff and upstream's refresh
         id: wait
+        env:
+          TEST_KICKOFFS: ${{ inputs.test_kickoffs }}
+          SERVED_THROUGH: ${{ inputs.served_through }}
         run: >
           python scripts/kickoff_wait.py
           --gamelines dashboards/nfl-start-sit/data/gamelines.json
           --fresh-file dashboards/nfl-start-sit/data/weekly.json
           --lead 117,17 --served-after 25
           --wait-upstream https://pjmerica.github.io/AI_Agent_work/nfl-props/weekly.json
-          --extra-kickoffs "${{ inputs.test_kickoffs }}"
+          --extra-kickoffs "$TEST_KICKOFFS"
+          --served-through "$SERVED_THROUGH"
 
       - name: Mirror now
         if: steps.wait.outputs.run == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          KICKOFF: ${{ steps.wait.outputs.kickoff }}
         run: |
-          gh workflow run nfl-data-pull.yml -R "${{ github.repository }}"
-          echo "Started nfl-data-pull for the ${{ steps.wait.outputs.kickoff }} kickoff."
+          gh workflow run nfl-data-pull.yml -R "$REPO"
+          echo "Started nfl-data-pull for the $KICKOFF kickoff."
 
+      # The next hop starts before the data pull above has committed, so it
+      # would still see this target as unserved and copy it again; it is told
+      # which target this hop served (2026-12-26).
       - name: Hand on to the next kickoff
         if: always() && steps.wait.outputs.more == 'true' && fromJSON(inputs.hop || '0') < 16
         env:
           GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          HOP: ${{ inputs.hop }}
+          TEST_KICKOFFS: ${{ inputs.test_kickoffs }}
+          SERVED: ${{ steps.wait.outputs.run == 'true' && steps.wait.outputs.target || inputs.served_through }}
         run: |
-          gh workflow run nfl-kickoff-mirror.yml -R "${{ github.repository }}" \
-            -f hop=$(( ${{ inputs.hop || '0' }} + 1 )) \
-            -f test_kickoffs="${{ inputs.test_kickoffs }}"
-          echo "Dispatched hop $(( ${{ inputs.hop || '0' }} + 1 ))."
+          case "$HOP" in ''|*[!0-9]*) HOP=0 ;; esac
+          NEXT=$((HOP + 1))
+          gh workflow run nfl-kickoff-mirror.yml -R "$REPO" \
+            -f hop="$NEXT" \
+            -f test_kickoffs="$TEST_KICKOFFS" \
+            -f served_through="$SERVED"
+          echo "Dispatched hop $NEXT."

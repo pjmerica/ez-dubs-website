@@ -11,13 +11,13 @@
   <meta property="og:description" content="NFL players ranked by how far apart the sportsbooks' projections are, with a dot for every book." />
   <meta property="og:url" content="https://ezdubsanalytics.com/dashboards/nfl-book-spread/" />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://ezdubsanalytics.com/assets/previews/nfl-book-spread.png?v=2ca151edc0" />
+  <meta property="og:image" content="https://ezdubsanalytics.com/assets/previews/nfl-book-spread.png?v=f678582190" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://ezdubsanalytics.com/assets/previews/nfl-book-spread.png?v=2ca151edc0" />
-  <link rel="stylesheet" href="../nfl-shared/style.css?v=75f5dd5458" />
-<link rel="stylesheet" href="../../assets/site.css?v=box-score-7">
+  <meta name="twitter:image" content="https://ezdubsanalytics.com/assets/previews/nfl-book-spread.png?v=f678582190" />
+  <link rel="stylesheet" href="../nfl-shared/style.css?v=bb87686b06" />
+<link rel="stylesheet" href="../../assets/site.css?v=box-score-8">
 <style>
 
     </style>
@@ -176,6 +176,7 @@
         </div>
         <div class="nav-spacer"></div>
         <a class="bmc-btn" href="https://buymeacoffee.com/ezdubsanalytics" target="_blank" rel="noopener">Buy me a coffee</a>
+        <script src="../../assets/nav.js?v=nav-1" defer></script>
     </nav>
   <script>window.LINEUP_DEFAULT_VIEW = "spread"; window.LINEUP_DATA_DIR = "../nfl-start-sit/data/";</script>
 
@@ -216,6 +217,9 @@
           <label class="spread-pick">
             <input type="checkbox" id="spread-numbers" /> Show numbers
           </label>
+          <label class="spread-pick">
+            <input type="checkbox" id="spread-no-tds" /> Leave out touchdowns
+          </label>
         </div>
 
         <details class="help">
@@ -226,6 +230,15 @@
             price, turned into expected touchdowns. Where a book posted no line
             for a stat, the consensus (the median across books) stands in, so a
             dot moves only on what that book actually priced.</p>
+
+            <p>Touchdowns are worth the most points, so they drive most rows.
+            Each book's touchdown prices carry its own house margin, and a book
+            with a bigger one reads every player as likelier to score, so each
+            book's touchdown numbers are first scaled by how far that book sits
+            above or below the consensus across all the players it priced this
+            week. What is left is the disagreement about this player. Tick
+            <strong>Leave out touchdowns</strong> to rank on yardage, catches
+            and passing touchdowns alone.</p>
 
             <p>The hollow dot is <strong>Kalshi</strong>, a prediction market
             rather than a sportsbook. The thin mark is the consensus, and every
@@ -255,6 +268,6 @@
             </span>
         </div>
     </footer>
-  <script src="../nfl-shared/app.js?v=75f5dd5458"></script>
+  <script src="../nfl-shared/app.js?v=bb87686b06"></script>
 </body>
 </html>

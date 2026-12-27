@@ -12,12 +12,12 @@
     <meta property="og:description" content="Where prediction markets like Kalshi and Polymarket disagree on the same outcomes, refreshed every few hours.">
     <meta property="og:url" content="https://ezdubsanalytics.com/dashboards/prediction-arbitrage/">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="https://ezdubsanalytics.com/assets/previews/prediction-arbitrage.png?v=2087ee6944">
+    <meta property="og:image" content="https://ezdubsanalytics.com/assets/previews/prediction-arbitrage.png?v=0aaeee09c1">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://ezdubsanalytics.com/assets/previews/prediction-arbitrage.png?v=2087ee6944">
-    <link rel="stylesheet" href="../../assets/site.css?v=box-score-7">
+    <meta name="twitter:image" content="https://ezdubsanalytics.com/assets/previews/prediction-arbitrage.png?v=0aaeee09c1">
+    <link rel="stylesheet" href="../../assets/site.css?v=box-score-8">
     <style>
         main { max-width: 1120px; margin: 0 auto; padding: 36px 24px 24px; }
         h1 { font-size: clamp(2.4rem, 5vw, 3.4rem); margin: 0 0 10px; }
@@ -116,6 +116,8 @@
         }
         .leg a.btn:hover { color: var(--red); }
         .leg-questions { color: var(--muted); font-size: 0.88rem; margin-top: 8px; line-height: 1.45; }
+        .leg-pick { color: var(--ink-2); font-size: 0.85rem; line-height: 1.45; margin: 0 0 6px; }
+        .leg-pick .ticker { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
         .leg-questions div { margin-bottom: 2px; }
         .leg-questions .q-platform { color: var(--ink); font-weight: 600; }
 
@@ -269,6 +271,7 @@
         </div>
         <div class="nav-spacer"></div>
         <a class="bmc-btn" href="https://buymeacoffee.com/ezdubsanalytics" target="_blank" rel="noopener">Buy me a coffee</a>
+        <script src="../../assets/nav.js?v=nav-1" defer></script>
     </nav>
 
     <main>
@@ -454,6 +457,11 @@
                 labelA: PLATFORM_LABELS[a.platform_a] || a.platform_a,
                 labelB: PLATFORM_LABELS[a.platform_b] || a.platform_b,
             };
+            // Kalshi's taker fee is one rate on almost every series, so the
+            // calculator can start with it set (2026-12-26). Polymarket's rate
+            // depends on the market's category, which arbs.json does not carry.
+            if (a.platform_a === 'kalshi') q.feeA = 'kalshi';
+            if (a.platform_b === 'kalshi') q.feeB = 'kalshi';
             if (basket(a)) {
                 const asks = { ayes: a.ask_yes_a, ano: a.ask_no_a, byes: a.ask_yes_b, bno: a.ask_no_b };
                 for (const [k, v] of Object.entries(asks)) if (v != null) q[k] = clip(v);
@@ -598,6 +606,30 @@
                 .replace(/—/g, '-');
         }
 
+        // The contract a leg means, for its link (2026-12-26). A Kalshi link
+        // opens the whole event, which lists every contract in it (every
+        // candidate for prime minister, every points band), so the card names
+        // the one to pick: the part of Kalshi's question after the dash, and
+        // its ticker. A link that already names the contract needs no note.
+        function contractOf(a, leg) {
+            const q = String(a['question_' + leg] || '');
+            const cut = q.lastIndexOf(' \u2014 ');
+            return cut >= 0 ? q.slice(cut + 3).trim() : '';
+        }
+        function legPick(a, leg) {
+            if (a['platform_' + leg] !== 'kalshi') return '';
+            const id = String(a['market_id_' + leg] || '');
+            if (id && String(a['url_' + leg] || '').toLowerCase().endsWith(id.toLowerCase())) return '';
+            const name = contractOf(a, leg);
+            if (!name && !id) return '';
+            return `<div class="leg-pick">Kalshi's page lists every contract in this event: pick
+                <strong>${escapeHtml(name || id)}</strong>${name && id ? ` <span class="ticker">(${escapeHtml(id)})</span>` : ''}.</div>`;
+        }
+        function openLabel(a, leg, platform) {
+            const name = contractOf(a, leg);
+            return `Open on ${platform}${name ? ': ' + name : ''} (new tab)`;
+        }
+
         function cardHTML(a) {
             const pa = escapeHtml(PLATFORM_LABELS[a.platform_a] || a.platform_a);
             const pb = escapeHtml(PLATFORM_LABELS[a.platform_b] || a.platform_b);
@@ -630,13 +662,15 @@
                     <div class="leg">
                         <span class="platform ${escapeHtml(a.platform_a)}">${pa}</span>
                         ${legPrice(b && b.a, a.prob_a)}
-                        <a class="btn" href="${escapeHtml(a.url_a)}" target="_blank" rel="noopener">Open ↗</a>
+                        <a class="btn" href="${escapeHtml(a.url_a)}" target="_blank" rel="noopener" aria-label="${escapeHtml(openLabel(a, 'a', PLATFORM_LABELS[a.platform_a] || a.platform_a))}">Open ↗</a>
                     </div>
+                    ${legPick(a, 'a')}
                     <div class="leg">
                         <span class="platform ${escapeHtml(a.platform_b)}">${pb}</span>
                         ${legPrice(b && b.b, a.prob_b)}
-                        <a class="btn" href="${escapeHtml(a.url_b)}" target="_blank" rel="noopener">Open ↗</a>
+                        <a class="btn" href="${escapeHtml(a.url_b)}" target="_blank" rel="noopener" aria-label="${escapeHtml(openLabel(a, 'b', PLATFORM_LABELS[a.platform_b] || a.platform_b))}">Open ↗</a>
                     </div>
+                    ${legPick(a, 'b')}
                     ${a.question_a && a.question_b && a.question_a !== a.question_b ? `
                         <div class="leg-questions">
                             <div><span class="q-platform">${pb} asks:</span> ${escapeHtml(prose(a.question_b))}</div>

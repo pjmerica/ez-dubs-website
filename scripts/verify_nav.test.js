@@ -135,6 +135,17 @@ for (const [name, rel] of PAGES) {
   check(`${name}: open phone menu is capped to the screen and scrolls`,
         /@media \(max-width: \d+px\) \{[\s\S]*?\.site-nav \{[^}]*max-height: 100dvh[^}]*overflow-y: auto/.test(css));
 
+  // assets/nav.js (2026-12-26) gives the nav its menu button, aria-expanded,
+  // Escape and the folding phone menu. It is loaded from inside the nav so the
+  // NFL port and the politics build, which copy the nav from the calculator,
+  // carry it; a page whose nav lacks it silently falls back to the CSS-only
+  // menu.
+  const navJs = (nav.match(/<script src="([^"?]*assets\/nav\.js)[^"]*" defer><\/script>/) || [])[1];
+  check(`${name}: nav loads assets/nav.js`, !!navJs &&
+        fs.existsSync(path.join(path.dirname(abs), navJs)), navJs || "no nav.js script in the nav");
+  check(`${name}: site.css can hold a menu shut for nav.js`,
+        /\.site-nav \.nav-dd\.dd-closed > \.nav-dd-menu[\s\S]*?display: none !important/.test(css));
+
   // External links in the nav should not leak the referrer or opener.
   for (const m of nav.matchAll(/<a\b[^>]*target="_blank"[^>]*>/gi)) {
     const tag = m[0];

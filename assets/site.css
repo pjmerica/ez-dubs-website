@@ -213,7 +213,18 @@ a:hover { color: var(--red); }
 .site-nav .nav-dd-sub-menu a { padding: 8px 14px; }
 .site-nav .nav-dd-sub-menu a:hover { background: var(--paper-2); color: var(--red); }
 .site-nav .nav-dd-sub-menu a.active { color: var(--red); }
+/* assets/nav.js holds a menu shut with this class: after its button or Escape
+   closes it, and on a phone, where each section folds until opened
+   (2026-12-26). It has to beat both the hover/focus rules and the phone rule
+   that shows every menu, hence !important. Without the script nothing gets
+   the class and every menu behaves as before. */
+.site-nav .nav-dd.dd-closed > .nav-dd-menu,
+.site-nav .nav-dd-sub.dd-closed > .nav-dd-sub-menu { display: none !important; }
 @media (max-width: 1180px) {
+    /* The section buttons open and close their sections here (nav.js). */
+    .site-nav .nav-dd-btn, .site-nav .nav-dd-sub > .nav-dd-sub-btn { cursor: pointer; }
+    .site-nav .nav-dd-btn[aria-expanded="true"] .caret { display: inline-block; transform: rotate(180deg); }
+    .site-nav .nav-dd-sub > .nav-dd-sub-btn[aria-expanded="false"] .caret { transform: none; }
     /* No room to fly out sideways on a phone: indent in place instead. */
     .site-nav .nav-dd-sub-menu {
         display: flex; position: static; left: auto;

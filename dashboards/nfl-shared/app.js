@@ -322,6 +322,26 @@
     return Math.round(mid * 100) / 100;
   }
 
+  /* Yardage lines are the books' 50/50 point, and a game's yards are skewed
+   * (a quiet game cannot go below zero, a big one can run long), so the
+   * average sits above the line. Weeks 1-15 of the lines archive: receiving
+   * yards averaged 4.9 over the line (+/-0.5, 2,730 player-games), rushing 3.2
+   * (+/-0.7, 1,329), the same in both halves of the season; a 9-yard receiving
+   * line averaged 14.6. Passing yards (+3.3 +/-3.4) showed no clear gap, and
+   * receptions and touchdowns are already expected counts. Fantasy points are
+   * an average, so a market yardage line is scored at line + this; a
+   * season-projection fill is an average already and is not. (2026-12-26)
+   */
+  const YDS_LINE_TO_MEAN = { rec_yds: 4.9, rush_yds: 3.2 };
+  function marketMean(k, v) {
+    return v == null ? v : v + (YDS_LINE_TO_MEAN[k] || 0);
+  }
+  function marketMeans(lines) {
+    const out = {};
+    for (const k of Object.keys(lines)) out[k] = marketMean(k, lines[k]);
+    return out;
+  }
+
   // Half-PPR points from a set of market lines.
   //
   // This reads through the book filter. It did not, which meant the Manual
@@ -332,7 +352,8 @@
   function weeklyPoints(stats, format) {
     const v = {};
     for (const k of ["pass_yds", "pass_tds", "rush_yds", "rec_yds", "any_tds", "receptions"]) {
-      v[k] = lineUnderFilter(stats[k]);
+      const line = lineUnderFilter(stats[k]);
+      v[k] = stats[k] && stats[k].lineSource === "projected" ? line : marketMean(k, line);
     }
     return pointsFromLines(v, format);
   }
@@ -364,9 +385,16 @@
   function leaguePoints(stats, scoring, position) {
     // Same book filter Start/Sit uses, so a book unticked on either tab means
     // the same thing: re-derive the line from only the books still selected.
-    const g = (k) => {
+    // line: the market line as filtered; g: what it scores, an average
+    // (marketMean), except a season-projection fill, which is one already.
+    const line = (k) => {
       const v = lineUnderFilter(stats[k]);
       return v == null ? 0 : v;
+    };
+    const g = (k) => {
+      const v = lineUnderFilter(stats[k]);
+      if (v == null) return 0;
+      return stats[k].lineSource === "projected" ? v : marketMean(k, v);
     };
     // Yardage and TD rates come from the league (2026-10-19). They were
     // hard-coded to Sleeper's defaults, so a league paying 1 point per 20
@@ -403,7 +431,8 @@
     // completion, and every QB about 0.7 high on his interceptions, which
     // tilted superflex calls toward quarterbacks.
     const CARRIES_PER_RUSH_YD = 0.26, CMP_PER_PASS_YD = 0.090, INT_PER_PASS_YD = 0.0032;
-    const rushYds = g("rush_yds"), passYds = g("pass_yds");
+    // The ratios are per yard of LINE, as they were measured.
+    const rushYds = line("rush_yds"), passYds = line("pass_yds");
     pts += rushYds * CARRIES_PER_RUSH_YD * rate("rush_att", 0);
     pts += passYds * CMP_PER_PASS_YD * rate("pass_cmp", 0);
     pts += passYds * INT_PER_PASS_YD * rate("pass_int", 0);
@@ -492,13 +521,13 @@
   // NFL team scores are roughly Poisson-ish in shape but overdispersed, and the
   // buckets are wide, so a normal approximation around the implied total is
   // close enough and far more stable than a discrete model fit to one number.
-  // SD of ~9.7 is the long-run spread of single-team NFL scores around their
-  // closing implied total.
-  // SD of a single team's score around its closing implied total. Measured at
-  // 10.3 across 96 team-games in weeks 1-3 of 2026 (per week: 11.25, 10.29,
-  // 8.73 -- week 3 alone would argue for 8.7, which is why this is not set from
-  // one slate). Was 9.7, then 10.8 on two weeks' data.
-  const SCORE_SD = 10.3;
+  // SD of a single team's score around its closing implied total. Refit
+  // 2026-12-26 on 382 team-games of the lines archive (weeks 1-15 of 2026):
+  // 8.12 in weeks 1-8, 8.56 in weeks 9-15, 8.36 pooled. Fitting on weeks 1-8 and
+  // scoring 9-15, 8.5 had the best holdout likelihood (-322.9, against -327.3 at
+  // the old 10.3). Was 9.7, then 10.8 and 10.3 on two and three weeks' data,
+  // which is why it is not set from one slate.
+  const SCORE_SD = 8.5;
 
   function normCdf(x) {
     // Abramowitz & Stegun 7.1.26 via erf.
@@ -526,19 +555,42 @@
   }
 
   // Expected sacks and takeaways scale with how much the opponent trails and
-  // has to throw. Baselines measured over 96 team-games in weeks 1-3 of 2026:
-  // 2.20 sacks and 1.16 takeaways per team-game. Both move around by week --
-  // sacks ran 2.25 / 2.41 / 1.94 and takeaways 1.31 / 0.91 / 1.25 -- so these
-  // are the pooled means, not the latest week's.
+  // has to throw. Refit 2026-12-26 on 382 team-games (weeks 1-15 of 2026):
+  // 2.42 sacks per team-game plus 0.061 per point of favouredness, and 1.19
+  // takeaways (0.75 interceptions, 0.43 fumble recoveries). It was 2.20 and
+  // 1.16 from weeks 1-3; sacks rose as the season went on.
   //
   // Each point of favouredness is worth a little of both, since trailing teams
   // pass more and pass worse.
   function dstVolume(spread) {
     const fav = -(spread || 0);              // +7 means a 7-point favourite
     return {
-      sacks: Math.max(0.8, 2.20 + fav * 0.055),
-      takeaways: Math.max(0.35, 1.16 + fav * 0.030),
+      sacks: Math.max(0.8, 2.42 + fav * 0.061),
+      takeaways: Math.max(0.35, 1.19 + fav * 0.030),
     };
+  }
+
+  // Probability the defense allows yards in each of Sleeper's yds_allow_*
+  // buckets. Yards allowed track the opponent's implied points: 142 + 8.56 per
+  // implied point, residual SD 72 (382 team-games, weeks 1-15 of 2026). A
+  // league that does not score yards allowed has none of these keys, so they
+  // add nothing there. Until 2026-12-26 they were ignored even in leagues that
+  // pay +6 to -6 for them.
+  function yardsAllowedProbs(oppImplied) {
+    const mean = 142.2 + 8.56 * oppImplied, sd = 72.4;
+    const edges = [["yds_allow_0_100", 99], ["yds_allow_100_199", 199],
+      ["yds_allow_200_299", 299], ["yds_allow_300_349", 349],
+      ["yds_allow_350_399", 399], ["yds_allow_400_449", 449],
+      ["yds_allow_450_499", 499], ["yds_allow_500_549", 549]];
+    const out = {};
+    let prev = 0;
+    for (const [k, e] of edges) {
+      const c = normCdf((e + 0.5 - mean) / sd);
+      out[k] = c - prev;
+      prev = c;
+    }
+    out.yds_allow_550p = 1 - prev;
+    return out;
   }
 
   function dstPoints(team, scoring) {
@@ -550,31 +602,36 @@
     const probs = bucketProbs(line.oppImplied);
     let pts = 0;
     for (const k of Object.keys(probs)) pts += probs[k] * n(k, 0);
+    const yds = yardsAllowedProbs(line.oppImplied);
+    for (const k of Object.keys(yds)) pts += yds[k] * n(k, 0);
 
     const vol = dstVolume(line.spread);
     pts += vol.sacks * n("sack", 1);
 
-    // Sleeper splits a takeaway into interception and fumble recovery. Measured
-    // at 58/42 over weeks 1-2; a forced fumble is scored alongside the recovery
-    // where the league pays for it.
-    const ints = vol.takeaways * 0.58;
-    const fums = vol.takeaways * 0.42;
+    // Sleeper splits a takeaway into interception and fumble recovery: 63/37
+    // over weeks 1-15. Forced fumbles are their own stat, 0.67 a game (more
+    // than the 0.43 recoveries, since the offense recovers some); they were
+    // scored as one per recovery until 2026-12-26.
+    const ints = vol.takeaways * 0.63;
+    const fums = vol.takeaways * 0.37;
     pts += ints * n("int", 2);
     pts += fums * n("fum_rec", 2);
-    pts += fums * n("ff", 0);
+    pts += vol.takeaways * 0.56 * n("ff", 0);
 
-    // Defensive and special-teams touchdowns: ~0.12 per team-game combined.
-    pts += 0.08 * n("def_td", 6);
-    pts += 0.04 * n("def_st_td", 6);
-    pts += 0.035 * n("safe", 2) * 0.5;
-    pts += 0.05 * n("blk_kick", 2);
+    // Rare events, per team-game over weeks 1-15 of 2026: 0.058 defensive
+    // touchdowns, 0.024 special-teams touchdowns, 0.018 safeties and 0.058
+    // blocked kicks (22, 9, 7 and 22 events).
+    pts += 0.058 * n("def_td", 6);
+    pts += 0.024 * n("def_st_td", 6);
+    pts += 0.018 * n("safe", 2);
+    pts += 0.058 * n("blk_kick", 2);
 
     return {
       points: Math.round(pts * 100) / 100,
       matchup: line.matchup,
       oppImplied: line.oppImplied,
       spread: line.spread,
-      detail: { sacks: vol.sacks, takeaways: vol.takeaways, probs },
+      detail: { sacks: vol.sacks, takeaways: vol.takeaways, probs, yds },
     };
   }
 
@@ -2191,7 +2248,11 @@
 
   function sleeperSeason() {
     const wk = cache["weekly"];
-    return (wk && wk.season) || String(new Date().getFullYear());
+    if (wk && wk.season) return wk.season;
+    // The NFL season, not the calendar year: January and February games belong
+    // to the season that began the previous September (2026-12-26).
+    const d = new Date();
+    return String(d.getMonth() >= 2 ? d.getFullYear() : d.getFullYear() - 1);
   }
 
   // A played player's points in this league's own scoring (2026-12-26): the
@@ -3316,6 +3377,9 @@
   const SPREAD_LIMIT = 40;
   const SPREAD_POS = new Set(["QB", "RB", "WR", "TE"]);
   let spreadPos = "ALL", spreadBook = "", spreadNumbers = false, spreadAll = false;
+  // Leave touchdowns out: every source takes the consensus touchdown number,
+  // so the gap is yardage, catches and passing touchdowns alone (2026-12-26).
+  let spreadNoTDs = false;
   // The headers sort, as on Vegas Projections (2026-12-26). Gap, biggest
   // first, is where the view opens: it is what the page is for.
   let spreadSort = { key: "gap", desc: true };
@@ -3372,7 +3436,7 @@
       return m;
     };
     const oaBy = live(cache["oddsapi"]), wkBy = live(cache["weekly"]);
-    const rows = [];
+    const found = [];
     for (const [key, pp] of pool) {
       if (!SPREAD_POS.has(pp.position) || playerHasKickedOff(pp)) continue;
       const o = oaBy.get(key), w = wkBy.get(key);
@@ -3405,11 +3469,20 @@
         take("kalshi", k, cnt ? v.expected : v.line);
       }
       if (src.size < 3) continue;
-      const dots = [...src.entries()].map(([id, s]) => ({
-        id, priced: s.priced,
-        pts: pointsFromLines({ ...consensus, ...s.lines }, "half"),
-      })).sort((a, b) => a.pts - b.pts);
-      const cons = pointsFromLines(consensus, "half");
+      found.push({ pp, consensus, src });
+    }
+    const margin = tdMargins(found);
+    const rows = [];
+    for (const { pp, consensus, src } of found) {
+      const dots = [...src.entries()].map(([id, s]) => {
+        const lines = { ...consensus, ...s.lines };
+        if (lines.any_tds != null) {
+          lines.any_tds = spreadNoTDs || consensus.any_tds == null ? consensus.any_tds
+            : lines.any_tds / (margin.get(id) || 1);
+        }
+        return { id, priced: s.priced, pts: pointsFromLines(marketMeans(lines), "half") };
+      }).sort((a, b) => a.pts - b.pts);
+      const cons = pointsFromLines(marketMeans(consensus), "half");
       rows.push({
         name: pp.name, position: pp.position, matchup: pp.matchup, cons, dots,
         low: dots[0], high: dots[dots.length - 1],
@@ -3418,6 +3491,36 @@
     }
     rows.sort((a, b) => b.gap - a.gap || b.cons - a.cons);
     return rows;
+  }
+
+  // Each source's house margin on touchdowns: the median, over every player it
+  // priced this week, of its expected touchdowns over the consensus. A book
+  // with a fatter margin reads every scorer's price as likelier; BetRivers and
+  // BetOnline ran about 6% over the consensus on all ~280 players they priced
+  // in week 17 of 2026, which put one of them at the top of almost every
+  // running back's row for no reason particular to the player. Dividing it out
+  // leaves the disagreement about that player. A source with fewer than 20
+  // players keeps its numbers as they are.
+  function tdMargins(found) {
+    const ratios = new Map();
+    for (const { consensus, src } of found) {
+      const c = consensus.any_tds;
+      if (!(c > 0)) continue;
+      for (const [id, s] of src) {
+        if (s.lines.any_tds == null) continue;
+        if (!ratios.has(id)) ratios.set(id, []);
+        ratios.get(id).push(s.lines.any_tds / c);
+      }
+    }
+    const out = new Map();
+    for (const [id, xs] of ratios) {
+      if (xs.length < 20) continue;
+      xs.sort((a, b) => a - b);
+      const m = xs.length % 2 ? xs[(xs.length - 1) / 2]
+        : (xs[xs.length / 2 - 1] + xs[xs.length / 2]) / 2;
+      if (m > 0) out.set(id, m);
+    }
+    return out;
   }
 
   function spreadStrip(r, half) {
@@ -3440,7 +3543,7 @@
       out += '<g class="sp-g" data-book="' + escapeHtml(sourceLabel(d.id)) +
         '" data-pts="' + d.pts.toFixed(1) + '" data-priced="' +
         escapeHtml(d.priced.join(", ")) + '">' +
-        '<circle class="sp-hit" cx="' + cx + '" cy="12" r="9"/>' +
+        '<circle class="sp-hit" cx="' + cx + '" cy="12" r="10"/>' +
         '<circle class="' + cls + '" cx="' + cx + '" cy="12" r="' +
         (d.id === spreadBook ? 5.5 : 4.5) + '"/></g>';
     }
@@ -3602,6 +3705,8 @@
     if ($sel) $sel.addEventListener("change", () => { spreadBook = $sel.value; renderSpread(); });
     const $num = document.getElementById("spread-numbers");
     if ($num) $num.addEventListener("change", () => { spreadNumbers = $num.checked; renderSpread(); });
+    const $td = document.getElementById("spread-no-tds");
+    if ($td) $td.addEventListener("change", () => { spreadNoTDs = $td.checked; renderSpread(); });
   })();
 
   /* ── Vegas Projections ──────────────────────────────────────────────────────
@@ -3655,8 +3760,8 @@
         lines, src,
         tdOnly: priced.length === 1 && priced[0] === "any_tds",
         started: playerHasKickedOff(pp),
-        pts: { ppr: pointsFromLines(lines, "ppr"), half: pointsFromLines(lines, "half"),
-               std: pointsFromLines(lines, "std") },
+        pts: { ppr: pointsFromLines(marketMeans(lines), "ppr"), half: pointsFromLines(marketMeans(lines), "half"),
+               std: pointsFromLines(marketMeans(lines), "std") },
       });
     }
     return rows;

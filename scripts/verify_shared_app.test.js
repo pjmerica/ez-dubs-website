@@ -69,15 +69,24 @@ const CONSTANTS = [
   {
     what: "DST interception share",
     re: /const ints = vol\.takeaways \* ([\d.]+);/,
-    expect: 0.58,
-    why: "splits a takeaway into interception and fumble recovery; only matters "
-       + "in a league that pays them differently",
+    expect: 0.63,
+    why: "splits a takeaway into interception and fumble recovery (63/37 over "
+       + "weeks 1-15 of 2026, refit 2026-12-26; it was 0.58); only matters in a "
+       + "league that pays them differently",
   },
   {
     what: "DST defensive-TD rate",
     re: /pts \+= ([\d.]+) \* n\("def_td", 6\);/,
-    expect: 0.08,
-    why: "a decimal slip here inflates every defense by several points",
+    expect: 0.058,
+    why: "22 defensive touchdowns in 382 team-games (refit 2026-12-26; it was "
+       + "0.08); a decimal slip here inflates every defense by several points",
+  },
+  {
+    what: "DST points-allowed spread",
+    re: /const SCORE_SD = ([\d.]+);/,
+    expect: 8.5,
+    why: "a team's score around its implied total: 8.36 over 382 team-games, "
+       + "8.5 the best holdout fit (refit 2026-12-26; it was 10.3)",
   },
 ];
 

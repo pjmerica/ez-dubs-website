@@ -12,12 +12,12 @@
     <meta property="og:description" content="Lock in equal payoffs across two betting markets. Free, no login.">
     <meta property="og:url" content="https://ezdubsanalytics.com/dashboards/arb-calculator/">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="https://ezdubsanalytics.com/assets/previews/arb-calculator.png?v=47f79a3109">
+    <meta property="og:image" content="https://ezdubsanalytics.com/assets/previews/arb-calculator.png?v=1cba1ba411">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://ezdubsanalytics.com/assets/previews/arb-calculator.png?v=47f79a3109">
-    <link rel="stylesheet" href="../../assets/site.css?v=box-score-7">
+    <meta name="twitter:image" content="https://ezdubsanalytics.com/assets/previews/arb-calculator.png?v=1cba1ba411">
+    <link rel="stylesheet" href="../../assets/site.css?v=box-score-8">
     <style>
         main { max-width: 860px; margin: 0 auto; padding: 36px 24px 24px; }
         h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); margin: 0 0 12px; }
@@ -49,6 +49,23 @@
         .field input:focus { outline: 2px solid var(--red); outline-offset: 0; }
         .field input.text { font-family: var(--serif); }
         .field input.bad { border-color: var(--red); border-width: 2px; }
+        .field select {
+            padding: 10px 12px; border: 1px solid var(--rule); border-radius: 0;
+            background: var(--field); color: var(--ink); font-size: 0.95rem;
+            font-family: var(--serif); width: 100%; min-width: 0;
+        }
+        .field select:focus { outline: 2px solid var(--red); outline-offset: 0; }
+        .fee-help { color: var(--muted); font-size: 0.85rem; line-height: 1.45; margin: 0 0 14px; }
+        .share-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+        .share-btn {
+            padding: 8px 14px; border: 2px solid var(--ink); background: transparent; color: var(--ink);
+            font-family: var(--display); font-weight: 700; font-size: 1rem; cursor: pointer;
+            text-transform: uppercase; letter-spacing: 0.04em; border-radius: 0;
+        }
+        .share-btn:hover { color: var(--red); border-color: var(--red); }
+        .share-status { color: var(--ink-2); font-size: 0.9rem; }
+        .share-url { flex: 1 1 100%; font-family: var(--mono); font-size: 0.8rem; padding: 6px 8px;
+                     border: 1px solid var(--rule); background: var(--field); color: var(--ink); }
         .field-err {
             display: block; color: var(--red); font-size: 0.85rem; font-weight: 600; margin-top: 2px;
         }
@@ -217,6 +234,7 @@
         </div>
         <div class="nav-spacer"></div>
         <a class="bmc-btn" href="https://buymeacoffee.com/ezdubsanalytics" target="_blank" rel="noopener">Buy me a coffee</a>
+        <script src="../../assets/nav.js?v=nav-1" defer></script>
     </nav>
 
     <main>
@@ -240,13 +258,23 @@
                     </div>
                     <div class="field">
                         <label for="ayes">Side A YES price <span class="hint">(0–1)</span></label>
-                        <input type="number" id="ayes" min="0" max="1" step="any" placeholder="0.42" value="0.42">
+                        <input type="number" id="ayes" aria-describedby="err-ayes" min="0" max="1" step="any" placeholder="0.42" value="0.42">
                         <span class="field-err" id="err-ayes"></span>
                     </div>
                     <div class="field">
                         <label for="ano">Side A NO price <span class="hint">(0–1)</span></label>
-                        <input type="number" id="ano"  min="0" max="1" step="any" placeholder="0.58">
+                        <input type="number" id="ano" aria-describedby="err-ano" min="0" max="1" step="any" placeholder="0.58">
                         <span class="field-err" id="err-ano"></span>
+                    </div>
+                    <div class="field">
+                        <label for="feeA">Side A fee <span class="hint">(rate)</span></label>
+                        <select id="feeA" aria-describedby="fee-help">
+                            <option value="none">No fee</option>
+                            <option value="kalshi">Kalshi taker: 0.07</option>
+                            <option value="pm-politics">Polymarket politics, finance, tech: 0.04</option>
+                            <option value="pm-sports">Polymarket sports, culture, weather, economics: 0.05</option>
+                            <option value="pm-crypto">Polymarket crypto: 0.07</option>
+                        </select>
                     </div>
                 </div>
                 <div class="side-col">
@@ -256,20 +284,33 @@
                     </div>
                     <div class="field">
                         <label for="byes">Side B YES price <span class="hint">(0–1)</span></label>
-                        <input type="number" id="byes" min="0" max="1" step="any" placeholder="0.55">
+                        <input type="number" id="byes" aria-describedby="err-byes" min="0" max="1" step="any" placeholder="0.55">
                         <span class="field-err" id="err-byes"></span>
                     </div>
                     <div class="field">
                         <label for="bno">Side B NO price <span class="hint">(0–1)</span></label>
-                        <input type="number" id="bno"  min="0" max="1" step="any" placeholder="0.45" value="0.45">
+                        <input type="number" id="bno" aria-describedby="err-bno" min="0" max="1" step="any" placeholder="0.45" value="0.45">
                         <span class="field-err" id="err-bno"></span>
+                    </div>
+                    <div class="field">
+                        <label for="feeB">Side B fee <span class="hint">(rate)</span></label>
+                        <select id="feeB" aria-describedby="fee-help">
+                            <option value="none">No fee</option>
+                            <option value="kalshi">Kalshi taker: 0.07</option>
+                            <option value="pm-politics">Polymarket politics, finance, tech: 0.04</option>
+                            <option value="pm-sports">Polymarket sports, culture, weather, economics: 0.05</option>
+                            <option value="pm-crypto">Polymarket crypto: 0.07</option>
+                        </select>
                     </div>
                 </div>
             </div>
+            <p class="fee-help" id="fee-help">Both platforms charge a taker fee of rate &times; price &times; (1 &minus; price)
+                per contract, so a 50&cent; contract costs the most. Kalshi rounds each order's fee up to the cent.
+                Leave both at No fee to see the trade before fees.</p>
             <div class="row">
                 <div class="field">
                     <label for="bankroll">Total bankroll <span class="hint">($)</span></label>
-                    <input type="number" id="bankroll" min="0" step="1" value="100">
+                    <input type="number" id="bankroll" min="0" step="1" value="100" aria-describedby="err-bankroll">
                     <span class="field-err" id="err-bankroll"></span>
                 </div>
                 <div class="field" aria-hidden="true"></div>
@@ -282,12 +323,16 @@
                     <button type="button" id="clear-btn" class="clear-btn">Clear</button>
                 </div>
             </div>
+            <div class="share-row">
+                <button type="button" id="share-btn" class="share-btn">Copy link to these numbers</button>
+                <span class="share-status" id="share-status" role="status"></span>
+            </div>
         </div>
 
         <div id="form-error" class="form-error" style="display:none;" role="alert"></div>
 
         <div class="caveat-card">
-            <strong>Read before betting.</strong> The math here ignores trading fees (Kalshi and Polymarket are ~3% per fill) and order-book depth. The displayed price may not be the full size you can fill, and a tight arb on paper may not survive once fees are taken out.
+            <strong>Read before betting.</strong> Fees count only if you pick them above, and the math ignores order-book depth. The displayed price may not be the full size you can fill, and a tight arb on paper may not survive once fees are taken out.
         </div>
 
         <p class="handoff-note" id="handoff-note" hidden></p>
@@ -297,7 +342,8 @@
         <p class="notes">
             <strong>How it works.</strong> An arb means buying one outcome on market A and the opposite outcome
             on market B, so one of the two legs always pays. Fill in the two opposing legs you'd actually take
-            (either Side A YES + Side B NO, or Side A NO + Side B YES), plus your bankroll, then hit Calculate.
+            (either Side A YES + Side B NO, or Side A NO + Side B YES), plus your bankroll. The result
+            updates as you type, and Calculate (or Enter) checks every field.
             If the combined cost-per-$1 is less than 1.00 there's an arb; the calculator splits your bankroll
             so both legs return the same payoff.
             <br><br>
@@ -332,20 +378,31 @@
             return (n * 100).toFixed(2) + '%';
         }
 
-        // Given two leg costs (cost of $1 YES on each market or $1 NO on each
-        // market, however we're combining them) and a bankroll T, compute the
-        // equal-payoff split. Returns null if no arb (cost >= 1).
-        function arbAtOrientation(pA, pB, T) {
-            // Buy $stake_A of A at price pA -> $1 of payoff per pA.
-            // Buy $stake_B of B at price pB -> $1 of payoff per pB.
-            // Equal payoff: stake_A / pA = stake_B / pB = payoff.
-            // Let payoff P; then stake_A + stake_B = P * (pA + pB) = T.
-            const cost = pA + pB;
+        // Taker fee rates (2026-12-26). Both platforms charge
+        // rate x price x (1 - price) per contract: Kalshi 0.07 on almost every
+        // series, Polymarket by category (geopolitics markets are free). The
+        // same formulas the picks page's after-fee returns use upstream.
+        const FEE_RATES = { none: 0, kalshi: 0.07, 'pm-politics': 0.04, 'pm-sports': 0.05, 'pm-crypto': 0.07 };
+        const feeRate = id => FEE_RATES[el(id).value] || 0;
+        const feePer = (p, r) => r * p * (1 - p);
+        // What one contract really costs: its price plus its fee.
+        const effPrice = (p, r) => p + feePer(p, r);
+
+        // Given two leg prices (YES on one market and NO on the other), their
+        // fee rates and a bankroll T, compute the equal-payoff split. Returns
+        // null if there is no arb (cost >= 1 once fees are in).
+        function arbAtOrientation(pA, pB, T, rA, rB) {
+            // Each contract pays $1. N contracts of each leg cost
+            // N * (effA + effB) = T, and pay N whichever way it resolves.
+            const effA = effPrice(pA, rA || 0), effB = effPrice(pB, rB || 0);
+            const cost = effA + effB;
             if (!(cost > 0 && cost < 1)) return null;
             const payoff = T / cost;
             return {
-                stakeA: payoff * pA,
-                stakeB: payoff * pB,
+                stakeA: payoff * effA,
+                stakeB: payoff * effB,
+                feeA: payoff * feePer(pA, rA || 0),
+                feeB: payoff * feePer(pB, rB || 0),
                 payoff,
                 profit: payoff - T,
                 returnPct: (payoff - T) / T,
@@ -370,6 +427,7 @@
         function clearErrors() {
             ['ayes','ano','byes','bno','bankroll'].forEach(id => {
                 el(id).classList.remove('bad');
+                el(id).removeAttribute('aria-invalid');
                 const errEl = el('err-' + id);
                 if (errEl) errEl.textContent = '';
             });
@@ -380,6 +438,7 @@
 
         function setFieldError(id, msg) {
             el(id).classList.add('bad');
+            el(id).setAttribute('aria-invalid', 'true');
             const errEl = el('err-' + id);
             if (errEl) errEl.textContent = msg;
         }
@@ -390,10 +449,25 @@
             banner.style.display = 'block';
         }
 
-        function compute() {
+        // mode: 'check' (Calculate or Enter: show every error and move focus to
+        // the first bad field), 'show' (a field was changed and left: show
+        // errors, leave focus alone), 'quiet' (typing: update the result when
+        // the inputs make sense, and say nothing otherwise, so a half-typed
+        // price is not called an error).
+        function compute(mode) {
+            mode = mode || 'check';
+            const quiet = mode === 'quiet';
             clearErrors();
             const out = el('output');
+            // Typing redraws the result on every pause; only a deliberate
+            // calculation is read out to a screen reader.
+            out.setAttribute('aria-live', quiet ? 'off' : 'polite');
             out.innerHTML = '';
+            const fail = () => {
+                if (quiet) { clearErrors(); return; }
+                const first = ['ayes','ano','byes','bno','bankroll'].find(id => el(id).classList.contains('bad'));
+                if (mode === 'check' && first) el(first).focus();
+            };
 
             const labelA = el('labelA').value.trim() || 'Side A';
             const labelB = el('labelB').value.trim() || 'Side B';
@@ -436,7 +510,7 @@
                 bankrollOk = false;
             }
 
-            if (anyRangeBad || !bankrollOk) return;
+            if (anyRangeBad || !bankrollOk) return fail();
 
             // Identify which orientations have BOTH legs filled.
             // Orientation 1: YES on A + NO on B
@@ -473,18 +547,21 @@
                         'Either YES/A + NO/B, or NO/A + YES/B.'
                     );
                 }
-                return;
+                return fail();
             }
 
             // Compute whichever orientations are ready; pick the cheaper.
-            const o1 = o1Ready ? arbAtOrientation(ayes, bno,  T) : null;
-            const o2 = o2Ready ? arbAtOrientation(ano,  byes, T) : null;
+            const rA = feeRate('feeA'), rB = feeRate('feeB');
+            const withFees = rA > 0 || rB > 0;
+            const feeWord = withFees ? 'after the fees set above' : 'before fees';
+            const o1 = o1Ready ? arbAtOrientation(ayes, bno,  T, rA, rB) : null;
+            const o2 = o2Ready ? arbAtOrientation(ano,  byes, T, rA, rB) : null;
 
             let best, sideA, sideB, priceA, priceB;
             // candidates is an array of objects we can compare on .cost (even if not arb-able)
             const considered = [];
-            if (o1Ready) considered.push({ res: o1, costRaw: ayes + bno, sideA: 'YES', sideB: 'NO',  priceA: ayes, priceB: bno  });
-            if (o2Ready) considered.push({ res: o2, costRaw: ano + byes, sideA: 'NO',  sideB: 'YES', priceA: ano,  priceB: byes });
+            if (o1Ready) considered.push({ res: o1, costRaw: effPrice(ayes, rA) + effPrice(bno, rB), sideA: 'YES', sideB: 'NO',  priceA: ayes, priceB: bno  });
+            if (o2Ready) considered.push({ res: o2, costRaw: effPrice(ano, rA) + effPrice(byes, rB), sideA: 'NO',  sideB: 'YES', priceA: ano,  priceB: byes });
 
             // Pick orientation: prefer one with a valid arb (.res not null); among those, cheapest cost.
             // If none arb, just keep the one with the lower costRaw for the "no arb" message.
@@ -513,7 +590,7 @@
                             <div class="verdict-line">No arb at these prices</div>
                             <div class="verdict-sub">
                                 ${closerLabel} costs ${closest.costRaw.toFixed(4)} per $1 of payoff (need &lt; 1).
-                                Short by ${((closest.costRaw - 1) * 100).toFixed(2)}% before fees.
+                                Short by ${((closest.costRaw - 1) * 100).toFixed(2)}% ${feeWord}.
                             </div>
                         </div>
                     </div>`;
@@ -528,10 +605,11 @@
             out.innerHTML = `
                 <div class="calc-card">
                     <div class="verdict good">
-                        <div class="verdict-line">Arb available: ${fmtMoney(best.profit)} on ${fmtMoney(T)} before fees</div>
+                        <div class="verdict-line">Arb available: ${fmtMoney(best.profit)} on ${fmtMoney(T)} ${withFees ? 'after fees' : 'before fees'}</div>
                         <div class="verdict-sub">
-                            Cost per $1 of payoff: ${best.cost.toFixed(4)}.
+                            Cost per $1 of payoff${withFees ? ', fees included' : ''}: ${best.cost.toFixed(4)}.
                             Whichever side resolves, you get back ${fmtMoney(best.payoff)}.
+                            ${withFees ? `Fees: ${fmtMoney(best.feeA)} on ${escapeHtml(labelA)}, ${fmtMoney(best.feeB)} on ${escapeHtml(labelB)}.` : ''}
                         </div>
                     </div>
 
@@ -552,7 +630,7 @@
 
                     <div class="summary-grid">
                         <div class="summary-cell"><div class="v">${fmtMoney(best.stakeA + best.stakeB)}</div><div class="l">Total stake</div></div>
-                        <div class="summary-cell good"><div class="v">${fmtMoney(best.profit)}</div><div class="l">Profit before fees</div></div>
+                        <div class="summary-cell good"><div class="v">${fmtMoney(best.profit)}</div><div class="l">Profit ${withFees ? 'after fees' : 'before fees'}</div></div>
                         <div class="summary-cell good"><div class="v">${fmtPct(best.returnPct)}</div><div class="l">Return on bankroll</div></div>
                     </div>
                     ${(() => {
@@ -561,10 +639,14 @@
                         // round down and show what that basket actually costs.
                         const n = Math.floor(best.payoff + 1e-9);
                         if (n < 1) return `<p class="contracts-note">Your bankroll is less than one contract on each leg (${fmtMoney(best.cost)}), so this can't be placed as whole contracts.</p>`;
-                        const cost = n * best.cost;
+                        // A fee is charged per order and Kalshi rounds it up to
+                        // the cent, so round both up: the conservative case.
+                        const orderFee = (p, r) => r > 0 ? Math.ceil(n * feePer(p, r) * 100 - 1e-9) / 100 : 0;
+                        const fA = orderFee(priceA, rA), fB = orderFee(priceB, rB);
+                        const cost = n * (priceA + priceB) + fA + fB;
                         return `<p class="contracts-note"><strong>In whole contracts:</strong> buy ${n.toLocaleString('en-US')} of each.
-                            That costs ${fmtMoney(cost)} (${fmtMoney(n * priceA)} + ${fmtMoney(n * priceB)}) and pays
-                            ${fmtMoney(n)} either way, a profit of ${fmtMoney(n - cost)} before fees.</p>`;
+                            That costs ${fmtMoney(cost)} (${fmtMoney(n * priceA)} + ${fmtMoney(n * priceB)}${withFees ? ` plus ${fmtMoney(fA + fB)} in fees, rounded up to the cent` : ''}) and pays
+                            ${fmtMoney(n)} either way, a ${n - cost >= 0 ? 'profit' : 'loss'} of ${fmtMoney(Math.abs(n - cost))} ${feeWord}.</p>`;
                     })()}
                     ${best.returnPct > 0.25 ? `
                     <p class="implausible-note">
@@ -584,47 +666,114 @@
             })[c]);
         }
 
-        // Compute only on Calculate click. Inputs no longer trigger live recompute,
-        // so users see persistent errors until they fix them and click again.
-        el('calc-btn').addEventListener('click', compute);
+        // The result follows the inputs (2026-12-26): it used to appear only
+        // after Calculate, so a visitor who changed a price saw the old answer.
+        // Errors still wait for Calculate, Enter or leaving the field, so a
+        // half-typed "0." is not flagged while it is being typed.
+        el('calc-btn').addEventListener('click', () => compute('check'));
+        let typing = null;
+        const FIELDS = ['ayes','ano','byes','bno','bankroll','labelA','labelB','feeA','feeB'];
+        FIELDS.forEach(id => {
+            el(id).addEventListener('input', () => {
+                clearTimeout(typing);
+                typing = setTimeout(() => compute('quiet'), 300);
+            });
+            // Leaving a number box shows its errors; a label or fee change only
+            // redraws, so picking a fee before typing prices is not scolded.
+            el(id).addEventListener('change', () => { clearTimeout(typing); compute(el(id).type === 'number' ? 'show' : 'quiet'); });
+            // Enter key inside any input also fires Calculate.
+            el(id).addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && el(id).tagName === 'INPUT') { e.preventDefault(); clearTimeout(typing); compute('check'); }
+            });
+        });
         el('clear-btn').addEventListener('click', () => {
             ['ayes','ano','byes','bno','labelA','labelB'].forEach(id => el(id).value = '');
+            el('feeA').value = 'none'; el('feeB').value = 'none';
             el('bankroll').value = '100';
             clearErrors();
             el('output').innerHTML = '';
+            el('handoff-note').hidden = true;
+            el('share-status').textContent = '';
             el('ayes').focus();
         });
-        // Enter key inside any input also fires Calculate.
-        ['ayes','ano','byes','bno','bankroll','labelA','labelB'].forEach(id => {
-            el(id).addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') { e.preventDefault(); compute(); }
-            });
+
+        // A link that opens this page with the current numbers filled in.
+        function shareUrl() {
+            const q = new URLSearchParams();
+            for (const id of ['labelA', 'labelB', 'ayes', 'ano', 'byes', 'bno', 'bankroll']) {
+                const v = el(id).value.trim();
+                if (v !== '') q.set(id, v);
+            }
+            for (const id of ['feeA', 'feeB']) if (el(id).value !== 'none') q.set(id, el(id).value);
+            return location.origin + location.pathname + (q.toString() ? '?' + q.toString() : '');
+        }
+        el('share-btn').addEventListener('click', async () => {
+            const url = shareUrl();
+            const status = el('share-status');
+            const old = document.getElementById('share-url');
+            if (old) old.remove();
+            try {
+                await navigator.clipboard.writeText(url);
+                status.textContent = 'Link copied.';
+            } catch (e) {
+                // No clipboard (an insecure page, or permission refused): show
+                // the link selected, ready to copy by hand.
+                const box = document.createElement('input');
+                box.id = 'share-url'; box.className = 'share-url'; box.readOnly = true;
+                box.value = url; box.setAttribute('aria-label', 'Link to these numbers');
+                el('share-btn').parentNode.appendChild(box);
+                box.focus(); box.select();
+                status.textContent = 'Copy this link:';
+            }
         });
 
         // If launched from the pred-mkt page (or a shared URL), prefill inputs
         // from query params and auto-compute so the user sees stakes right away.
         (function prefillFromQuery() {
             const p = new URLSearchParams(window.location.search);
-            if (![...p.keys()].length) return;
+            // With no link to fill from, show the example the boxes start with
+            // rather than an empty page under them.
+            if (![...p.keys()].length) { compute('quiet'); return; }
             const map = { labelA: 'labelA', labelB: 'labelB',
                           ayes: 'ayes', ano: 'ano', byes: 'byes', bno: 'bno',
                           bankroll: 'bankroll' };
+            const NAMES = { ayes: 'Side A YES price', ano: 'Side A NO price', byes: 'Side B YES price',
+                            bno: 'Side B NO price', bankroll: 'bankroll', feeA: 'Side A fee', feeB: 'Side B fee' };
+            const skipped = [];
             let touched = false;
             for (const [key, id] of Object.entries(map)) {
                 const v = p.get(key);
-                if (v !== null && v !== '') { el(id).value = v; touched = true; }
+                if (v === null || v === '') continue;
+                // A number box handed "abc" goes blank without a word, so the
+                // visitor saw "Required." for a value the link did carry.
+                if (key !== 'labelA' && key !== 'labelB' && !isFinite(Number(v))) { skipped.push(`the ${NAMES[key]} "${v}"`); continue; }
+                el(id).value = v; touched = true;
             }
+            for (const key of ['feeA', 'feeB']) {
+                const v = p.get(key);
+                if (v === null || v === '') continue;
+                if (Object.prototype.hasOwnProperty.call(FEE_RATES, v)) { el(key).value = v; touched = true; }
+                else skipped.push(`the ${NAMES[key]} "${v}"`);
+            }
+            const notes = [];
+            if (skipped.length) notes.push(`This link's ${skipped.join(' and ')} could not be read, so ${skipped.length > 1 ? 'they were' : 'it was'} left as ${skipped.length > 1 ? 'they were' : 'it was'}.`);
             // The arbs page sends its after-fee return as `net`. This page has
             // no fee model, so without the note its (larger) number looks like
             // a contradiction of the card the visitor just clicked from.
             const net = parseFloat(p.get('net'));
             if (touched && isFinite(net)) {
+                const kalshiSet = el('feeA').value === 'kalshi' || el('feeB').value === 'kalshi';
+                const unset = ['A', 'B'].filter(s => el('fee' + s).value === 'none').map(s => el('label' + s).value || 'Side ' + s);
+                notes.unshift(`Prefilled from Today's Arbitrage Picks, which puts this basket at ${net.toFixed(2)}% after fees.` +
+                    (kalshiSet ? " Kalshi's fee is set below." : '') +
+                    (unset.length ? ` Pick ${unset.join(' and ')}'s fee from its market's category to compare; left at No fee, the result reads higher.` : ''));
+            }
+            if (notes.length) {
                 const note = el('handoff-note');
-                note.textContent = `Prefilled from Today's Arbitrage Picks, which puts this basket at ` +
-                    `${net.toFixed(2)}% after fees. The result below is before fees, so it will read higher.`;
+                note.textContent = notes.join(' ');
                 note.hidden = false;
             }
-            if (touched) compute();
+            compute(touched ? 'show' : 'quiet');
         })();
     </script>
 </body>

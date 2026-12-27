@@ -133,6 +133,13 @@ alone had called CJ Williams a QB and David Martin-Robinson a WR, and left 46
 lined backups with no position, so none could be offered as a free agent.
 `tests/positions.test.js` and `apps_agree` (upstream) cover it.
 
+**Model refits (2026-12-26, from the lines archive, weeks 1-15).** Receiving
+and rushing yardage lines are scored at line + 4.9 and + 3.2 yards
+(`YDS_LINE_TO_MEAN`, shared by Start/Sit, Book Spread and Vegas Projections),
+the defense model was refit (score SD 8.5, measured rates, yards allowed
+counted where a league scores them), and Book Spread divides out each book's
+touchdown margin and can leave touchdowns out. Detail in NFL_REDRAFT.md.
+
 **`data.json` is Sleeper's (RotoWire) season projections since 2026-12-05**,
 not FantasyPros: FantasyPros now draws its table in the browser, and every
 scrape from 10-18 on came back empty, leaving a 40-row file. Same file name and
@@ -385,7 +392,7 @@ corners, rules and dotted row lines instead of boxes, no emoji in the UI.
   switch to Google Fonts without changing the CSP on every page. 404.html can't
   link site.css (its CSP allows inline styles only), so it carries its own
   `@font-face` copies by absolute path.
-- **site.css is linked as `site.css?v=box-score-7`** so a deploy does not pair
+- **site.css is linked as `site.css?v=box-score-8`** so a deploy does not pair
   new HTML with the 10-minute-cached old stylesheet. Bump the tag on the six
   hand-made pages after any site.css change and re-run the NFL port (it copies
   the link from the calculator). The two politics pages are locked and keep the
@@ -396,6 +403,19 @@ corners, rules and dotted row lines instead of boxes, no emoji in the UI.
   below the screen and could not be scrolled to. At 1180px and below
   `.site-nav` has `max-height: 100dvh; overflow-y: auto`, and
   `verify_nav.test.js` fails if that rule goes.
+- **The nav's behaviour is `assets/nav.js` (2026-12-26)**, loaded by a
+  `<script defer>` placed *inside* each page's `<nav>` so the NFL port and the
+  politics build, which lift the nav from the calculator, carry it (it was
+  added to the two locked politics pages by hand). It swaps the hidden
+  checkbox's label for a real Menu button (the checkbox stays: the CSS opens
+  the menu from `:checked`), sets `aria-expanded`/`aria-controls` on every menu
+  button and `aria-current="page"` on the active link, closes the innermost
+  menu on Escape, folds each phone section until opened (all but the one
+  holding the page; the open menu was ~860px), and closes the phone menu when
+  focus leaves it. A shut menu is `.dd-closed` in site.css. On a desktop a
+  pointer click only opens (a tap hovers first, so a toggle would shut it at
+  once); Enter and Space toggle. Without the script the CSS-only nav still
+  works. `verify_nav.test.js` fails if a page's nav lacks it.
 - **Shared page pieces** in site.css: `.kicker` (red label over a headline)
   and `.headline` (condensed capitals). Not `.num`: the NFL app has its own.
   `.load-error` is the one notice a page shows when its data file fails
@@ -404,6 +424,11 @@ corners, rules and dotted row lines instead of boxes, no emoji in the UI.
 - The home page fills its tables from `nfl-start-sit/data/weekly.json`,
   `sleeper_players.json` and `prediction-arbitrage/arbs.json` in the browser,
   so it never goes stale; each block keeps static copy if its file fails.
+- **Best Ball Prices on a phone is two lines per player** (2026-12-26):
+  rank, name, position and team, then DK ADP, UD ADP, Diff and % Diff. A line
+  per cell made the default 50 players about 12,000px; they are ~4,300px. The
+  phone labels the ADPs by source code (`data-short`); the data and the words
+  are unchanged.
 - **Every page has the new look, the 2026 Best Ball pages included** (the user
   asked for that, 2026-10-26; only their styling changed, not a single data row
   or number). On those two pages DraftKings is ink and Underdog is red
@@ -543,9 +568,14 @@ Dashboard behavior:
 - Fetches `arbs.json` client-side.
 - "Prices as of" is the oldest `updated_at` among sources that contributed arbs, **not** `generated_at` (that's just when our puller ran). A yellow note shows when those prices are over 12h old or a source has `ok: false`. Polling Agg runs hours behind but usually contributes zero arbs, which is why only contributing sources count.
 - Cards lead with "X% after fees" and "Buy YES/NO @ ask" per leg. Copy says "after fees", never "guaranteed" (the 2026-06-23 copy decision). Rows without `yes_leg` (an old `arbs.json`) fall back to the old display-price card.
+- A Kalshi link opens the whole event (every candidate, every points band), so
+  each Kalshi leg names the contract to pick and its ticker (`legPick`,
+  2026-12-26), and each Open link has its own accessible name. No per-contract
+  Kalshi URL was verified, so none is guessed.
 - Password-gated (`obsession`, SHA-256 hash in source). Unlock stored in sessionStorage. Velvet-rope only — `arbs.json` is publicly fetchable.
 - Above the gate, a **free daily preview** picks one non-suspicious arb (deterministic per-UTC-day, from the middle 60% of the non-suspicious list) so locked visitors see something real.
-- Each arb card has a "Size this in the Calculator →" button that hands off to the Arb Calculator with all four **asks** (A YES, A NO, B YES, B NO) plus `net` (the after-fee return) prefilled via URL params. The calculator has no fee model, so it shows a note quoting `net` and explaining its own number is before fees.
+- Each arb card has a "Size this in the Calculator →" button that hands off to the Arb Calculator with all four **asks** (A YES, A NO, B YES, B NO) plus `net` (the after-fee return) prefilled via URL params, and `feeA`/`feeB=kalshi` for a Kalshi side.
+- **The calculator has a fee model since 2026-12-26**: per side, No fee, Kalshi taker 0.07 or Polymarket's category rates (0.04, 0.05, 0.07), each charged as rate × price × (1 − price) per contract, the formula `utils/fees.py` in pred-arbitrage uses. Polymarket's rate depends on the market's category, which `arbs.json` does not carry, so the handoff leaves it at No fee and the note asks the visitor to pick it. The result now updates as you type (errors wait for Calculate, Enter or leaving the field, and carry `aria-invalid`/`aria-describedby`), shows on load, "Copy link to these numbers" shares the inputs, and a link value that is not a number is named in the note instead of blanking the box.
 
 **About the `suspicious` flag:** rows the upstream scanner thinks may be a data error (wide spread, thin depth, one-sided book, inferred price). Shown by default with human-labeled reasons on the pill; a "Suspicious: Hide / Include" chip toggle filters them.
 

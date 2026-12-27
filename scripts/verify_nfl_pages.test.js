@@ -239,8 +239,29 @@ async function runPage(slug, expectView) {
                 (sleeperErr || "no successful response") + ")");
     skipped++;
   } else {
-    check("signed in and rendered", txt.length > 120 && !/Enter a Sleeper/.test(txt),
-      txt.slice(0, 70));
+    // What a working sign-in draws (2026-12-26; it was "over 120 characters of
+    // text", which an error message also passes). Start/Sit: the league chips
+    // and a lineup with its slot badges. Rooting: the scoreboard verdict and
+    // the two lists. In the off-season the account has no leagues or no
+    // matchups, and the app says so in its own words; that passes too, named.
+    const doc = window.document;
+    const OFFSEASON = /has no \d{4} NFL leagues|owns no roster|No matchups found for this week/;
+    let drawn, what;
+    if (expectView === "rooting") {
+      drawn = !!out.querySelector(".verdict") && out.querySelectorAll(".root-col").length === 2;
+      what = "verdict + " + out.querySelectorAll(".root-col").length + " lists";
+    } else {
+      const chips = doc.querySelectorAll("#sleeper-league-chips .chip").length;
+      const badges = out.querySelectorAll(".slot-badge").length;
+      drawn = chips >= 1 && badges >= 5;
+      what = chips + " league chips, " + badges + " slot badges";
+    }
+    if (!drawn && OFFSEASON.test(txt)) {
+      console.log("  ok    signed in; the account has nothing to show this week: " + txt.slice(0, 70));
+      pass++;
+    } else {
+      check("signed in and drew it (" + what + ")", drawn && !/Enter a Sleeper/.test(txt), txt.slice(0, 90));
+    }
   }
   check("no console errors", errors.length === 0, errors.slice(0, 2).join(" | "));
   return errors.length + missing.length;

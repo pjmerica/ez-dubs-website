@@ -23,12 +23,17 @@ lead that is kickoff minus --served-after, as before. So a duplicate chain, or
 a re-run, does not refresh twice, and the two-hour refresh does not count for
 the twenty-minute one.
 
+--served-through ISO: targets at or before it are done. The EZ Dubs mirror
+passes the target it just served to its next hop (2026-12-26): that hop starts
+seconds after the mirror's data pull is dispatched, before the pull commits,
+so --fresh-file still showed the target unserved and the pull ran twice.
+
 --wait-upstream (the EZ Dubs mirror): after reaching the target, poll that URL
 until its lastUpdated shows the matching upstream refresh, or until 30 minutes
 after the target (kickoff minus 3 min at the latest), so a two-hour refresh
 that never appears cannot hold up the twenty-minute one.
 
-Writes run= / more= / kickoff= / lead= to $GITHUB_OUTPUT.
+Writes run= / more= / kickoff= / lead= / target= to $GITHUB_OUTPUT.
 This file is kept identical in AI_Agent_work and ez-dubs-website.
 """
 from __future__ import annotations
@@ -76,10 +81,11 @@ def leads_of(lead):
     return sorted({float(x) for x in lead}, reverse=True)
 
 
-def plan(kickoffs, now, lead, cluster, served_after, fresh):
+def plan(kickoffs, now, lead, cluster, served_after, fresh, served_through=None):
     """Pending (target, kickoff) pairs, earliest target first. Pure, for tests.
 
     lead: minutes before kickoff, one number or several (see leads_of).
+    served_through: a target time already served by an earlier hop, if any.
     """
     leads = leads_of(lead)
     # How long before its target a refresh still counts as that target's:
@@ -96,6 +102,8 @@ def plan(kickoffs, now, lead, cluster, served_after, fresh):
             t = k - timedelta(minutes=m)
             if fresh and fresh >= t - slack:
                 continue                   # this target already got its refresh
+            if served_through and t <= served_through:
+                continue                   # an earlier hop served it
             out.append((t, k))
     out.sort()
     return out
@@ -113,6 +121,8 @@ def main() -> None:
     ap.add_argument("--wait-upstream", default="")
     ap.add_argument("--extra-kickoffs", default="",
                     help="comma-separated ISO times added to the slate; for testing the chain")
+    ap.add_argument("--served-through", default="",
+                    help="ISO target time an earlier hop already served")
     args = ap.parse_args()
 
     out_path = os.environ.get("GITHUB_OUTPUT")
@@ -136,12 +146,13 @@ def main() -> None:
         kicks += extra
 
     now = datetime.now(timezone.utc)
+    served_through = parse_ts(args.served_through.strip()) if args.served_through.strip() else None
     pending = plan(kicks, now, args.lead, args.cluster, args.served_after,
-                   last_updated(Path(args.fresh_file)))
+                   last_updated(Path(args.fresh_file)), served_through)
     print(f"now {now:%a %H:%M} UTC; pending refreshes: "
           + (", ".join(f"{t:%a %H:%M} for the {k:%H:%M} kickoff" for t, k in pending) or "none"))
     if not pending:
-        return emit(run="false", more="false", kickoff="")
+        return emit(run="false", more="false", kickoff="", target="")
 
     target, kick = pending[0]
     lead = (kick - target).total_seconds() / 60
@@ -151,7 +162,7 @@ def main() -> None:
         print(f"next target {target:%H:%M} UTC is {wait/3600:.1f} h away; "
               f"sleeping {args.max_wait:.0f} min, then handing on")
         time.sleep(args.max_wait * 60)
-        return emit(run="false", more="true", kickoff=kick.isoformat())
+        return emit(run="false", more="true", kickoff=kick.isoformat(), target="")
 
     if wait > 0:
         print(f"sleeping {wait/60:.1f} min until {target:%H:%M} UTC "
@@ -172,7 +183,7 @@ def main() -> None:
             time.sleep(30)
 
     emit(run="true", more="true" if len(pending) > 1 else "false", kickoff=kick.isoformat(),
-         lead=f"{lead:.0f}")
+         lead=f"{lead:.0f}", target=target.isoformat())
 
 
 if __name__ == "__main__":

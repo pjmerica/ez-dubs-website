@@ -582,10 +582,32 @@ tr.row-nan:hover { opacity: 0.85; }
 .spread-tip strong { font-weight: 700; }
 .spread-tip-sub { display: block; font-size: 11px; color: #3a3833; }
 .spread-svg .sp-g { cursor: pointer; }
+/* Phones (2026-12-26). The table was 494px wide in a 358px column, so the
+   dots ran off the right edge, and the strip, squeezed to 200px, made each
+   dot's tap target 13px. Each row is now two lines: player, position,
+   projection and gap, then the strip the full width of the screen (dots about
+   24px to tap). The Low/High column is in each dot's tooltip anyway. */
 @media (max-width: 600px) {
   .spread-table .spread-ends, .spread-table th.spread-ends-h { display: none; }
-  .spread-table td.spread-strip { width: auto; }
-  .spread-svg, .spread-table .spread-axis { width: 200px; }
+  .spread-table, .spread-table thead, .spread-table tbody { display: block; width: 100%; }
+  .spread-table tr {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto;
+    align-items: center; column-gap: 10px;
+  }
+  /* One rule under each two-line row, not one under every cell. */
+  /* .slot-table's own cell rules come later in this file, hence the doubled class. */
+  .spread-table th, .spread-table td { display: block; }
+  .slot-table.spread-table th, .slot-table.spread-table td { border-bottom: 0; }
+  .spread-table thead tr { border-bottom: 1px solid #8a8478; }
+  .spread-table tbody tr { border-bottom: 1px solid #cfc8b8; }
+  .spread-table tbody tr:last-child { border-bottom: 0; }
+  .spread-table td.spread-strip { padding-bottom: 8px; }
+  .spread-table td.player-name { width: auto; min-width: 0; }
+  .spread-table td.spread-strip, .spread-table th.spread-strip {
+    grid-column: 1 / -1; width: auto; padding-top: 0;
+  }
+  .spread-svg, .spread-table .spread-axis { width: 100%; }
+  .spread-svg { height: auto; }
 }
 
 /* ── Vegas Projections view (2026-11-17) ─────────────────────────────────────
@@ -619,6 +641,18 @@ tr.row-nan:hover { opacity: 0.85; }
 .proj-table .proj-tag { cursor: default; }
 @media (max-width: 600px) {
   .proj-search { min-width: 0; width: 100%; }
+  /* The table is ten columns and swipes sideways, which carried the names off
+     screen, and on a 300-row list the headings scrolled away (2026-12-26). The
+     table now scrolls in its own box with the headings and the player column
+     pinned. A sticky heading needs the box to be what scrolls, hence the
+     height. */
+  #proj-output .table-wrap { max-height: 78vh; max-height: 78dvh; overflow: auto; }
+  .proj-table thead th { position: sticky; top: 0; z-index: 2; background: #f3f0e8; }
+  .proj-table td.player-name, .proj-table thead th:first-child {
+    position: sticky; left: 0; z-index: 1; background: #f3f0e8;
+    box-shadow: 1px 0 0 #8a8478;
+  }
+  .proj-table thead th:first-child { z-index: 3; }
 }
 
 /* ── Start/Sit view ───────────────────────────────────────────────────────── */

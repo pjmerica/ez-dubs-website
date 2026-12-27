@@ -205,13 +205,35 @@ updating before it can be trusted.
 Worth knowing to answer questions about them:
 
 - **Projections come from betting markets**, not rankings. A receiver's yardage
-  line of 67.5 becomes 6.75 points.
+  line of 67.5 becomes 7.24 points: receiving and rushing yardage lines are
+  scored at the average they imply, the line plus 4.9 and 3.2 yards
+  (`YDS_LINE_TO_MEAN`, 2026-12-26). Over weeks 1-15 of 2026 players beat those
+  lines by that much on average (2,730 and 1,329 player-games, both halves of
+  the season alike), because a few big games lift the average above the
+  typical game a line is set at. Passing yards, receptions and touchdowns
+  showed no such gap and are scored as posted. The chips and tables still show
+  the line itself.
 - **Each league's own scoring** is read from Sleeper, so the same player scores
   differently across leagues — including D/ST, where one of these leagues pays 10
   for a shutout and another 5.
 - **Kickers and defenses have no prop market anywhere**, so they are priced off
   the game line: a team's implied total is `total/2 − spread/2`, which drives the
-  points-allowed buckets. Backtested against three weeks of real results.
+  points-allowed buckets. Refit 2026-12-26 on 382 team-games of the lines
+  archive: the score spread is 8.5 (it was 10.3), the sack, takeaway and
+  rare-event rates are the season's, forced fumbles are their own stat, and
+  yards allowed (142 + 8.56 per implied point, SD 72) now count in a league
+  that scores them; they were ignored even in a league paying +6 to -6. On
+  weeks 9-15, fit on 1-8, that league's defense error fell from 4.50 to 4.36
+  points and its bias from +0.92 to +0.39.
+- **Book Spread divides out each book's touchdown margin** (2026-12-26).
+  BetRivers and BetOnline priced every scorer about 6% above the consensus,
+  which put one of them at the top of almost every running back's row. Each
+  source's touchdown numbers are divided by its median ratio to the consensus
+  over the week's players (`tdMargins`, 20 players minimum), and a "Leave out
+  touchdowns" box ranks on the other stats alone. On phones each row is two
+  lines, with the strip the full width (dots about 24px to tap).
+- **Vegas Projections on a phone** scrolls in its own box with the headings and
+  the player column pinned (2026-12-26).
 - **An "Only TD priced · rest projected" tag** means a book priced that
   player's touchdown and nothing else, so his yardage is a season estimate rather
   than a market price. 136 of 465 players were in that state in week 4, so the

@@ -17,7 +17,7 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://ezdubsanalytics.com/assets/previews/best-ball-prices.png?v=31f547e23b">
-    <link rel="stylesheet" href="../../assets/site.css?v=box-score-7">
+    <link rel="stylesheet" href="../../assets/site.css?v=box-score-8">
     <style>
         /* The 2026 Best Ball archive in the site's "Box Score" look (restyled
            2026-10-26; the data is frozen, only the styling changed). DraftKings is
@@ -294,21 +294,37 @@
                    that ran the page 35px past a 320px screen. */
                 min-width: 0; max-width: 100%;
             }
-            .table-container tr { border-top: 2px solid var(--rule); border-bottom: 0; padding: 8px 0 12px; }
+            /* Each player is two lines (2026-12-26): rank, name, position and
+               team, then the two ADPs and the gap under the name. One line per
+               cell made each player about 240px tall, so the default 50 were
+               12,000px of scrolling; these are about 70px. */
+            .table-container tr {
+                display: grid; grid-template-columns: 2rem repeat(3, minmax(0, 1fr)) minmax(4.4rem, 1fr);
+                column-gap: 8px; row-gap: 4px; align-items: center;
+                border-top: 1px solid var(--rule-soft); border-bottom: 0; padding: 8px 0 10px;
+            }
+            .table-container tr:first-child { border-top: 2px solid var(--rule); }
             .table-container tr:hover { background: transparent; }
-            .table-container td {
-                padding: 3px 0; white-space: normal;
-                display: flex; justify-content: space-between; align-items: center;
-                gap: 12px; border-bottom: 1px dotted var(--rule-soft);
-            }
-            .table-container td::before {
-                content: attr(data-label);
-                font-family: var(--mono); color: var(--muted); font-size: 0.7rem; text-transform: uppercase;
-            }
-            .table-container td.rank-cell { border-bottom: 0; font-weight: 700; color: var(--ink); }
+            .table-container td { padding: 0; white-space: normal; border-bottom: 0; }
+            .table-container td.rank-cell { grid-area: 1 / 1; font-weight: 700; color: var(--ink); }
             .table-container td.rank-cell::before { content: '#'; }
-            .table-container td.name-cell { font-size: 1.05rem; font-weight: 700; }
-            .table-container td.name-cell::before { content: 'Name'; }
+            .table-container td.name-cell { grid-area: 1 / 2 / 2 / 5; font-size: 1.05rem; font-weight: 700; }
+            .table-container td:nth-child(3) { grid-area: 1 / 5; justify-self: start; }
+            /* The last column is a little wider, so the badge and team fit side by side at 320px. */
+            .table-container td.team-cell { grid-area: 1 / 5; justify-self: end; }
+            .table-container td:nth-child(n+5) {
+                grid-row: 2; display: flex; flex-direction: column; gap: 1px;
+            }
+            .table-container td:nth-child(n+5)::before {
+                content: attr(data-label);
+                font-family: var(--mono); color: var(--muted); font-size: 0.68rem; text-transform: uppercase;
+            }
+            .table-container td[data-short]::before { content: attr(data-short); }
+            .table-container td:nth-child(n+5)::before { white-space: nowrap; }
+            .table-container td:nth-child(5) { grid-column: 2; }
+            .table-container td:nth-child(6) { grid-column: 3; }
+            .table-container td:nth-child(7) { grid-column: 4; }
+            .table-container td:nth-child(8) { grid-column: 5; }
 
             /* Chart rows stack: badge and name, then the track, then the gap. */
             .viz-row {
@@ -406,6 +422,7 @@
         </div>
         <div class="nav-spacer"></div>
         <a class="bmc-btn" href="https://buymeacoffee.com/ezdubsanalytics" target="_blank" rel="noopener">Buy me a coffee</a>
+        <script src="../../assets/nav.js?v=nav-1" defer></script>
     </nav>
     <main class="page">
     <p class="kicker">2026 Best Ball archive</p>
@@ -864,7 +881,11 @@
                 const pctText = p.pctDiff !== null ? (p.pctDiff > 0 ? '+' : '') + p.pctDiff.toFixed(1) + '%' : 'N/A';
                 const aLab = escapeHtml(srcLabel(srcA) + ' ADP');
                 const bLab = escapeHtml(srcLabel(srcB) + ' ADP');
-                return `<tr><td class="rank-cell">${i + 1}</td><td class="name-cell">${escapeHtml(p.name)}</td><td data-label="Pos"><span class="pos-badge pos-${escapeHtml(p.pos)}">${escapeHtml(p.pos)}</span></td><td class="team-cell" data-label="Team">${escapeHtml(p.team)}</td><td class="adp-cell source-a" data-label="${aLab}">${p.aAdp !== null ? p.aAdp.toFixed(1) : '<span class="no-adp">N/A</span>'}</td><td class="adp-cell source-b" data-label="${bLab}">${p.bAdp !== null ? p.bAdp.toFixed(1) : '<span class="no-adp">N/A</span>'}</td><td class="${diffClass}" data-label="Diff">${diffText}</td><td class="${pctClass}" data-label="% Diff">${pctText}</td></tr>`;
+                // Phones label the two ADP columns by the source's short code
+                // (DK, UD): "DraftKings ADP" took two lines in a quarter-width cell.
+                const aShort = escapeHtml(srcLabelWithWarn(srcA, srcA) + ' ADP');
+                const bShort = escapeHtml(srcLabelWithWarn(srcB, srcB) + ' ADP');
+                return `<tr><td class="rank-cell">${i + 1}</td><td class="name-cell">${escapeHtml(p.name)}</td><td data-label="Pos"><span class="pos-badge pos-${escapeHtml(p.pos)}">${escapeHtml(p.pos)}</span></td><td class="team-cell" data-label="Team">${escapeHtml(p.team)}</td><td class="adp-cell source-a" data-label="${aLab}" data-short="${aShort}">${p.aAdp !== null ? p.aAdp.toFixed(1) : '<span class="no-adp">N/A</span>'}</td><td class="adp-cell source-b" data-label="${bLab}" data-short="${bShort}">${p.bAdp !== null ? p.bAdp.toFixed(1) : '<span class="no-adp">N/A</span>'}</td><td class="${diffClass}" data-label="Diff">${diffText}</td><td class="${pctClass}" data-label="% Diff">${pctText}</td></tr>`;
             }).join('');
             document.querySelectorAll('thead th').forEach(th => {
                 const arrow = th.querySelector('.arrow');
