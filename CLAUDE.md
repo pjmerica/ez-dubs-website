@@ -297,11 +297,22 @@ fires only for IR players the books expect to be activated.
 
 **Open tabs pick up new lines (2026-12-26).** Each minute in view, or on
 coming back to the tab, a page whose market files are over ten minutes old
-re-reads `weekly.json`, `oddsapi_weekly.json` and `gamelines.json` (and, signed
-in, Sleeper's stats for the week) and redraws only if one changed
+re-reads `weekly.json`, `oddsapi.json` and `gamelines.json` (and, signed
+in, Sleeper's stats and schedule for the week) and redraws only if one changed
 (`refreshMarketData`). Before that a page opened Sunday morning never saw the
 pre-kickoff refreshes, and a game that had kicked off could still be offered
 as a swap.
+
+**"Has stats" means kicked off, not over (2026-12-27).** Sleeper's weekly
+stats fill in live. Start/Sit called a receiver "PLAYED ... final" at 2.3
+points in the second quarter, and Root For/Against dropped every starter
+from its lists at his first touch, mid-game. Both now read each game's state
+from Sleeper's schedule (`api.sleeper.app/schedule/nfl/regular/<season>`,
+not under `/v1`; `pre_game`/`in_game`/`complete`; `loadGameStatus` in
+app.js): a starter whose game is on reads "PLAYING, in progress", the total
+says "so far (N still playing)", and Root For/Against keeps him, tagged
+"playing, N so far". If the schedule can't be read the labels say "slot
+spent" without "final" and Root For/Against drops played starters as before.
 
 **League scoring, as Sleeper scores it (2026-12-26).** Points already played
 are the stats Sleeper recorded times the league's `scoring_settings`
