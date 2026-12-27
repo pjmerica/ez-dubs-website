@@ -6,25 +6,25 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://formspree.io; font-src 'self'; base-uri 'self'; form-action 'self' https://formspree.io">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>EZ Dubs Analytics</title>
-    <meta name="description" content="The EZ Dub Election Forecast for every 2026 Senate, House and governor race, plus data tools for sports and prediction markets.">
+    <meta name="description" content="Start/Sit for your Sleeper leagues, priced from the betting lines, plus prediction-market arbitrage and the final EZ Dub Election Forecast.">
     <link rel="icon" href="/EDA.png" type="image/png">
     <meta property="og:title" content="EZ Dubs Analytics">
-    <meta property="og:description" content="The EZ Dub Election Forecast for every 2026 Senate, House and governor race, plus data tools for sports and prediction markets.">
+    <meta property="og:description" content="Start/Sit for your Sleeper leagues, priced from the betting lines, plus prediction-market arbitrage and the final EZ Dub Election Forecast.">
     <meta property="og:url" content="https://ezdubsanalytics.com/">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="https://ezdubsanalytics.com/assets/previews/home.png?v=c3565ef596">
+    <meta property="og:image" content="https://ezdubsanalytics.com/assets/previews/home.png?v=dbbb7d701b">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://ezdubsanalytics.com/assets/previews/home.png?v=c3565ef596">
+    <meta name="twitter:image" content="https://ezdubsanalytics.com/assets/previews/home.png?v=dbbb7d701b">
     <link rel="stylesheet" href="assets/site.css?v=box-score-7">
     <style>
         /* The home page is a front page: a dateline, a lead story on the left
-           (the election forecast since 2026-11-02: a Senate map and two tables),
-           three shorter stories stacked on the right (Start/Sit with its running
-           back table, prediction markets, the Best Ball archive), and a row of
-           smaller items under a double rule. The tables and numbers are read
-           from the same JSON the dashboards use, so they are never stale. */
+           (Start/Sit: a Sleeper sign-in and the running back table; the election
+           forecast led from 2026-11-02 to 2026-12-26), three shorter stories
+           stacked on the right (prediction markets, the final election forecast,
+           the Best Ball archive), and a row of smaller items under a double rule.
+           The live numbers are read from the same JSON the dashboards use. */
         main { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
 
         .dateline {
@@ -100,84 +100,40 @@
             font-family: var(--mono); font-size: 0.75rem; color: var(--muted);
         }
 
-        /* The election lead: a Senate map, who controls what, the closest races. */
-        /* The chance Democrats win each chamber, the biggest numbers on the page. */
-        .el-odds { display: flex; margin: 0 0 20px; border-top: 2px solid var(--rule); border-bottom: 1px solid var(--rule); }
-        .el-odds > a { flex: 1 1 0; min-width: 0; padding: 10px 0 12px; display: block; color: var(--ink); text-decoration: none; }
-        .el-odds > a + a { border-left: 1px solid var(--rule); padding-left: 20px; }
-        .el-odds .go {
-            display: inline-block; margin-top: 6px; font-family: var(--display); font-weight: 700; font-size: 1rem;
-            text-transform: uppercase; letter-spacing: 0.03em; color: var(--red);
-            text-decoration: underline; text-underline-offset: 3px;
-        }
-        .el-odds > a:hover .go, .el-odds > a:focus-visible .go { color: var(--ink); }
-        .el-odds > a:hover b { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
-        /* The way into the dashboards, straight under the dek (user, 2026-11-03: "make it easier to
-           click into the actual dashboard"). */
-        .el-cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 20px; }
-        .el-cta a {
-            display: inline-block; font-family: var(--display); font-weight: 800; font-size: 1.2rem;
-            text-transform: uppercase; letter-spacing: 0.04em; text-decoration: none;
-            padding: 10px 18px; border: 2px solid var(--ink);
-        }
-        .el-cta .btn-solid { background: var(--ink); color: var(--paper); }
-        .el-cta .btn-solid:hover, .el-cta .btn-solid:focus-visible { background: var(--red); border-color: var(--red); }
-        .el-cta .btn-line { color: var(--ink); }
-        .el-cta .btn-line:hover, .el-cta .btn-line:focus-visible { background: var(--ink); color: var(--paper); }
-        @media (max-width: 600px) { .el-cta a { flex: 1 1 100%; text-align: center; } }
+        /* The final election forecast, compact in the right column. */
+        .el-odds { display: flex; margin: 0 0 14px; border-top: 2px solid var(--rule); border-bottom: 1px solid var(--rule); }
+        .el-odds > a { flex: 1 1 0; min-width: 0; padding: 8px 0 10px; display: block; color: var(--ink); text-decoration: none; }
+        .el-odds > a + a { border-left: 1px solid var(--rule); padding-left: 14px; }
+        .el-odds > a:hover b, .el-odds > a:focus-visible b { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
         .el-odds .k {
-            display: block; font-family: var(--display); font-weight: 800; font-size: 1.1rem;
+            display: block; font-family: var(--display); font-weight: 800; font-size: 1rem;
             text-transform: uppercase; letter-spacing: 0.03em;
         }
-        .el-odds b {
-            display: block; font-family: var(--display); font-weight: 800; line-height: 1;
-            font-size: clamp(3rem, 8vw, 4.6rem); color: var(--blue); margin: 2px 0 4px;
-        }
-        .el-odds .w { display: block; font-family: var(--mono); font-size: 0.75rem; color: var(--ink-2); }
-        /* Locked at 6 p.m. Eastern on Election Day (user, 2026-11-03); same note as the politics pages. */
-        .el-lock {
-            font-family: var(--mono); font-size: 0.8rem; line-height: 1.5; color: var(--ink);
-            border-left: 3px solid var(--red); padding: 4px 0 4px 12px; margin: -6px 0 20px;
-        }
-        .el-map { position: relative; margin: 4px 0 18px; }
-        .el-map svg { display: block; width: 100%; height: auto; }
-        .el-map path { stroke: var(--paper); stroke-width: 0.8; }
-        .el-map a { cursor: pointer; }
-        .el-map a:focus { outline: none; }               /* the ink outline below marks it */
-        .el-map .el-hl { fill: none; stroke: var(--ink); stroke-width: 2.2; pointer-events: none; }
-        /* The hover card: race, rating, the top candidates' chances, and what a click does. */
-        .el-tip {
-            position: absolute; z-index: 5; pointer-events: none; width: 250px;
-            background: var(--paper); border: 1px solid var(--rule); border-top: 3px solid var(--rule);
-            padding: 8px 10px 9px; font-family: var(--mono); font-size: 0.78rem; line-height: 1.45;
-            box-shadow: 4px 4px 0 var(--rule-faint);
-        }
-        /* The candidates and their chances are the biggest thing in it, all the same size (user, 2026-11-02). */
-        .el-tip .t { font-family: var(--display); font-weight: 800; font-size: 0.98rem; text-transform: uppercase; line-height: 1.05; letter-spacing: 0.02em; }
-        .el-tip .r { color: var(--muted); font-size: 0.72rem; margin-bottom: 5px; }
-        .el-tip .c { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-family: var(--serif); font-weight: 600; font-size: 1.08rem; }
-        .el-tip .c b { font-family: var(--mono); font-weight: 700; font-size: 1.3rem; }
-        .el-tip .go { margin-top: 5px; padding-top: 5px; border-top: 1px dotted var(--rule-soft); color: var(--red); }
-        .el-key {
-            display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px;
-            font-family: var(--mono); font-size: 0.7rem; color: var(--muted);
-        }
-        .el-key .el-cap { flex-basis: 100%; color: var(--ink-2); }
-        .el-key i {
-            display: inline-block; width: 11px; height: 11px; margin-right: 5px;
-            vertical-align: -1px; border: 1px solid var(--rule-soft);
-        }
-        .el-tables { display: flex; flex-wrap: wrap; gap: 0 28px; }
-        .el-tables > div { flex: 1 1 300px; min-width: 0; }
-        table.agate.el { min-width: 0; }
-        .agate td a { color: var(--ink); }
-        .agate td a:hover { color: var(--red); }
+        .el-odds b { display: block; font-family: var(--display); font-weight: 800; line-height: 1; font-size: 2.8rem; color: var(--blue); margin: 2px 0 4px; }
+        .el-odds .w { display: block; font-family: var(--mono); font-size: 0.7rem; color: var(--ink-2); }
         .agate .dim { color: var(--muted); font-weight: 400; }
-        /* Start/Sit sits in the narrow column now: the rushing line is the story,
-           so the two receiving columns go, as they do on a phone. */
-        .side table.agate { min-width: 0; }
-        .side .agate th:nth-child(n+4), .side .agate td:nth-child(n+4) { display: none; }
-        .side .agate th:nth-child(3), .side .agate td:nth-child(3) { padding-right: 0; }
+
+        /* Sign in from the front page: the name goes where Start/Sit looks for it. */
+        .ss-signin { margin: 0 0 26px; padding: 14px 0 4px; border-top: 2px solid var(--rule); }
+        .ss-signin label {
+            display: block; margin-bottom: 8px; font-family: var(--display); font-weight: 700;
+            font-size: 1.06rem; text-transform: uppercase; letter-spacing: 0.03em;
+        }
+        .ss-row { display: flex; flex-wrap: wrap; gap: 10px; }
+        .ss-row input {
+            flex: 1 1 220px; min-width: 0; font: inherit; font-size: 1.05rem; color: var(--ink);
+            background: var(--paper); border: 2px solid var(--ink); padding: 10px 12px;
+        }
+        .ss-row input::placeholder { color: var(--muted); }
+        .ss-row button {
+            font-family: var(--display); font-weight: 800; font-size: 1.2rem; text-transform: uppercase;
+            letter-spacing: 0.04em; padding: 10px 18px; border: 2px solid var(--ink);
+            background: var(--ink); color: var(--paper); cursor: pointer;
+        }
+        .ss-row button:hover, .ss-row button:focus-visible { background: var(--red); border-color: var(--red); }
+        .ss-help { margin: 8px 0 0; font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+        .ss-help.err { color: var(--red); font-weight: 700; }
+        @media (max-width: 600px) { .ss-row button { flex: 1 1 100%; } }
 
         @media (max-width: 900px) {
             /* Stacked: the right column's rule and padding turn into a top rule. */
@@ -196,9 +152,6 @@
             table.agate { min-width: 0; }
             .agate th:nth-child(n+4), .agate td:nth-child(n+4) { display: none; }
             .agate th:nth-child(3), .agate td:nth-child(3) { padding-right: 0; }
-            /* ...but the election tables keep every column; they are narrow. */
-            .agate.el th:nth-child(n+4), .agate.el td:nth-child(n+4) { display: table-cell; }
-            .agate.el th:nth-child(3), .agate.el td:nth-child(3) { padding-right: 8px; }
         }
     </style>
 </head>
@@ -256,87 +209,46 @@
     <main>
         <div class="dateline">
             <span id="today">Data tools for sports and prediction markets</span>
-            <span>Election forecast &#183; NFL <span id="week-dateline">in season</span> &#183; Prediction markets &#183; Best Ball archive</span>
+            <span>NFL <span id="week-dateline">in season</span> &#183; Prediction markets &#183; Election forecast &#183; Best Ball archive</span>
             <span>Arbitrage picks refresh every few hours</span>
         </div>
 
         <div class="front">
-            <!-- The lead story is the election forecast (user, 2026-11-02): a Senate map,
-                 who controls what, and the closest races, all from politics-data/summary.json.
-                 Start/Sit moved to the top of the right column. -->
+            <!-- Start/Sit is the lead story again (user, 2026-12-26). The election
+                 forecast led from 2026-11-02 until then; it is locked and final, so it
+                 now sits in the right column as static copy. -->
             <article class="lead">
-                <!-- The forecast is locked and final, so its final copy is written here
-                     (2026-12-26): the placeholder headline used to be replaced 0.7 s after
-                     load, pushing the page down 75px on phones. The script still fills the
-                     same text from summary.json. -->
-                <p class="kicker">The EZ Dub Election Forecast<span id="el-when"> · Final</span></p>
-                <h1 class="headline" id="el-head">The forecast had Democrats at 82% for the Senate and 96% for the House</h1>
-                <p class="dek" id="el-dek">How every Senate, House and governor race looked to the model before the votes were counted, and what was driving each one.</p>
-                <p class="el-cta">
-                    <a class="btn-solid" href="dashboards/politics-map/">Open the forecast map &rarr;</a>
-                    <a class="btn-line" href="dashboards/politics-forecast/">Every race &rarr;</a>
-                </p>
-                <div class="el-odds" id="el-odds">
-                    <a href="dashboards/politics-map/#senate"><span class="k">Senate</span><b id="el-o-sen">82%</b><span class="w" id="el-w-sen">chance Democrats win · Republicans 16%</span><span class="go">Senate map &rarr;</span></a>
-                    <a href="dashboards/politics-map/#house"><span class="k">House</span><b id="el-o-house">96%</b><span class="w" id="el-w-house">chance Democrats win · Republicans 3%</span><span class="go">House map &rarr;</span></a>
-                </div>
-                <p class="el-lock" id="el-lock">Locked at 6 p.m. Eastern on Election Day, Nov. 3. These are the forecast's final numbers; they don't change as results come in.</p>
-                <div id="el-error" hidden></div>
-                <div id="el-body" hidden>
-                    <figure class="el-map" id="el-map-fig" hidden>
-                        <svg id="el-map" viewBox="0 0 975 610" role="group" aria-label="Senate forecast map"></svg>
-                        <div class="el-tip" id="el-tip" hidden></div>
-                        <figcaption class="el-key" id="el-key"></figcaption>
-                    </figure>
-                    <div class="el-tables">
-                        <div>
-                            <p class="table-title" id="el-control-title">Who controls what</p>
-                            <div class="table-wrap" tabindex="0" role="region" aria-labelledby="el-control-title">
-                                <table class="agate el">
-                                    <thead><tr><th scope="col">Chamber</th><th scope="col">Dem</th><th scope="col">Rep</th><th scope="col">Dem seats</th></tr></thead>
-                                    <tbody id="el-control"></tbody>
-                                </table>
-                            </div>
-                            <p class="table-note">Chance each party controls it, and the median Democratic seat count with its 80% range, from 20,000 simulated elections.</p>
-                        </div>
-                        <div>
-                            <p class="table-title" id="el-close-title">Closest races</p>
-                            <div class="table-wrap" tabindex="0" role="region" aria-labelledby="el-close-title">
-                                <table class="agate el">
-                                    <thead><tr><th scope="col">Race</th><th scope="col" class="l">Favorite</th><th scope="col">Chance</th></tr></thead>
-                                    <tbody id="el-close"></tbody>
-                                </table>
-                            </div>
-                            <p class="table-note" id="el-note">Click a race for what's driving it.</p>
-                        </div>
+                <p class="kicker">Start/Sit<span id="week-kicker"></span></p>
+                <h1 class="headline">Who to start, priced by the people betting on it</h1>
+                <p class="dek">Start/Sit reads your Sleeper leagues and scores each lineup from prop and game lines, under that league's own scoring. Where books have priced only a player's touchdown, his yards come from a season projection, and the lineup says so.</p>
+
+                <form class="ss-signin" id="ss-signin" action="dashboards/nfl-start-sit/" novalidate>
+                    <label for="ss-user">Your Sleeper username</label>
+                    <div class="ss-row">
+                        <input type="text" id="ss-user" name="user" autocomplete="username" spellcheck="false" autocapitalize="off" placeholder="Sleeper username" aria-describedby="ss-help">
+                        <button type="submit">Load my leagues &rarr;</button>
                     </div>
+                    <p class="ss-help" id="ss-help">Opens Start/Sit with every league on that account. The name is kept in this browser only.</p>
+                </form>
+
+                <p class="table-title" id="rb-title">Running backs, by rushing yards line</p>
+                <div class="table-wrap" id="rb-wrap" tabindex="0" role="region" aria-labelledby="rb-title">
+                    <table class="agate">
+                        <thead>
+                            <tr><th scope="col">Player</th><th scope="col" class="l">Game</th><th scope="col">Rush yds</th><th scope="col">Rec</th><th scope="col">Rec yds</th></tr>
+                        </thead>
+                        <tbody id="rb-body"></tbody>
+                    </table>
                 </div>
-                <a class="more" href="dashboards/politics-map/">Open the map</a>
-                <a class="more" href="dashboards/politics-forecast/">Every race</a>
-                <a class="more" href="dashboards/politics-forecast/#inputs">What goes into the model</a>
+                <p class="table-empty" id="rb-empty" hidden>This week's lines are not posted yet.</p>
+                <p class="table-note" id="rb-note">Kalshi player props. A game's lines lock at kickoff.</p>
+                <a class="more" href="dashboards/nfl-start-sit/">Start/Sit</a>
+                <a class="more" href="dashboards/nfl-rooting/">Who to root for</a>
+                <a class="more" href="dashboards/nfl-projections/">Every player's lines</a>
+                <a class="more" href="dashboards/nfl-book-spread/">Where the books disagree</a>
             </article>
 
             <div class="side">
-                <article>
-                    <p class="kicker">Start/Sit<span id="week-kicker"></span></p>
-                    <h2 class="headline">Who to start, priced by the people betting on it</h2>
-                    <p class="dek">Start/Sit reads your Sleeper leagues and scores each lineup from prop and game lines, under that league's own scoring. Where books have priced only a player's touchdown, his yards come from a season projection, and the lineup says so.</p>
-
-                    <p class="table-title" id="rb-title">Running backs, by rushing yards line</p>
-                    <div class="table-wrap" id="rb-wrap" tabindex="0" role="region" aria-labelledby="rb-title">
-                        <table class="agate">
-                            <thead>
-                                <tr><th scope="col">Player</th><th scope="col" class="l">Game</th><th scope="col">Rush yds</th><th scope="col">Rec</th><th scope="col">Rec yds</th></tr>
-                            </thead>
-                            <tbody id="rb-body"></tbody>
-                        </table>
-                    </div>
-                    <p class="table-empty" id="rb-empty" hidden>This week's lines are not posted yet.</p>
-                    <p class="table-note" id="rb-note">Kalshi player props. A game's lines lock at kickoff.</p>
-                    <a class="more" href="dashboards/nfl-start-sit/">Load your leagues</a>
-                    <a class="more" href="dashboards/nfl-rooting/">Who to root for</a>
-                </article>
-
                 <article>
                     <p class="kicker">Prediction markets</p>
                     <h2 class="headline" id="arb-head">Where the prediction markets disagree</h2>
@@ -348,6 +260,18 @@
                     </dl>
                     <a class="more" href="dashboards/prediction-arbitrage/">Today's picks</a>
                     <a class="more" href="dashboards/arb-calculator/">Calculator</a>
+                </article>
+
+                <article>
+                    <p class="kicker quiet">The EZ Dub Election Forecast &#183; Final</p>
+                    <h2 class="headline small">The forecast had Democrats at 82% for the Senate and 96% for the House</h2>
+                    <div class="el-odds">
+                        <a href="dashboards/politics-map/#senate"><span class="k">Senate</span><b>82%</b><span class="w">chance Democrats win · Republicans 16%</span></a>
+                        <a href="dashboards/politics-map/#house"><span class="k">House</span><b>96%</b><span class="w">chance Democrats win · Republicans 3%</span></a>
+                    </div>
+                    <p class="dek">Locked at 6 p.m. Eastern on Election Day, Nov. 3: how every Senate, House and governor race looked to the model before the votes were counted.</p>
+                    <a class="more" href="dashboards/politics-map/">The map</a>
+                    <a class="more" href="dashboards/politics-forecast/">Every race</a>
                 </article>
 
                 <article>
@@ -455,14 +379,17 @@
                 const kick = new Map((lines.games || []).map((g) => [g.matchup, Date.parse(g.kickoff)]));
                 const ahead = backs.filter((p) => !(kick.get(p.matchup) <= Date.now()));
                 const played = !ahead.length;
-                const rows = (played ? backs : ahead).slice(0, 6);
+                const rows = (played ? backs : ahead).slice(0, 10);
                 if (played) $('rb-title').textContent = weekly.week ? `Week ${weekly.week} closing lines: running backs` : 'Closing lines: running backs';
                 $('rb-body').innerHTML = rows.map((p) => {
                     const team = who.get(p.name)[2] || '';
                     const m = p.matchup || '';
-                    // matchup is away + home, e.g. "GBDET".
-                    const game = m.endsWith(team) ? 'vs ' + m.slice(0, -team.length)
-                               : m.startsWith(team) ? 'at ' + m.slice(team.length) : '';
+                    // matchup is away + home in Kalshi's codes, e.g. "GBDET". Kalshi
+                    // writes Jacksonville JAC where Sleeper has JAX, which left Tuten's
+                    // game blank (2026-12-26).
+                    const code = team === 'JAX' && !m.includes('JAX') ? 'JAC' : team;
+                    const game = m.endsWith(code) ? 'vs ' + m.slice(0, -code.length)
+                               : m.startsWith(code) ? 'at ' + m.slice(code.length) : '';
                     return `<tr><td class="name">${esc(p.name)}</td><td class="l dim">${esc(team)} ${esc(game)}</td>` +
                            `<td class="big">${fmtLine(p.stats.rush_yds)}</td><td>${fmtLine(p.stats.receptions)}</td><td>${fmtLine(p.stats.rec_yds)}</td></tr>`;
                 }).join('');
@@ -505,169 +432,34 @@
             } catch (e) { /* keep the static headline */ }
         }
 
-        // The election forecast lead: headline, Senate map, control odds and the
-        // closest races, from the small summary the politics mirror writes
-        // (scripts/pull_politics.py), not the 2 MB forecast. The map's state shapes
-        // load after the numbers, and the map is left out if they fail. From
-        // Nov. 4 the copy turns past tense, so it never claims a result.
-        const ELECTION = new Date(2026, 10, 3), AFTER = new Date(2026, 10, 4);
-        // The forecast stops updating at 6 p.m. Eastern on Election Day (user, 2026-11-03;
-        // LOCK_AT in scripts/pull_politics.py, which writes nothing after it).
-        const LOCK = new Date(Date.UTC(2026, 10, 3, 23));
-        const pct = (p) => p > 0.99 ? '>99%' : p < 0.01 ? '<1%' : Math.round(p * 100) + '%';
-        const surname = (n) => String(n).split(' ').filter((w) => !/^(jr\.?|sr\.?|ii|iii|iv)$/i.test(w)).pop();
-        const ordinal = (n) => { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
-        const tier = (p) => p >= 0.95 ? 'safe' : p >= 0.8 ? 'likely' : p >= 0.6 ? 'lean' : 'tossup';
-        const fillOf = (x) => { const t = tier(x.p); return t === 'tossup' ? 'var(--tossup)' : `var(--${t}-${x.side.toLowerCase()})`; };
-        const PARTY = { DEM: 'D', REP: 'R' };
-
-        function loadScript(src) {
-            return new Promise((ok, fail) => {
-                const s = document.createElement('script');
-                s.src = src; s.onload = ok; s.onerror = () => fail(new Error(src));
-                document.head.appendChild(s);
+        // Sign in from the front page (2026-12-26): Start/Sit restores the name it
+        // finds under this key (SLEEPER_LS_KEY in its app.js) and loads the leagues.
+        const SLEEPER_KEY = 'nflprops.sleeperUser';
+        (function initSignin() {
+            const form = $('ss-signin'), input = $('ss-user'), help = $('ss-help');
+            const helpText = help.textContent;
+            try { const saved = localStorage.getItem(SLEEPER_KEY); if (saved) input.value = saved; } catch (e) { /* private mode */ }
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = input.value.trim();
+                if (!name) {
+                    help.textContent = 'Type your Sleeper username first.';
+                    help.classList.add('err'); help.setAttribute('role', 'alert');
+                    input.focus();
+                    return;
+                }
+                try { localStorage.setItem(SLEEPER_KEY, name); } catch (e) { /* private mode: Start/Sit asks again */ }
+                location.href = 'dashboards/nfl-start-sit/';
             });
-        }
-
-        async function loadElection() {
-            let s;
-            try { s = await getJSON('dashboards/politics-data/summary.json'); }
-            catch (e) { showLoadError($('el-error'), 'The election forecast could not be loaded.', e.message); return; }
-            const ch = s.chambers || {}, sen = ch.Senate, now = new Date();
-            const over = now >= AFTER, today = now >= ELECTION && !over;
-            $('el-when').textContent = over ? ' · Final' : today ? ' · Election Day' : ' · Election Day is Nov. 3';
-            // The headline names both chambers (user, 2026-11-02), each with its favourite's chance;
-            // the strip under it gives the Democrats' chance in each, as asked.
-            const house = ch.House;
-            const fav = (c) => c.p_dem >= c.p_rep ? ['Democrats', c.p_dem] : ['Republicans', c.p_rep];
-            if (sen && sen.p_dem != null && house && house.p_dem != null) {
-                const [ls, ps] = fav(sen), [lh, ph] = fav(house);
-                $('el-head').textContent = over
-                    ? (ls === lh ? `The forecast had ${ls} at ${pct(ps)} for the Senate and ${pct(ph)} for the House`
-                                 : `The forecast had ${ls} at ${pct(ps)} for the Senate, ${lh} at ${pct(ph)} for the House`)
-                    : (ls === lh ? `${ls} ${pct(ps)} to win the Senate, ${pct(ph)} to win the House`
-                                 : `${ls} ${pct(ps)} to win the Senate, ${lh} ${pct(ph)} the House`);
-            } else if (sen && sen.p_dem != null) {
-                const [ls, ps] = fav(sen);
-                $('el-head').textContent = over ? `The forecast had ${ls} at ${pct(ps)} for the Senate` : `${ls} ${pct(ps)} to win the Senate`;
-            }
-            const odds = [['sen', sen], ['house', house]].filter(([, c]) => c && c.p_dem != null);
-            for (const [k, c] of odds) {
-                $('el-o-' + k).textContent = pct(c.p_dem);
-                $('el-w-' + k).textContent = `chance Democrats win · Republicans ${pct(c.p_rep)}`;
-            }
-            if (odds.length === 2) $('el-odds').hidden = false;
-            $('el-lock').textContent = now >= LOCK
-                ? "Locked at 6 p.m. Eastern on Election Day, Nov. 3. These are the forecast's final numbers; they don't change as results come in."
-                : "The forecast locks at 6 p.m. Eastern on Election Day, Nov. 3, and won't change after that.";
-            $('el-lock').hidden = false;
-            if (over) $('el-dek').textContent = 'How every Senate, House and governor race looked to the model before the votes were counted, and what was driving each one.';
-
-            const rows = [['Senate', 'Senate'], ['House', 'House'], ['Governor', 'Governorships']]
-                .filter(([k]) => ch[k] && ch[k].p_dem != null)
-                .map(([k, label]) => { const c = ch[k];
-                    return `<tr><td class="name">${label}</td><td class="big">${esc(pct(c.p_dem))}</td><td>${esc(pct(c.p_rep))}</td>` +
-                           `<td>${c.dem_median} <span class="dim">(${c.dem_p10} to ${c.dem_p90})</span></td></tr>`; });
-            $('el-control').innerHTML = rows.join('');
-
-            const RACE = { Senate: (r) => `${r.state} Senate`, Governor: (r) => `${r.state} governor`,
-                           House: (r) => `${r.state} ${r.district ? ordinal(+r.district) : 'at-large'}` };
-            const close = [['Senate', 3], ['Governor', 2], ['House', 3]].flatMap(([k, n]) => ((s.closest || {})[k] || []).slice(0, n).map((r) => [k, r]));
-            $('el-close').innerHTML = close.map(([k, r]) =>
-                `<tr><td class="name"><a href="dashboards/politics-forecast/#${encodeURIComponent(r.id)}">${esc(RACE[k](r))}</a></td>` +
-                `<td class="l">${esc(surname(r.fav))} <span class="dim">(${PARTY[r.party] || 'I'})</span></td><td class="big">${esc(pct(r.p))}</td></tr>`).join('');
-            const run = new Date(s.predictions_as_of);
-            if (!isNaN(run)) $('el-note').textContent = `Model run ${shortDate(run)}. Click a race for what's driving it.`;
-            $('el-body').hidden = false;
-
-            try {
-                if (typeof US_MAP === 'undefined') await loadScript('dashboards/politics-data/us_map_geo.js');
-                drawSenateMap(US_MAP, s.senate || {});
-            } catch (e) { /* the map is extra; the numbers above stand on their own */ }
-        }
-
-        // The Senate map. Every state with a race is a link to that race's explainer;
-        // hovering (or focusing, or a first tap on a touch screen) shows a card with
-        // the race, its rating and the top candidates' chances. (2026-11-02)
-        function drawSenateMap(M, races) {
-            const n = { D: 0, R: 0, I: 0, T: 0 };
-            const rating = (r) => tier(r.p) === 'tossup' ? 'Tossup' : `${tier(r.p)[0].toUpperCase() + tier(r.p).slice(1)} ${r.side}`;
-            let svg = '';
-            for (const [ab, st] of Object.entries(M.states || {})) {
-                const r = races[ab];
-                if (!r) { svg += `<path d="${esc(st.d)}" data-st="${esc(ab)}" style="fill:var(--no-race)" aria-hidden="true"></path>`; continue; }
-                n[tier(r.p) === 'tossup' ? 'T' : r.side]++;
-                const label = `${st.name} Senate${r.special ? ' (special)' : ''}: ${surname(r.fav)} ${pct(r.p)}, ${rating(r)}. Open what's driving it.`;
-                svg += `<a href="dashboards/politics-forecast/#${encodeURIComponent(r.id)}" data-st="${esc(ab)}" aria-label="${esc(label)}">` +
-                       `<path d="${esc(st.d)}" style="fill:${esc(fillOf(r))}"></path></a>`;
-            }
-            const map = $('el-map'), tip = $('el-tip'), fig = $('el-map-fig');
-            map.innerHTML = svg + '<path class="el-hl" id="el-hl" d=""></path>';
-            map.setAttribute('aria-label', `Senate forecast map: Democrats favored in ${n.D} races, Republicans in ${n.R}` +
-                (n.I ? `, independents in ${n.I}` : '') + `, ${n.T} tossups. Each state with a race opens its explainer.`);
-
-            let shown = null, pointer = 'mouse', downAt = 0;
-            const card = (ab) => {
-                const st = M.states[ab], r = races[ab];
-                if (!r) return `<div class="t">${esc(st.name)}</div><div class="r">No Senate race this year</div>`;
-                const cs = (r.cands || []).filter((c) => c[2] >= 0.005);
-                return `<div class="t">${esc(st.name)} Senate${r.special ? ' (special)' : ''}</div><div class="r">${esc(rating(r))}</div>` +
-                    cs.map(([nm, pty, w]) => `<div class="c"><span>${esc(surname(nm))} (${esc(pty)})</span><b>${esc(pct(w))}</b></div>`).join('') +
-                    `<div class="go">${pointer === 'touch' ? 'Tap again' : 'Click'} for what's driving it</div>`;
-            };
-            // place the card beside a point given in the figure's own pixels, kept inside it
-            const place = (x, y) => {
-                const w = fig.clientWidth, tw = tip.offsetWidth, th = tip.offsetHeight;
-                let left = x + 14, top = y + 14;
-                if (left + tw > w) left = Math.max(0, x - tw - 14);
-                if (top + th > map.clientHeight + 40) top = Math.max(0, y - th - 14);
-                tip.style.left = left + 'px'; tip.style.top = top + 'px';
-            };
-            const show = (ab, x, y) => {
-                if (shown !== ab) { tip.innerHTML = card(ab); $('el-hl').setAttribute('d', M.states[ab].d); shown = ab; }
-                tip.hidden = false; place(x, y);
-            };
-            const hide = () => { tip.hidden = true; shown = null; $('el-hl').setAttribute('d', ''); };
-            const at = (e) => { const b = fig.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
-            const stateOf = (e) => { const el = e.target.closest && e.target.closest('[data-st]'); return el ? el.dataset.st : null; };
-
-            map.addEventListener('pointerdown', (e) => { pointer = e.pointerType || 'mouse'; downAt = Date.now(); });
-            map.addEventListener('pointermove', (e) => {
-                if (e.pointerType === 'touch') return;
-                const ab = stateOf(e);
-                if (ab) show(ab, ...at(e)); else hide();
+            input.addEventListener('input', () => {
+                if (help.classList.contains('err')) { help.textContent = helpText; help.classList.remove('err'); help.removeAttribute('role'); }
             });
-            map.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') hide(); });
-            // touch: the first tap on a state shows its card, a second tap follows the link
-            map.addEventListener('click', (e) => {
-                if (pointer !== 'touch') return;
-                const ab = stateOf(e);
-                if (!ab) { hide(); return; }
-                if (shown !== ab || !races[ab]) { e.preventDefault(); show(ab, ...at(e)); }
-            });
-            // keyboard: the focused state's card sits by its label point. Focus that a tap or
-            // click just caused is left to the pointer handlers, or a first tap would count as two.
-            map.addEventListener('focusin', (e) => {
-                const ab = stateOf(e); if (!ab || Date.now() - downAt < 800) return;
-                const s = map.clientWidth / 975, st = M.states[ab];
-                show(ab, (st.lx || 0) * s, (st.ly || 0) * s);
-            });
-            map.addEventListener('focusout', hide);
-            document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
-
-            const key = [['Safe D', 'var(--safe-d)'], ['Likely D', 'var(--likely-d)'], ['Lean D', 'var(--lean-d)'], ['Tossup', 'var(--tossup)'],
-                         ['Lean R', 'var(--lean-r)'], ['Likely R', 'var(--likely-r)'], ['Safe R', 'var(--safe-r)'], ['No race', 'var(--no-race)']];
-            if (n.I) key.splice(7, 0, ['Independent', 'var(--likely-i)']);
-            $('el-key').innerHTML = '<span class="el-cap">Senate races, by the favorite\'s chance. Hover over or tap a state to see its race, then click it for what\'s driving the forecast.</span>' +
-                key.map(([l, c]) => `<span><i style="background:${c}"></i>${l}</span>`).join('');
-            fig.hidden = false;
-        }
+        })();
 
         function esc(s) {
             return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
         }
 
-        loadElection();
         loadRunningBacks();
         loadArbs();
     </script>

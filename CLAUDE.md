@@ -65,8 +65,9 @@ publishes them on its own Pages site; the user gave permission to edit that repo
   follow. The last copy came from a `politics-pull.yml` dispatch with
   `wait_until=2026-11-03T22:58:00Z` (the input sleeps before the checkout, in a
   concurrency group of its own). Both politics pages (`.pol-lock`, built into
-  the page shell) and the home page (`#el-lock`) say "locks at 6 p.m." and
-  switch to "Locked at 6 p.m. ... final numbers" in the browser at that moment.
+  the page shell) said "locks at 6 p.m." and switched to "Locked at 6 p.m. ...
+  final numbers" in the browser at that moment (the home page did too, until
+  its election box became static copy on 2026-12-26).
   Don't move the lock or re-run the pull unless the user asks; a restyle after
   the lock means editing the generated pages' CSS some other way or lifting
   the lock on purpose (it would also pull post-lock data). The cron can be
@@ -81,20 +82,16 @@ publishes them on its own Pages site; the user gave permission to edit that repo
   because sites cache previews by URL; without node or Chrome the old image
   stays. From 15 minutes before the lock the card says "Final forecast,
   locked 6 p.m. ET Nov. 3".
-- **The forecast is the home page's lead story (user, 2026-11-02).** Headline
-  ("Democrats 83% to win the Senate"), a Senate map shaded Safe/Likely/Lean/
-  Tossup (each state a link to its race's explainer, with a hover/focus card and
-  tap-once-to-preview, tap-again-to-open on touch screens), who controls what
-  (control odds and seat ranges) and the closest races,
-  each linking to that race's explainer (`politics-forecast/#<race id>`). Start/Sit
-  moved to the top of the right column, its table cut to the rushing line. It all
-  reads `politics-data/summary.json`, a few KB `build_summary()` in the script
-  derives from the mirrored `forecast_data.js` (the home page must not pull 2 MB);
-  the map's shapes (`us_map_geo.js`, 110 KB) load after the numbers and the map
-  is simply left out if they fail. The fills are site.css tokens (`--safe-d` ...
-  `--tossup`, `--no-race`). From Nov. 4 the copy turns past tense ("The forecast
-  had Democrats at 83% for the Senate", kicker "Final"), so it never claims a
-  result. Whether and when Start/Sit goes back to the lead is the user's call.
+- **Start/Sit is the home page's lead story again (user, 2026-12-26).** The
+  forecast led from 2026-11-02 (a Senate map shaded Safe/Likely/Lean/Tossup,
+  control odds, the closest races, all from `politics-data/summary.json`; see
+  git history before 2026-12-26 for that code). The lead is now Start/Sit: a
+  Sleeper username box (it saves the name under `nflprops.sleeperUser`, the key
+  Start/Sit's app.js restores, and opens Start/Sit already signed in), the
+  top ten running backs by rushing line, and links to the four NFL pages. The
+  forecast sits in the right column as **static** final copy (headline, the
+  Senate and House odds, links); the home page no longer loads `summary.json`
+  or the map shapes.
 - **The explainer ("What's driving this prediction", 2026-11-01)** is built
   upstream, as one block shared by both upstream pages (polling-agg HANDOFF.md
   and `tests/test_explainer_shared.py` there). It reads `FORECAST.inputs`, the
