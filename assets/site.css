@@ -152,6 +152,8 @@ a:hover { color: var(--red); }
     .site-nav .brand { font-size: 1.5rem; }
     .site-nav .nav-toggle-label {
         display: flex; flex-direction: column; gap: 4px;
+        align-items: center; justify-content: center;
+        min-width: 44px; min-height: 44px;
         cursor: pointer; padding: 10px 8px; margin-left: auto;
         background: transparent; border: 0;
     }
@@ -220,11 +222,31 @@ a:hover { color: var(--red); }
    the class and every menu behaves as before. */
 .site-nav .nav-dd.dd-closed > .nav-dd-menu,
 .site-nav .nav-dd-sub.dd-closed > .nav-dd-sub-menu { display: none !important; }
+/* Desktop, with assets/nav.js running (.js-nav): a menu shows while it has
+   dd-open, which the script sets on hover, click or Enter and clears 300ms
+   after the pointer leaves (2026-12-27). Hover and focus alone no longer open
+   one, so a diagonal path does not shut a menu and Tab does not walk through
+   every link. Without the script the hover and focus rules above apply. */
+@media (min-width: 1181px) {
+    .site-nav.js-nav .nav-dd:not(.dd-open) > .nav-dd-menu,
+    .site-nav.js-nav .nav-dd-sub:not(.dd-open) > .nav-dd-sub-menu { display: none; }
+    .site-nav.js-nav .nav-dd.dd-open > .nav-dd-menu,
+    .site-nav.js-nav .nav-dd-sub.dd-open > .nav-dd-sub-menu { display: flex; }
+    .site-nav.js-nav .nav-dd-sub > .nav-dd-sub-btn { cursor: pointer; }
+}
+/* "Skip to content", added by assets/nav.js: off screen until focused. */
+.skip-link {
+    position: absolute; left: -9999px; top: 0; z-index: 200;
+    padding: 8px 14px; background: var(--paper); color: var(--ink);
+    border: 2px solid var(--red); font-family: var(--display); font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.03em; text-decoration: none;
+}
+.skip-link:focus { left: 12px; top: 8px; }
+main:focus { outline: none; }
 @media (max-width: 1180px) {
     /* The section buttons open and close their sections here (nav.js). */
     .site-nav .nav-dd-btn, .site-nav .nav-dd-sub > .nav-dd-sub-btn { cursor: pointer; }
     .site-nav .nav-dd-btn[aria-expanded="true"] .caret { display: inline-block; transform: rotate(180deg); }
-    .site-nav .nav-dd-sub > .nav-dd-sub-btn[aria-expanded="false"] .caret { transform: none; }
     /* No room to fly out sideways on a phone: indent in place instead. */
     .site-nav .nav-dd-sub-menu {
         display: flex; position: static; left: auto;
@@ -233,8 +255,11 @@ a:hover { color: var(--red); }
     }
     /* Caret beside the label, as on the top-level buttons, not at the far edge. */
     .site-nav .nav-dd-sub > .nav-dd-sub-btn { padding: 8px 0; justify-content: flex-start; }
-    /* The submenu opens below here, not to the side, so point its arrow down. */
-    .site-nav .nav-dd-sub > .nav-dd-sub-btn .caret { transform: rotate(90deg); }
+    /* The submenu opens below here, not to the side: its arrow points down
+       when shut and up when open, as the top-level ones do (2026-12-27; shut
+       was a side arrow, so the two levels read opposite ways). */
+    .site-nav .nav-dd-sub > .nav-dd-sub-btn .caret { display: inline-block; transform: rotate(90deg); }
+    .site-nav .nav-dd-sub > .nav-dd-sub-btn[aria-expanded="true"] .caret { transform: rotate(-90deg); }
 }
 
 /* Footer, the same on every page: a double rule, the disclaimer, two links. */

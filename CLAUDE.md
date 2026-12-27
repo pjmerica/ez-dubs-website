@@ -400,7 +400,7 @@ corners, rules and dotted row lines instead of boxes, no emoji in the UI.
   switch to Google Fonts without changing the CSP on every page. 404.html can't
   link site.css (its CSP allows inline styles only), so it carries its own
   `@font-face` copies by absolute path.
-- **site.css is linked as `site.css?v=box-score-8`** so a deploy does not pair
+- **site.css is linked as `site.css?v=box-score-9`** so a deploy does not pair
   new HTML with the 10-minute-cached old stylesheet. Bump the tag on the six
   hand-made pages after any site.css change and re-run the NFL port (it copies
   the link from the calculator). The two politics pages are locked and keep the
@@ -420,10 +420,17 @@ corners, rules and dotted row lines instead of boxes, no emoji in the UI.
   button and `aria-current="page"` on the active link, closes the innermost
   menu on Escape, folds each phone section until opened (all but the one
   holding the page; the open menu was ~860px), and closes the phone menu when
-  focus leaves it. A shut menu is `.dd-closed` in site.css. On a desktop a
-  pointer click only opens (a tap hovers first, so a toggle would shut it at
-  once); Enter and Space toggle. Without the script the CSS-only nav still
-  works. `verify_nav.test.js` fails if a page's nav lacks it.
+  focus leaves it, on a tap outside it or on scrolling the page. A shut menu
+  is `.dd-closed` in site.css. **On a desktop (2026-12-27)** the script adds
+  `.js-nav` and a menu shows only while it has `.dd-open`: hover opens it, it
+  shuts 300ms after the pointer leaves (a diagonal path to a submenu used to
+  shut it), moving between a menu with a submenu and its neighbour waits
+  200ms, Tab no longer opens menus (Enter or Space does; Tab used to walk
+  every link), a click toggles (only after 350ms, as a tap hovers first) and
+  a click outside shuts all. It also adds a "Skip to content" link before the
+  nav. Without the script the CSS-only hover/focus nav still works.
+  `verify_nav.test.js` fails if a page's nav lacks it. Linked as
+  `nav.js?v=nav-2`; bump it as for site.css.
 - **Shared page pieces** in site.css: `.kicker` (red label over a headline)
   and `.headline` (condensed capitals). Not `.num`: the NFL app has its own.
   `.load-error` is the one notice a page shows when its data file fails
