@@ -332,7 +332,9 @@ on a day with no game. Cron can't time this
 (runs start 1.5-4.5 h late here, and some are dropped), so cron only *starts*
 each chain; `scripts/kickoff_wait.py` sleeps to each target and the workflow
 re-dispatches itself (workflow_dispatch starts in seconds; 6 h job cap, so a
-long wait takes a few hops). Kickoff times come from `gamelines.json`, so the
+long wait takes a few hops). A scheduled start skips itself while a chain is
+live (a `guard` job, 2026-12-28; it used to queue and be cancelled, about once
+a day in each repo). Kickoff times come from `gamelines.json`, so the
 November clock change needs no edits. **`scripts/kickoff_wait.py` is a copy of
 AI_Agent_work's; keep the two identical.** To test the chain on a non-game day,
 dispatch either workflow with `test_kickoffs` (comma-separated ISO times).

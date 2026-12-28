@@ -43,13 +43,45 @@ permissions:
   contents: read
   actions: write            # to start nfl-data-pull.yml and the next hop
 
-# One chain at a time; GitHub keeps one waiting run and a newer one replaces it.
-concurrency:
-  group: nfl-kickoff-mirror
-  cancel-in-progress: false
+# One chain at a time: the group is on the mirror job (below), not the workflow.
+# A scheduled start used to queue behind the live chain and be cancelled when
+# its next hop took the one waiting place (about one "cancelled" run a day, each
+# with GitHub's email), or, landing in the seconds between hops, replace that
+# hop and lose its served_through. Now a scheduled run first asks GitHub for
+# another live run of this workflow and, if there is one, skips (2026-12-28,
+# as polling-agg's election chains do). Dispatched hops never check: the hop
+# that dispatched them is still running at that moment. If the check itself
+# fails, the run goes ahead as before.
 
 jobs:
+  guard:
+    if: ${{ github.event_name == 'schedule' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    outputs:
+      busy: ${{ steps.check.outputs.busy }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=0
+          for s in in_progress queued waiting pending requested; do
+            c=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/nfl-kickoff-mirror.yml/runs?status=$s&per_page=20" \
+                  --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID and (.event != \"schedule\" or .id < $GITHUB_RUN_ID))] | length")
+            n=$((n + c))
+          done
+          echo "other live runs: $n"
+          if [ "$n" -gt 0 ]; then echo "busy=true" >> "$GITHUB_OUTPUT"; else echo "busy=false" >> "$GITHUB_OUTPUT"; fi
+
   mirror:
+    needs: guard
+    if: ${{ always() && (github.event_name != 'schedule' || needs.guard.outputs.busy != 'true') }}
+    concurrency:
+      group: nfl-kickoff-mirror
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
