@@ -404,13 +404,29 @@ def main() -> int:
             resp = requests.get(src["url"], timeout=30)
             resp.raise_for_status()
             data = _parse_arb_js(resp.text)
+            # A feed that parses but is not the expected object ("const ARB =
+            # null;", a list) is a failed source, not a crash (2026-12-27).
+            if not isinstance(data, dict):
+                raise ValueError("feed is not an object")
+            races = data.get("races") or []
+            if not isinstance(races, list):
+                raise ValueError("races is not a list")
         except Exception as e:
             print(f"WARN: {src['id']} fetch/parse failed: {e}", file=sys.stderr)
             source_meta.append({"id": src["id"], "name": src["name"],
                                 "ok": False, "error": _public_error(e)})
             continue
-        races = data.get("races") or []
-        kept = [n for n in (_normalize_race(r, src["id"]) for r in races) if n]
+        kept, bad = [], 0
+        for r in races:
+            # One unreadable row is skipped; it must not take the board down.
+            try:
+                n = _normalize_race(r, src["id"]) if isinstance(r, dict) else None
+            except Exception as e:  # noqa: BLE001
+                bad += 1
+                print(f"WARN: {src['id']}: skipped an unreadable row ({type(e).__name__})", file=sys.stderr)
+                continue
+            if n:
+                kept.append(n)
         arbs.extend(kept)
         source_meta.append({
             "id":         src["id"],

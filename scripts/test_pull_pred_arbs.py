@@ -95,6 +95,81 @@ class PullerFailureTests(unittest.TestCase):
         self.assertEqual(self.out.read_text(encoding="utf-8"), first)
 
 
+class SingleSourceEdgeTests(unittest.TestCase):
+    """pred-arbitrage is the only source since 2026-12-27, so its odd answers
+    decide alone whether the live file is replaced."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.out = Path(self.tmp.name) / "arbs.json"
+        self.good = '{"generated_at": "earlier", "sources": [], "arbs": [{"x": 1}]}\n'
+        self.out.write_text(self.good, encoding="utf-8")
+        self.patches = [mock.patch.object(p, "OUTPUT_PATH", self.out),
+                        mock.patch.object(p, "DASHBOARD_DIR", Path(self.tmp.name)),
+                        mock.patch.object(p, "REPO_ROOT", Path(self.tmp.name))]
+        for x in self.patches:
+            x.start()
+
+    def tearDown(self):
+        for x in self.patches:
+            x.stop()
+        self.tmp.cleanup()
+
+    def _run(self, text):
+        with mock.patch.object(p.requests, "get", lambda *a, **k: _Resp(text)):
+            return p.main()
+
+    def test_garbage_answers_keep_the_last_good_file(self):
+        # HTTP 200 with an error page, truncated JS, the wrong shape, nothing
+        for text in ["<html>502 Bad Gateway</html>", "const ARB = {\"races\": [", "",
+                     "const ARB = [1, 2, 3];", "const ARB = null;"]:
+            with self.subTest(text=text[:30]):
+                self.assertEqual(self._run(text), 1)
+                self.assertEqual(self.out.read_text(encoding="utf-8"), self.good)
+
+    def test_races_that_are_not_rows_are_skipped_not_fatal(self):
+        text = "const ARB = " + json.dumps({"updated_at": "2026-12-27T00:00:00+00:00",
+                                           "races": [None, 7, "x", {}, {"arb_type": "guaranteed"},
+                                                     {"arb_type": "guaranteed", "platform_a": "kalshi",
+                                                      "platform_b": "polymarket", "url_a": 5, "url_b": ["x"],
+                                                      "implied_prob_a": 0.5, "implied_prob_b": 0.4}]}) + ";"
+        self.assertEqual(self._run(text), 0)
+        self.assertEqual(json.loads(self.out.read_text(encoding="utf-8"))["arbs"], [])
+
+    def test_a_row_that_throws_is_skipped_and_the_rest_kept(self):
+        # Found by fuzzing (2026-12-27): a question that is a number threw in
+        # the window check and, before the per-row guard, failed the whole run.
+        good = {"arb_type": "guaranteed", "platform_a": "kalshi", "platform_b": "polymarket",
+                "url_a": "https://kalshi.com/markets/x/y", "url_b": "https://polymarket.com/event/z",
+                "implied_prob_a": 0.5, "implied_prob_b": 0.45, "guaranteed_return_pct": 3.2,
+                "question_a": "Q?", "question_b": "Q?", "settle_date": "2027-03-01", "yes_leg": "a",
+                "ask_yes_a": 0.5, "ask_no_a": 0.5, "ask_yes_b": 0.46, "ask_no_b": 0.55}
+        text = "const ARB = " + json.dumps({"updated_at": "2026-12-27T00:00:00+00:00",
+                                           "races": [dict(good, question_a=7), good]}) + ";"
+        self.assertEqual(self._run(text), 0)
+        self.assertEqual(len(json.loads(self.out.read_text(encoding="utf-8"))["arbs"]), 1)
+
+    def test_a_corrupt_or_missing_file_on_disk_is_replaced(self):
+        for before in ["{not json", "[]", None]:
+            with self.subTest(before=before):
+                if before is None:
+                    self.out.unlink(missing_ok=True)
+                else:
+                    self.out.write_text(before, encoding="utf-8")
+                with mock.patch.object(p.requests, "get", lambda *a, **k: _ok()):
+                    self.assertEqual(p.main(), 0)
+                self.assertEqual(json.loads(self.out.read_text(encoding="utf-8"))["arbs"], [])
+
+    def test_a_new_scan_time_alone_is_a_change(self):
+        # same arbs, newer upstream scan: "Prices as of" must move, so write
+        with mock.patch.object(p.requests, "get", lambda *a, **k: _ok("2026-12-27T01:00:00+00:00")):
+            p.main()
+        with mock.patch.object(p.requests, "get", lambda *a, **k: _ok("2026-12-27T02:00:00+00:00")):
+            p.main()
+        d = json.loads(self.out.read_text(encoding="utf-8"))
+        self.assertEqual(d["sources"][0]["updated_at"], "2026-12-27T02:00:00+00:00")
+
+
 class DerivedFieldTests(unittest.TestCase):
     def test_days_until(self):
         from datetime import date
