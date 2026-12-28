@@ -27,6 +27,8 @@ on:
       - 'scripts/pull_nfl_data.py'
       - 'scripts/pull_pred_arbs.py'
       - 'scripts/test_pull_pred_arbs.py'
+      - 'scripts/pull_upcoming.py'
+      - 'scripts/test_pull_upcoming.py'
       - 'scripts/build_history_summary.js'
       - 'package.json'
       - '.github/workflows/tests.yml'
@@ -54,6 +56,10 @@ jobs:
         run: |
           pip install requests
           python scripts/test_pull_pred_arbs.py
+      # The Next Races mirror also writes straight to the live site; a bad or
+      # missing upstream file must never replace the last good one.
+      - name: Test the Next Races mirror's checks
+        run: python scripts/test_pull_upcoming.py
       # No browser needed: it reads the markup. Cheap, so it runs first.
       - name: Verify CDN script integrity
         run: node scripts/verify_cdn_integrity.test.js

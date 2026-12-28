@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Next Races: Upcoming Elections, Odds and Polls | EZ Dubs Analytics</title>
+    <meta name="description" content="The elections coming up in 2027, with each candidate's odds on Kalshi and Polymarket and the public polls. Updated daily.">
+    <link rel="icon" href="/EDA.png" type="image/png">
+    <meta property="og:title" content="Next Races: Upcoming Elections, Odds and Polls | EZ Dubs Analytics">
+    <meta property="og:description" content="The elections coming up in 2027, with each candidate's odds on Kalshi and Polymarket and the public polls. Updated daily.">
+    <meta property="og:url" content="https://ezdubsanalytics.com/dashboards/politics-upcoming/">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://ezdubsanalytics.com/assets/previews/politics-upcoming.png?v=d4433904ce">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://ezdubsanalytics.com/assets/previews/politics-upcoming.png?v=d4433904ce">
+    <link rel="stylesheet" href="../../assets/site.css?v=box-score-9">
+    <style>
+        main { max-width: 900px; margin: 0 auto; padding: 36px 24px 24px; }
+        h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); margin: 0 0 12px; }
+        .dek { color: var(--ink-2); font-size: 1.1rem; line-height: 1.55; margin: 0 0 10px; max-width: 46em; }
+        .asof { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); margin: 0 0 6px; }
+        .warn { color: var(--amber); font-family: var(--serif); font-size: 0.95rem; margin: 6px 0; }
+
+        /* The calendar: every contest in date order, each a link to its race. */
+        .cal { border-top: 3px solid var(--rule); margin: 26px 0 8px; padding-top: 10px; }
+        .cal h2 { font-size: 1.5rem; margin: 0 0 6px; }
+        .cal ol { list-style: none; margin: 0; padding: 0; }
+        .cal li { display: grid; grid-template-columns: 7.5em 1fr; gap: 12px; padding: 7px 0;
+                  border-bottom: 1px dotted var(--rule-soft); align-items: baseline; }
+        .cal .d { font-family: var(--mono); font-size: 0.82rem; color: var(--ink); }
+        .cal .d small { display: block; color: var(--muted); font-size: 0.72rem; }
+        .cal a { color: var(--ink); text-decoration: none; font-family: var(--serif); }
+        .cal a:hover, .cal a:focus-visible { color: var(--red); text-decoration: underline; }
+        .cal .c { color: var(--muted); }
+
+        .race { border-top: 3px solid var(--rule); margin-top: 34px; padding-top: 12px; scroll-margin-top: 84px; }
+        /* A name with no spaces (or a very long one) wraps instead of pushing the page sideways. */
+        .race, .cal, .asof, .warn { overflow-wrap: anywhere; }
+        .race > h2, .race .rh { font-size: clamp(1.8rem, 4.5vw, 2.4rem); margin: 0 0 4px; }
+        #specials .race { border-top-width: 1px; margin-top: 22px; }
+        #specials .race .rh { font-size: clamp(1.5rem, 4vw, 1.9rem); }
+        .race .about { color: var(--ink-2); line-height: 1.5; margin: 0 0 4px; }
+        .race .src-links { font-family: var(--mono); font-size: 0.78rem; margin: 0 0 6px; }
+        .race .src-links a { color: var(--ink); }
+        .contest { margin-top: 18px; }
+        .contest .ch { font-family: var(--display); font-weight: 800; font-size: 1.3rem; text-transform: uppercase;
+                      letter-spacing: 0.02em; margin: 0 0 2px; }
+        .contest .when { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); margin: 0 0 8px; }
+        .contest .how { font-size: 0.9rem; color: var(--ink-2); margin: 0 0 6px; }
+
+        table.odds { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 0.9rem;
+                     font-variant-numeric: tabular-nums; }
+        table.odds th, table.odds td { padding: 6px 8px; border-bottom: 1px dotted var(--rule-soft); text-align: right; }
+        table.odds thead th { font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted);
+                              font-weight: 500; border-bottom: 1px solid var(--rule); }
+        table.odds th[scope="row"], table.odds thead th:first-child { text-align: left; }
+        table.odds th[scope="row"] { font-family: var(--serif); font-size: 1rem; font-weight: 400; color: var(--ink); }
+        table.odds td.na { color: var(--muted); }
+        table.odds tr.lead th[scope="row"] { font-weight: 700; }
+        .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+              clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+        .more-btn { margin-top: 8px; padding: 6px 12px; border: 2px solid var(--ink); background: transparent;
+                    color: var(--ink); font-family: var(--display); font-weight: 700; font-size: 0.95rem; cursor: pointer;
+                    text-transform: uppercase; letter-spacing: 0.04em; border-radius: 0; }
+        .more-btn:hover, .more-btn:focus-visible { color: var(--red); border-color: var(--red); }
+        .venues { font-family: var(--mono); font-size: 0.76rem; color: var(--muted); margin: 8px 0 0; line-height: 1.6; }
+        .venues a { color: var(--ink); }
+        .venues .thin, .venues .stale { color: var(--amber); }
+        .none { color: var(--muted); font-style: italic; margin: 4px 0; }
+
+        .polls { margin-top: 12px; padding: 8px 0 0; border-top: 1px solid var(--rule-faint); }
+        .polls .ph { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase;
+                    color: var(--muted); font-weight: 500; margin: 0 0 4px; }
+        .matchup { margin: 6px 0 10px; }
+        .matchup .line { font-family: var(--serif); font-size: 1rem; margin: 0; }
+        .matchup .line b { font-family: var(--mono); font-weight: 700; }
+        .matchup .sub { font-family: var(--mono); font-size: 0.76rem; color: var(--muted); margin: 2px 0 0; }
+        .matchup details { margin-top: 4px; }
+        .matchup summary { cursor: pointer; font-family: var(--mono); font-size: 0.78rem; color: var(--ink); }
+        .matchup summary:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+        .matchup ul { margin: 6px 0 0; padding-left: 18px; font-size: 0.9rem; color: var(--ink-2); line-height: 1.5; }
+        .matchup li .out { color: var(--muted); font-style: italic; }
+
+        .notes { margin-top: 40px; border-top: 3px solid var(--rule); padding-top: 12px; color: var(--ink-2);
+                 font-size: 0.95rem; line-height: 1.55; }
+        .notes h2 { font-size: 1.5rem; margin: 0 0 6px; color: var(--ink); }
+        .notes p { margin: 0 0 10px; }
+
+        @media (max-width: 600px) {
+            main { padding: 24px 14px 18px; }
+            table.odds { font-size: 0.82rem; }
+            table.odds th, table.odds td { padding: 6px 4px; }
+            table.odds th[scope="row"] { font-size: 0.92rem; }
+            .cal li { grid-template-columns: 6.2em 1fr; gap: 8px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="site-nav">
+        <a class="brand" href="../../">EZ Dubs <span class="accent">Analytics</span></a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menu">
+        <label for="nav-toggle" class="nav-toggle-label">
+            <span></span><span></span><span></span>
+        </label>
+        <div class="nav-tabs">
+            <a href="../../">Home</a>
+            <div class="nav-dd">
+                <button type="button" class="nav-dd-btn">NFL <span class="caret" aria-hidden="true">▾</span></button>
+                <div class="nav-dd-menu">
+                    <div class="nav-dd-sub">
+                        <button type="button" class="nav-dd-sub-btn">Best Ball <span class="caret" aria-hidden="true">▸</span></button>
+                        <div class="nav-dd-sub-menu">
+                            <a href="../best-ball-prices/">Price Differences</a>
+                            <a href="../best-ball-history/">History Risers/Fallers</a>
+                        </div>
+                    </div>
+                    <div class="nav-dd-sub">
+                        <button type="button" class="nav-dd-sub-btn">Redraft/In-Season <span class="caret" aria-hidden="true">▸</span></button>
+                        <div class="nav-dd-sub-menu">
+                            <a href="../nfl-start-sit/">Start/Sit</a>
+                            <a href="../nfl-rooting/">Root For/Against</a>
+                            <a href="../nfl-book-spread/">Book Spread</a>
+                            <a href="../nfl-projections/">Vegas Projections</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-dd">
+                <button type="button" class="nav-dd-btn has-active">Politics <span class="caret" aria-hidden="true">▾</span></button>
+                <div class="nav-dd-menu">
+                    <a href="../politics-upcoming/" class="active">Next Races</a>
+                    <a href="../politics-map/">Forecast Map</a>
+                    <a href="../politics-forecast/">Race by Race</a>
+                </div>
+            </div>
+            <div class="nav-dd">
+                <button type="button" class="nav-dd-btn">Prediction Markets <span class="caret" aria-hidden="true">▾</span></button>
+                <div class="nav-dd-menu">
+                    <a href="../prediction-arbitrage/">Today's Arbitrage Picks</a>
+                    <a href="../arb-calculator/">Arb Calculator</a>
+                </div>
+            </div>
+            <a href="https://substack.com/@ezdubsanalytics" target="_blank" rel="noopener">Blog (Substack) ↗</a>
+            <a href="../../contact.html">Contact</a>
+        </div>
+        <div class="nav-spacer"></div>
+        <a class="bmc-btn" href="https://buymeacoffee.com/ezdubsanalytics" target="_blank" rel="noopener">Buy me a coffee</a>
+        <script src="../../assets/nav.js?v=nav-2" defer></script>
+    </nav>
+
+    <main id="main">
+        <p class="kicker">Politics &#183; 2027</p>
+        <h1 class="headline">Next Races</h1>
+        <p class="dek">The elections coming up, with each candidate's chance on the two big prediction markets, Kalshi and Polymarket, and the public polls where there are any. Updated daily.</p>
+        <p class="asof" id="asof" role="status"></p>
+        <div id="warnings"></div>
+        <div id="load-error"></div>
+
+        <section class="cal" id="cal" aria-labelledby="cal-h" hidden>
+            <h2 class="headline" id="cal-h">On the calendar</h2>
+            <ol id="cal-list"></ol>
+        </section>
+
+        <div id="races"></div>
+
+        <section class="race" id="specials-wrap" aria-labelledby="sp-h" hidden>
+            <h2 class="headline" id="sp-h">Special elections</h2>
+            <div id="specials"></div>
+        </section>
+
+        <section class="notes" aria-labelledby="notes-h">
+            <h2 class="headline" id="notes-h">How to read this</h2>
+            <p><strong>The odds</strong> are the market's price for each outcome, read as a chance: a contract that pays $1 if Jane wins, selling for 62 cents, is 62%. Where buyers and sellers are close, the price is halfway between them; where they are far apart, it is the last trade inside that gap. A longshot nobody bids on shows under 1%. A dash means that market has no usable price.</p>
+            <p>In a race with a runoff, the "who makes the runoff" chances add up to about 200%, because two candidates go through. A party chance is for the party, whoever its nominee turns out to be.</p>
+            <p><strong>Thinly traded</strong> means a few hundred dollars of trading can move the number: Kalshi under 5,000 contracts traded, or Polymarket under $10,000.</p>
+            <p><strong>The polls</strong> come from each race's Wikipedia page. The average is the newest poll from each pollster within six months of the latest one, not weighted. Polls that test candidates who are not running and generic-party questions are left out. A pollster's (D) or (R) means a Democratic or Republican client paid for it.</p>
+            <p>House and Senate special elections are added by themselves once Kalshi or Polymarket opens a market on one. A race leaves the page the day after its election.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p class="disclaimer-line">EZ Dubs Analytics is for entertainment and research only. Prices may be stale. Verify everything before placing bets.</p>
+        <div class="footer-row">
+            <span>&copy; EZ Dubs Analytics</span>
+            <span>
+                <a href="../../contact.html">Contact</a>
+                &nbsp;·&nbsp;
+                <a href="https://substack.com/@ezdubsanalytics" target="_blank" rel="noopener">Blog (Substack)</a>
+            </span>
+        </div>
+    </footer>
+
+    <script>
+    (function () {
+        'use strict';
+        const $ = (id) => document.getElementById(id);
+        const SHOW = 6;                       // rows before "Show all"
+        const THIN = { kalshi: 5000, polymarket: 10000 };
+        const VENUES = [['kalshi', 'Kalshi'], ['polymarket', 'Polymarket']];
+        const LINK_OK = /^https:\/\/(kalshi\.com|polymarket\.com|en\.wikipedia\.org)\//;
+        const MONTHS = ['Jan.', 'Feb.', 'March', 'April', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.'];
+
+        function el(tag, attrs, ...kids) {
+            const e = document.createElement(tag);
+            for (const [k, v] of Object.entries(attrs || {})) {
+                if (v === null || v === undefined || v === false) continue;
+                if (k === 'class') e.className = v;
+                else if (k === 'text') e.textContent = v;
+                else e.setAttribute(k, v === true ? '' : String(v));
+            }
+            for (const k of kids) if (k !== null && k !== undefined && k !== false) e.append(k);
+            return e;
+        }
+        const str = (v, max) => (typeof v === 'string' ? v.slice(0, max || 200) : '');
+        const prob = (v) => (typeof v === 'number' && isFinite(v) && v >= 0 && v <= 1 ? v : null);
+        const link = (v) => (typeof v === 'string' && LINK_OK.test(v) ? v : null);
+        const arr = (v) => (Array.isArray(v) ? v : []);
+        const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
+
+        function pct(p) {
+            if (p === null) return '\u2013';
+            if (p < 0.005) return '<1%';
+            if (p > 0.995) return '>99%';
+            return Math.round(p * 100) + '%';
+        }
+        // "2027-02-23" -> a local date at noon, so no time zone moves it a day.
+        function parseDay(s) {
+            const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(typeof s === 'string' ? s : '');
+            if (!m) return null;
+            const d = new Date(+m[1], +m[2] - 1, +m[3], 12);
+            return isNaN(d) || d.getMonth() !== +m[2] - 1 ? null : d;
+        }
+        function fmtDay(d, year) {
+            return MONTHS[d.getMonth()] + ' ' + d.getDate() + (year ? ', ' + d.getFullYear() : '');
+        }
+        function until(d) {
+            const t = new Date(); t.setHours(12, 0, 0, 0);
+            const n = Math.round((d - t) / 86400000);
+            if (n === 0) return 'today';
+            if (n === 1) return 'tomorrow';
+            if (n < 0) return n === -1 ? 'yesterday' : (-n) + ' days ago';
+            return 'in ' + n.toLocaleString('en-US') + ' days';
+        }
+        function fmtStamp(iso) {
+            const d = new Date(typeof iso === 'string' ? iso : NaN);
+            if (isNaN(d)) return null;
+            return d.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
+                                               timeZoneName: 'short' });
+        }
+        const slug = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80);
+
+        function showLoadError(lead, why) {
+            const box = $('load-error');
+            box.className = 'load-error';
+            box.setAttribute('role', 'alert');
+            box.replaceChildren(el('strong', { text: lead }), 'Refresh the page to try again. ');
+            if (why) box.append(el('span', { class: 'why', text: '(' + why + ')' }));
+            $('cal').hidden = true;
+            $('specials-wrap').hidden = true;
+            $('races').replaceChildren();
+            $('cal-list').replaceChildren();
+        }
+
+        // ---- one contest ------------------------------------------------------------------------
+        function oddsTable(c, raceTitle, tableId) {
+            const kind = c.kind;
+            const outs = arr(c.outcomes).filter((o) => o && typeof o.name === 'string' && o.name.trim())
+                .map((o) => ({ name: str(o.name, 80), kalshi: prob(o.kalshi), polymarket: prob(o.polymarket) }));
+            const has = { kalshi: outs.some((o) => o.kalshi !== null), polymarket: outs.some((o) => o.polymarket !== null) };
+            const venues = VENUES.filter(([k]) => has[k]);
+            if (!outs.length || !venues.length) return null;
+            const priced = outs.filter((o) => venues.some(([k]) => o[k] !== null && o[k] >= 0.005));
+            const rest = outs.filter((o) => !priced.includes(o));
+            const shown = priced.length ? priced : outs;
+            const tbody = el('tbody');
+            const head = kind === 'party' ? 'Party' : 'Candidate';
+            const what = kind === 'advance' ? 'chance to make the runoff' : 'chance to win';
+            const table = el('table', { class: 'odds', id: tableId },
+                el('caption', { class: 'sr', text: raceTitle + ', ' + str(c.label, 80) + ': ' + what + ' on each market' }),
+                el('thead', {}, el('tr', {}, el('th', { scope: 'col', text: head }),
+                    ...venues.map(([, label]) => el('th', { scope: 'col', text: label })))),
+                tbody);
+            const all = shown.concat(priced.length ? rest : []);
+            all.forEach((o, i) => {
+                const tr = el('tr', { class: i === 0 && kind !== 'advance' ? 'lead' : null },
+                    el('th', { scope: 'row', text: o.name }),
+                    ...venues.map(([k]) => el('td', { class: o[k] === null ? 'na' : null, text: pct(o[k]) })));
+                if (i >= SHOW) tr.hidden = true;
+                tbody.append(tr);
+            });
+            const wrap = el('div', {}, table);
+            if (all.length > SHOW) {
+                const btn = el('button', { type: 'button', class: 'more-btn', 'aria-expanded': 'false', 'aria-controls': tableId,
+                                           text: 'Show all ' + all.length });
+                btn.addEventListener('click', () => {
+                    const open = btn.getAttribute('aria-expanded') !== 'true';
+                    [...tbody.rows].forEach((tr, i) => { if (i >= SHOW) tr.hidden = !open; });
+                    btn.setAttribute('aria-expanded', String(open));
+                    btn.textContent = open ? 'Show the top ' + SHOW : 'Show all ' + all.length;
+                });
+                wrap.append(btn);
+            }
+            return wrap;
+        }
+
+        function venueLine(c, raceTitle) {
+            const links = obj(c.links), vol = obj(c.volume), stale = obj(c.stale), asOf = obj(c.as_of);
+            const p = el('p', { class: 'venues' });
+            let any = false;
+            for (const [k, label] of VENUES) {
+                const href = link(links[k]);
+                if (!href) continue;
+                if (any) p.append(el('br'));
+                any = true;
+                const v = typeof vol[k] === 'number' && isFinite(vol[k]) && vol[k] >= 0 ? vol[k] : null;
+                p.append(el('a', { href, target: '_blank', rel: 'noopener', 'aria-label': 'Open ' + raceTitle + ', ' +
+                                   str(c.label, 80) + ' on ' + label + ' (opens in a new tab)', text: label }));
+                if (v !== null) {
+                    p.append(': ' + (k === 'kalshi' ? Math.round(v).toLocaleString('en-US') + ' contracts traded'
+                                                    : '$' + Math.round(v).toLocaleString('en-US') + ' traded'));
+                    if (v < THIN[k]) p.append(' ', el('span', { class: 'thin', text: '(thinly traded)' }));
+                }
+                if (stale[k] === true) {
+                    const when = fmtStamp(asOf[k]);
+                    p.append(' ', el('span', { class: 'stale', text: '(prices from ' + (when || 'an earlier read') +
+                                                                    ': the latest read failed)' }));
+                }
+            }
+            return any ? p : null;
+        }
+
+        function pollBlock(c, lvl) {
+            const ms = arr(c.polls).filter((m) => m && arr(m.average).length);
+            const box = el('div', { class: 'polls' }, el('h' + Math.min(6, lvl + 2), { class: 'ph', text: 'Polls' }));
+            if (!ms.length) {
+                box.append(el('p', { class: 'none', text: 'No public polls yet.' }));
+                return box;
+            }
+            for (const m of ms.slice(0, 4)) {
+                const avg = arr(m.average).filter((a) => a && typeof a.name === 'string' && typeof a.pct === 'number' && isFinite(a.pct));
+                if (!avg.length) continue;
+                const n = Number.isInteger(m.n) && m.n > 0 ? m.n : 1;
+                const latest = parseDay(m.latest);
+                const line = el('p', { class: 'line' });
+                avg.slice(0, 8).forEach((a, i) => {
+                    if (i) line.append(', ');
+                    const party = /^[DRI]$/.test(a.party) ? ' (' + a.party + ')' : '';
+                    line.append(str(a.name, 80) + party + ' ', el('b', { text: (Math.round(a.pct * 10) / 10) + '%' }));
+                });
+                const subText = (n === 1 ? 'One poll' : 'Average of ' + n + ' polls') +
+                    (latest ? ', the latest finished ' + fmtDay(latest, true) : '') +
+                    (c.polls_stale ? ' (from an earlier read: Wikipedia did not answer)' : '');
+                const mm = el('div', { class: 'matchup' }, line, el('p', { class: 'sub', text: subText }));
+                const list = arr(m.polls).filter((p) => p && typeof p.pollster === 'string');
+                if (list.length) {
+                    const ul = el('ul');
+                    for (const p of list.slice(0, 12)) {
+                        const end = parseDay(p.end);
+                        const who = str(p.pollster, 120) + (/^[DRI]$/.test(p.partisan) ? ' (' + p.partisan + ')' : '');
+                        const sample = Number.isInteger(p.sample) && p.sample > 0
+                            ? ', ' + p.sample.toLocaleString('en-US') + (/^(lv|rv|a|v)$/.test(p.population) ? ' ' + p.population.toUpperCase() : '')
+                            : '';
+                        const res = arr(p.results).filter((r) => r && typeof r.name === 'string' && typeof r.pct === 'number' && isFinite(r.pct))
+                            .map((r) => str(r.name, 80) + ' ' + (Math.round(r.pct * 10) / 10) + '%').join(', ');
+                        const li = el('li', {}, who + (end ? ', ' + fmtDay(end, true) : '') + sample + ': ' + res);
+                        if (p.in_average === false) li.append(' ', el('span', { class: 'out', text: '(not in the average: older)' }));
+                        ul.append(li);
+                    }
+                    mm.append(el('details', {}, el('summary', { text: list.length === 1 ? 'The poll' : 'The ' + list.length + ' polls' }), ul));
+                }
+                box.append(mm);
+            }
+            return box;
+        }
+
+        function contestBlock(c, race, idx) {
+            const d = parseDay(c.date), u = parseDay(c.until);
+            // A div, not a section: a named section is a landmark, and "Democratic primary" repeats across races.
+            const sec = el('div', { class: 'contest' });
+            sec.append(el('h' + (race.lvl + 1), { class: 'ch', id: race.domId + '-c' + idx, text: str(c.label, 80) || 'Winner' }));
+            let when = d ? fmtDay(d, true) + ', ' + until(d) : 'Date not set yet';
+            if (d && u && u > d) when += '. Decided by ' + fmtDay(u, true) + ' if it goes to a runoff';
+            sec.append(el('p', { class: 'when', text: when }));
+            if (c.kind === 'advance') sec.append(el('p', { class: 'how', text: 'The chance to make the runoff. Two candidates go through, so these add up to about 200%.' }));
+            if (c.kind === 'party') sec.append(el('p', { class: 'how', text: 'Which party wins, whoever its nominee is.' }));
+            const t = oddsTable(c, race.title, race.domId + '-t' + idx);
+            sec.append(t || el('p', { class: 'none', text: 'No market has a usable price on this yet.' }));
+            const v = venueLine(c, race.title);
+            if (v) sec.append(v);
+            const titles = arr(c.market_titles).filter((x) => typeof x === 'string');
+            if (titles.length) sec.append(el('p', { class: 'venues', text: 'As the markets put it: ' + titles.map((x) => '\u201c' + x.slice(0, 160) + '\u201d').join('; ') }));
+            if (arr(c.polls).length || c.has_polls === true) sec.append(pollBlock(c, race.lvl));
+            return sec;
+        }
+
+        // lvl: the card's heading level (2 for a race, 3 for a special inside its own section).
+        function raceCard(r, used, lvl) {
+            let domId = 'race-' + (slug(r.id) || 'x');
+            while (used.has(domId)) domId += '-2';
+            used.add(domId);
+            const race = { title: str(r.title, 120) || 'Race', domId, lvl };
+            const contests = arr(r.contests).filter((c) => c && typeof c === 'object');
+            if (!contests.length) return null;
+            const art = el('article', { class: 'race', id: domId, 'aria-labelledby': domId + '-h' });
+            art.append(el('h' + lvl, { class: 'headline rh', id: domId + '-h', text: race.title }));
+            const about = str(r.about, 400);
+            if (about) art.append(el('p', { class: 'about', text: about }));
+            const wiki = link(r.wiki_url);
+            if (wiki) art.append(el('p', { class: 'src-links' }, el('a', { href: wiki, target: '_blank', rel: 'noopener',
+                'aria-label': race.title + ' on Wikipedia (opens in a new tab)', text: 'Wikipedia: candidates and polls' })));
+            contests.forEach((c, i) => art.append(contestBlock(c, race, i)));
+            return { art, race, contests };
+        }
+
+        // ---- the page ---------------------------------------------------------------------------
+        function render(doc) {
+            doc = obj(doc);
+            if (doc.schema !== 1) throw new Error('unexpected data format');
+            const gen = new Date(typeof doc.generated_at === 'string' ? doc.generated_at : NaN);
+            const stamp = fmtStamp(doc.generated_at);
+            const races = arr(doc.races).filter((r) => r && typeof r === 'object');
+            const specials = arr(doc.specials).filter((r) => r && typeof r === 'object');
+            $('asof').textContent = (stamp ? 'Markets read ' + stamp + '. ' : '') +
+                races.length + (races.length === 1 ? ' race' : ' races') +
+                (specials.length ? ' and ' + specials.length + (specials.length === 1 ? ' special election.' : ' special elections.') : '.');
+            const warn = $('warnings');
+            if (!isNaN(gen) && Date.now() - gen > 48 * 3600 * 1000) {
+                warn.append(el('p', { class: 'warn', role: 'note', text: 'These numbers are from ' + stamp +
+                    '. The daily update has not run since, so the markets may have moved.' }));
+            }
+
+            const used = new Set(), cal = [];
+            const box = $('races');
+            for (const r of races) {
+                const card = raceCard(r, used, 2);
+                if (!card) continue;
+                box.append(card.art);
+                card.contests.forEach((c) => cal.push({ d: parseDay(c.date), race: card.race, label: str(c.label, 80) }));
+            }
+            if (!box.children.length) box.append(el('p', { class: 'none', text: 'No upcoming races are listed right now.' }));
+
+            const sp = $('specials');
+            const spCards = [];
+            for (const r of specials) {
+                const card = raceCard(r, used, 3);
+                if (!card) continue;
+                spCards.push(card);
+                card.contests.forEach((c) => cal.push({ d: parseDay(c.date), race: card.race, label: str(c.label, 80) }));
+            }
+            if (spCards.length) {
+                sp.append(el('p', { class: 'about', text: 'US House and Senate special elections, found on Kalshi and Polymarket as their markets open. Candidate names are as the markets list them.' }));
+                spCards.forEach((c) => sp.append(c.art));
+            } else {
+                sp.append(el('p', { class: 'none', text: 'No US House or Senate special election has a market open right now. One shows up here the day a market opens.' }));
+            }
+            $('specials-wrap').hidden = false;
+
+            // One line per race per day: "Kentucky governor: Democratic primary, Republican primary".
+            const days = new Map();
+            for (const x of cal) {
+                const key = (x.d ? x.d.toDateString() : 'none') + '|' + x.race.domId;
+                if (!days.has(key)) days.set(key, { d: x.d, race: x.race, labels: [] });
+                if (x.label && !days.get(key).labels.includes(x.label)) days.get(key).labels.push(x.label);
+            }
+            const rows = [...days.values()].sort((a, b) => (a.d ? a.d.getTime() : Infinity) - (b.d ? b.d.getTime() : Infinity));
+            const ol = $('cal-list');
+            for (const x of rows) {
+                const dcell = el('span', { class: 'd' }, x.d ? fmtDay(x.d, false) : 'Date TBD');
+                if (x.d) dcell.append(el('small', { text: until(x.d) }));
+                ol.append(el('li', {}, dcell, el('span', {},
+                    el('a', { href: '#' + x.race.domId, text: x.race.title }),
+                    x.labels.length ? el('span', { class: 'c', text: ': ' + x.labels.join(', ') }) : null)));
+            }
+            $('cal').hidden = !rows.length;
+        }
+
+        fetch('upcoming.json', { cache: 'no-cache' })
+            .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+            .then((doc) => {
+                try { render(doc); }
+                catch (e) { showLoadError('The race list could not be read.', e.message); }
+                // A link to a race (#race-...) lands on it once the cards exist.
+                if (location.hash.length > 1) {
+                    let id = '';
+                    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { /* a malformed link is ignored */ }
+                    const t = id && document.getElementById(id);
+                    if (t) t.scrollIntoView();
+                }
+            })
+            .catch((e) => showLoadError('The race list could not be loaded.', e.message));
+    })();
+    </script>
+</body>
+</html>

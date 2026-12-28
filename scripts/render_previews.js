@@ -28,6 +28,7 @@ const PAGES = {
   "home":                 { url: "/",                                 file: "index.html" },
   "contact":              { url: "/contact.html",                     file: "contact.html" },
   "politics-forecast":    { url: "/dashboards/politics-forecast/",    file: "dashboards/politics-forecast/index.html" },
+  "politics-upcoming":    { url: "/dashboards/politics-upcoming/",    file: "dashboards/politics-upcoming/index.html" },
   "nfl-start-sit":        { url: "/dashboards/nfl-start-sit/",        file: "dashboards/nfl-start-sit/index.html" },
   "nfl-rooting":          { url: "/dashboards/nfl-rooting/",          file: "dashboards/nfl-rooting/index.html" },
   "nfl-book-spread":      { url: "/dashboards/nfl-book-spread/",      file: "dashboards/nfl-book-spread/index.html" },

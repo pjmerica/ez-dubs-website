@@ -13,6 +13,7 @@ Context for future Claude sessions in this repo. Read `README.md` first for the 
 - **Contact** at `/contact.html`. Formspree form.
 - **Blog** — external link to Substack (`https://substack.com/@ezdubsanalytics`).
 - **Politics > Forecast Map / Race by Race** at `dashboards/politics-map/` and `dashboards/politics-forecast/`. The user's election forecast, generated from polling-agg-2026 (see "Politics pages" below).
+- **Politics > Next Races** at `dashboards/politics-upcoming/` (2026-12-27). The races coming up, with Kalshi and Polymarket odds and the public polls, refreshed daily (see "Next Races" below).
 
 
 ## Politics pages (2026-10-31)
@@ -141,6 +142,56 @@ publishes them on its own Pages site; the user gave permission to edit that repo
   only the NFL dropdown on each page and copies the rest of the nav from the
   calculator, which carries Politics.
 
+
+## Next Races (2026-12-27)
+
+The user asked to track the races that are coming, and picked a page for the
+upcoming elections over a calendar or a watch list. `dashboards/politics-upcoming/`
+is first in the Politics menu: the 2027 races with markets open (Chicago mayor,
+Wisconsin Supreme Court, Kentucky, Mississippi and Louisiana governor, the
+Minnesota Senate special), each split into its contests (primaries, first round,
+general), with each candidate's or party's price on Kalshi and on Polymarket
+side by side and the Wikipedia polls, plus a calendar at the top.
+
+- **The data is built upstream, in polling-agg-2026** (the user chose "built in
+  polling-agg and mirrored like the forecast"): its `scripts/build_upcoming.py`
+  writes `docs/upcoming.json` once a day (`upcoming-races.yml`, 11:17 UTC). The
+  races are its `RACES` list: **to add a race, add it there** (each contest's
+  date, Kalshi event ticker, Polymarket slug, the race's Wikipedia page) and it
+  shows here after the next pull. A contest leaves the page the day after its
+  date (`until` for one decided later, e.g. a runoff).
+- **House and Senate specials appear by themselves**: upstream looks through
+  every open Kalshi series and Polymarket event whose title says "special" and
+  names a congressional district or a state's Senate seat (margin, turnout,
+  "who will run" and state-legislature markets are left out), groups them by
+  seat, and the page lists them under "Special elections". None had a market
+  open on 2026-12-27, so that section says so.
+- **The page is hand-made**, not generated (unlike the forecast pages): the
+  data and its shape come from upstream, the markup is here. It builds every
+  element with `textContent` and links only to kalshi.com, polymarket.com and
+  en.wikipedia.org.
+- **The mirror is `scripts/pull_upcoming.py`** (`politics-upcoming-pull.yml`,
+  15:40 and 21:40 UTC, so a late upstream run still lands the same day). It
+  copies the file byte for byte after a strict check (schema 1, prices 0 to 1,
+  dates, list and name lengths, links only to those three sites, nothing naming
+  the account); anything that fails is not written and the run goes red, so the
+  last good copy stays live. `scripts/test_pull_upcoming.py` covers it (CI runs
+  it). If upstream changes the file's shape, bump its `SCHEMA` and change the
+  mirror and page together.
+- **Prices are display prices, one rule for both venues**: the midpoint when the
+  book is within 10 cents, else a last trade inside the book, else the midpoint
+  of a book up to 30 cents wide; a longshot with only an ask is half the ask.
+  Polymarket pads each event with inactive placeholder markets ("Candidate B",
+  priced 50/50); they are dropped, and an empty 0/100 book shows no price.
+- **Polls**: one average per Wikipedia table (one matchup), the newest poll from
+  each pollster within 180 days of the table's newest, unweighted; tables under
+  a "Hypothetical polling" box and generic-ballot questions are left out. Kentucky
+  and Chicago had polls on 2026-12-27; the others say "No public polls yet".
+- **Tested at the extremes** (the user asked): 66 upstream tests, a fuzz of
+  1,000 random builds whose every output passed the site's check (it found two
+  faults, fixed), and the page in Chrome with 404s, bad JSON, a wrong schema,
+  hostile names and links, 120 candidates, 100 races, stale venues and specials,
+  at 320 to 1366px with axe clean.
 
 ## NFL Redraft/In-Season pages (2026-10-01)
 
