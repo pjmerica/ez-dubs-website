@@ -73,7 +73,8 @@ by hand; change the script or upstream. See CLAUDE.md, "Politics pages".
 | `dashboards/arb-calculator/` | work out equal-payoff stakes across two markets |
 
 `arbs.json` is pulled by `scripts/pull_pred_arbs.py` from the `pred-arbitrage`
-and `polling-agg-2026` scanners' Pages sites. If both are down it keeps the last
+scanner's Pages site (`polling-agg-2026`'s scanner was dropped on 2026-12-27; its
+feed had stopped after the election). If it is down the puller keeps the last
 good file rather than publishing an empty one.
 
 ## Layout

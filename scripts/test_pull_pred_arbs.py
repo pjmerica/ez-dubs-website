@@ -60,6 +60,9 @@ class PullerFailureTests(unittest.TestCase):
         self.assertEqual(self.out.read_text(encoding="utf-8"), self.good)
 
     def test_one_source_down_still_writes_and_flags_it(self):
+        # One source since 2026-12-27; two stand-ins keep this case covered.
+        two = [{"id": "a", "name": "A", "url": "https://example.test/a.js"},
+               {"id": "b", "name": "B", "url": "https://example.test/b.js"}]
         calls = iter([_ok(), None])
 
         def get(*_a, **_k):
@@ -68,7 +71,7 @@ class PullerFailureTests(unittest.TestCase):
                 _down()
             return r
 
-        with mock.patch.object(p.requests, "get", get):
+        with mock.patch.object(p.requests, "get", get), mock.patch.object(p, "SOURCES", two):
             self.assertEqual(p.main(), 0)
         d = json.loads(self.out.read_text(encoding="utf-8"))
         self.assertEqual([s["ok"] for s in d["sources"]], [True, False])

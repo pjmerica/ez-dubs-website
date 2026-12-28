@@ -626,9 +626,9 @@ Three implementations of this must stay in sync:
 `.github/workflows/daily-pred-arbs-pull.yml` runs hourly at :41 (since 2026-12-27: GitHub dropped most of the two-hourly runs, leaving gaps of up to nine hours; every 2 hours at :45 on odd hours from 2026-07-05, daily at 14:00 before that) and on `workflow_dispatch`. A run whose data matches the file apart from `generated_at` writes and commits nothing (until 12-27 every run committed):
 
 1. `python scripts/pull_pred_arbs.py`:
-   - Fetches `https://pjmerica.github.io/pred-arbitrage/arb_data.js` and `https://pjmerica.github.io/polling-agg-2026/arb_data.js` (both are JS files of the form `const ARB = {...};`).
+   - Fetches `https://pjmerica.github.io/pred-arbitrage/arb_data.js` (a JS file of the form `const ARB = {...};`). **polling-agg-2026's scanner was dropped as a source (user, 2026-12-27):** its feed had not updated since 2026-11-12 and had contributed no arbs since the election. `_display_probs()` still reads its row format if it is ever added back to `SOURCES`.
    - Filters to `arb_type == "guaranteed"` with `guaranteed_return_pct` in 1–25% (not display-gap — upstream returns are computed from real fillable asks since 2026-07-03/04, and display-gap filtering excluded book-driven arbs where the last trade is stale).
-   - Both sources contribute (polling-agg was silently contributing zero until 2026-07-04: the puller required `implied_prob_a/b` fields polling-agg's schema never had — `_display_probs()` in `pull_pred_arbs.py` now handles both schemas).
+   - (While it was a source, polling-agg silently contributed zero until 2026-07-04: the puller required `implied_prob_a/b` fields polling-agg's schema never had; `_display_probs()` handles both schemas.)
    - Normalizes to `dashboards/prediction-arbitrage/arbs.json` containing `{generated_at, sources[], arbs[]}`. Sorted: non-suspicious first, then by `return_pct` desc.
    - `return_pct` is upstream's **after-fee** return on the real ask prices. Each row also carries those asks and the direction (2026-10-14): `yes_leg` (`"a"` = buy YES on A + NO on B), `ask_yes_a/ask_no_a/ask_yes_b/ask_no_b`. `prob_a/prob_b` are only display prices (last trade or mid). **Never build a trade, a return or a calculator handoff from `prob_*`**: that overstated every arb, e.g. 1.11% shown as 14.29%.
    - `days_to_settle` is derived from `settle_date` when upstream omits it (pred-arbitrage always does). `annualized_return_pct` is always computed here, compounded, and blank under 7 days out (2026-12-26: upstream's own figure was simple interest and set even for 6-day baskets, so cards showed 300-585%/yr).
@@ -640,7 +640,7 @@ Three implementations of this must stay in sync:
 
 Dashboard behavior:
 - Fetches `arbs.json` client-side.
-- "Prices as of" is the oldest `updated_at` among sources that contributed arbs, **not** `generated_at` (that's just when our puller ran). A yellow note shows when those prices are over 12h old or a source has `ok: false`. Polling Agg runs hours behind but usually contributes zero arbs, which is why only contributing sources count.
+- "Prices as of" is the oldest `updated_at` among sources that contributed arbs, **not** `generated_at` (that's just when our puller ran). A yellow note shows when those prices are over 12h old or a source has `ok: false`. Only contributing sources count, so a second source added later that runs behind with no arbs does not age the stamp.
 - Cards lead with "X% after fees" and "Buy YES/NO @ ask" per leg. Copy says "after fees", never "guaranteed" (the 2026-06-23 copy decision). Rows without `yes_leg` (an old `arbs.json`) fall back to the old display-price card.
 - A Kalshi link opens the whole event (every candidate, every points band), so
   each Kalshi leg names the contract to pick and its ticker (`legPick`,

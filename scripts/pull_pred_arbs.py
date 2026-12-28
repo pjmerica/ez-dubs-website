@@ -1,14 +1,18 @@
 """
 Daily prediction-market arbitrage puller.
 
-Fetches the public arb_data.js files from two sibling GitHub Pages sites,
-filters to 100% (guaranteed) arbs, and writes a normalized JSON to the
-Prediction Market Arbitrage dashboard for the EZ Dubs Analytics site to
+Fetches the public arb_data.js file from the pred-arbitrage scanner's GitHub
+Pages site, filters to 100% (guaranteed) arbs, and writes a normalized JSON to
+the Prediction Market Arbitrage dashboard for the EZ Dubs Analytics site to
 render.
 
 Sources:
 - https://pjmerica.github.io/pred-arbitrage/arb_data.js
-- https://pjmerica.github.io/polling-agg-2026/arb_data.js
+
+polling-agg-2026's scanner was a second source until 2026-12-27 (user's call):
+its feed had not updated since 2026-11-12, after the election, and it had
+contributed no arbs since. _display_probs still reads its row format, so it
+can be added back to SOURCES as it was.
 
 Run manually: py scripts/pull_pred_arbs.py
 Run via Actions: see .github/workflows/daily-pred-arbs-pull.yml
@@ -88,11 +92,6 @@ SOURCES = [
         "id":   "pred-arbitrage",
         "name": "Pred Arbitrage Scanner",
         "url":  "https://pjmerica.github.io/pred-arbitrage/arb_data.js",
-    },
-    {
-        "id":   "polling-agg-2026",
-        "name": "Polling Agg 2026 Arb Scanner",
-        "url":  "https://pjmerica.github.io/polling-agg-2026/arb_data.js",
     },
 ]
 
