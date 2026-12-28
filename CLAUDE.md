@@ -90,7 +90,11 @@ publishes them on its own Pages site; the user gave permission to edit that repo
   `.load-error` notice), so the load check no longer requires `US_HOUSE`; the
   four control rows are real tablists (`aria-selected`, one tab stop, arrow
   keys); on a phone the race table scrolls in its own box with its header and
-  race column pinned. On Race by Race: each card is built once and reused, and
+  race column pinned. On Race by Race: 30 races show at a time, with "Show 30
+  more" and "Show all" (all 506 made the page ~177,000px tall on a phone, now
+  ~17,600); a filter, sort or search starts again at 30, and a link or a summary
+  tile shows as many as it takes to reach its race (a malformed `#` link is
+  ignored instead of throwing). Each card is built once and reused, and
   the search waits 150ms for a pause (each keystroke rebuilt 506 cards); a
   linked race lands below the sticky nav and filter bar (`--ctl-h`, measured
   by a ResizeObserver because the bar wraps differently once the fonts load);
@@ -635,7 +639,7 @@ Three implementations of this must stay in sync:
    - **Pairs whose questions name different time windows are dropped** (`_windows_differ`, 2026-12-26), and `EXCLUDED_URL_PAIRS` matches URL prefixes, case-insensitively, so one entry covers a whole series. Kalshi "Who will Trump pardon **in** 2027?" paired with Polymarket "**before** 2027" was the site's top six "arbs" for a week: a 2027 pardon loses both legs.
      **A women's market paired with a men's one is dropped too** (`_gender_differs`, 2026-12-27): the scanner matches by club names, and Liga F/LaLiga, WSL/EPL and A-League Women/Men each got paired (Kalshi's question text never says "women"; its series code does). The Greek PM pair is in `EXCLUDED_URL_PAIRS`: Kalshi voids every name if a repeat election is called, Polymarket pays the repeat-election winner.
    - A failed source's `error` in `arbs.json` is only the kind of failure ("HTTP 404"); `str(e)` carried the upstream URL, which names the GitHub account.
-   - **If every source fails it exits 1 and writes nothing**, so the last good file stays live and the job fails before committing. Covered by `scripts/test_pull_pred_arbs.py`, which CI runs.
+   - **If every source fails it exits 1 and writes nothing**, so the last good file stays live and the job fails before committing. A feed that parses but is not the expected object counts as failed, and a row that cannot be read is skipped with a warning rather than failing the run (2026-12-27; fuzzing found a question that was a number threw). Covered by `scripts/test_pull_pred_arbs.py`, which CI runs.
 2. Commits and pushes if changed.
 
 Dashboard behavior:

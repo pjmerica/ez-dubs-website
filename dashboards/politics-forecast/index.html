@@ -384,6 +384,15 @@
             .inputs .tw { max-height: 75vh; overflow: auto; }
             .inputs .tbl thead th { position: sticky; top: 0; z-index: 1; background: var(--paper); }
         }
+        /* 30 races at a time, then "Show more" (all 506 made the page ~177,000px tall on a phone) */
+        .more-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; padding: 0 0 40px; }
+        .more-row[hidden] { display: none; }
+        .more { font-family: var(--display); font-weight: 700; font-size: 1rem; text-transform: uppercase;
+                letter-spacing: 0.03em; color: var(--ink); background: none; border: 1px solid var(--ink);
+                border-radius: 0; padding: 8px 18px; cursor: pointer; }
+        .more:hover { color: var(--red); border-color: var(--red); }
+        .card:focus { outline: none; }
+        .card:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
     </style>
 </head>
 <body>
@@ -491,6 +500,10 @@
 
 <div class="wrap">
   <div class="grid" id="grid"></div>
+  <div class="more-row" id="more-row" hidden>
+    <button type="button" class="more" id="more-btn"></button>
+    <button type="button" class="more" id="all-btn"></button>
+  </div>
   <section class="inputs" id="inputs">
     <h3>Every input the model uses</h3>
     <div id="inputs-body"></div>
@@ -738,7 +751,12 @@
   // box used to rebuild all 506
   const cardEls = new Map();
   const cardFor = r => { let el = cardEls.get(r); if (!el) { el = card(r); cardEls.set(r, el); } return el; };
-  function render() {
+  // 30 races at a time (hand edit, 2026-12-27): all 506 cards made the page about 177,000px tall
+  // on a phone. A filter, sort or search starts again at 30; a link or a tile shows as many as it
+  // takes to reach its race. render(n) shows n; it returns the whole filtered, sorted list.
+  const PAGE = 30;
+  let shown = PAGE;
+  function render(limit) {
     let rs = races.slice();
     if (state.office !== 'all') rs = rs.filter(r => r.office === state.office);
     if (state.rating === 'comp') rs = rs.filter(r => r._rt.tier === 'Tossup' || r._rt.tier === 'Lean');
@@ -757,10 +775,26 @@
     };
     rs.sort(by[state.sort]);
     const g = document.getElementById('grid');
+    shown = Math.min(rs.length, limit || PAGE);
     if (!rs.length) g.innerHTML = '<div class="empty">No races match.</div>';
-    else g.replaceChildren(...rs.map(cardFor));
-    document.getElementById('count').textContent = `${rs.length} race${rs.length === 1 ? '' : 's'}`;
+    else g.replaceChildren(...rs.slice(0, shown).map(cardFor));
+    const left = rs.length - shown;
+    document.getElementById('more-row').hidden = left <= 0;
+    if (left > 0) {
+      document.getElementById('more-btn').textContent = `Show ${Math.min(PAGE, left)} more`;
+      document.getElementById('all-btn').textContent = `Show all ${rs.length}`;
+    }
+    document.getElementById('count').textContent = left > 0
+      ? `Showing ${shown} of ${rs.length} races` : `${rs.length} race${rs.length === 1 ? '' : 's'}`;
+    return rs;
   }
+  // the first card added takes focus, so a keyboard user carries on reading where the list grew
+  function showMore(limit) {
+    const from = shown, rs = render(limit), el = rs[from] && document.getElementById(rs[from].id);
+    if (el) { el.setAttribute('tabindex', '-1'); el.focus(); }
+  }
+  document.getElementById('more-btn').addEventListener('click', () => showMore(shown + PAGE));
+  document.getElementById('all-btn').addEventListener('click', () => showMore(Infinity));
 
   document.querySelectorAll('#office-seg button').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('#office-seg button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
@@ -781,7 +815,8 @@
     document.getElementById('basis-sel').value = 'all';
     document.getElementById('q').value = ''; document.getElementById('rating-sel').value = 'all';
     document.querySelectorAll('#office-seg button').forEach(x => { x.classList.toggle('on', x.dataset.v === 'all'); x.setAttribute('aria-pressed', x.dataset.v === 'all' ? 'true' : 'false'); });
-    render();
+    const i = render().indexOf(r);
+    if (i >= shown) render(Math.ceil((i + 1) / PAGE) * PAGE);
     const el = document.getElementById(r.id);
     if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1400); }
   }
@@ -1055,7 +1090,9 @@
 
   render();
   if (location.hash === '#inputs') document.getElementById('inputs').scrollIntoView();
-  if (location.hash) { const r = races.find(x => x.id === decodeURIComponent(location.hash.slice(1))); if (r) { jumpTo(r); openDrawer(r); } }
+  // a malformed link (#%E0%A4%A) threw here; it is ignored now (hand edit, 2026-12-27)
+  let hashId = ''; try { hashId = decodeURIComponent(location.hash.slice(1)); } catch (e) { hashId = ''; }
+  if (hashId) { const r = races.find(x => x.id === hashId); if (r) { jumpTo(r); openDrawer(r); } }
 })();
     </script>
 </body>
