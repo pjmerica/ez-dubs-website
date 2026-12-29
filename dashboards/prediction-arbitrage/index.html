@@ -761,8 +761,15 @@
                         const fill = n != null && c != null && n * c < 1000
                             ? `About ${n.toLocaleString('en-US')} contracts are on offer near these prices, roughly $${Math.floor(n * c).toLocaleString('en-US')} staked.`
                             : '';
-                        return fill || notes.length
-                            ? `<div class="arb-notes">${[fill, notes.length ? notes.join('. ') + '.' : ''].filter(Boolean).map(escapeHtml).join(' ')}</div>`
+                        // Nested ranges (2026-12-28): only YES on the wider
+                        // range is a hedge, and it can pay both legs.
+                        const yesPlat = a.one_way ? (PLATFORM_LABELS[a['platform_' + a.yes_leg]] || a['platform_' + a.yes_leg]) : '';
+                        const noPlat = a.one_way ? (PLATFORM_LABELS[a['platform_' + (a.yes_leg === 'a' ? 'b' : 'a')]] || a['platform_' + (a.yes_leg === 'a' ? 'b' : 'a')]) : '';
+                        const oneWay = a.one_way
+                            ? `The two markets are ranges, ${yesPlat}'s holding ${noPlat}'s, so only this direction is a hedge. It pays $1, or $2 if the result lands inside ${yesPlat}'s range but outside ${noPlat}'s.`
+                            : '';
+                        return fill || notes.length || oneWay
+                            ? `<div class="arb-notes">${[oneWay, fill, notes.length ? notes.join('. ') + '.' : ''].filter(Boolean).map(escapeHtml).join(' ')}</div>`
                             : '';
                     })()}
                     <a class="calc-handoff-btn" href="${escapeHtml(calcHandoffUrl(a))}">Size this in the calculator</a>

@@ -343,6 +343,11 @@ def _normalize_race(r: dict, source_id: str) -> dict | None:
         "gap_pp":     gap_pp,
         # yes_leg "a" = buy YES on A and NO on B; "b" = the reverse.
         "yes_leg":   yes_leg,
+        # The two markets are ranges of one count, one inside the other
+        # (Kalshi "10 to 19 launches", Polymarket "10-14"): upstream prices
+        # only YES on the wider range (bucket_yes_leg, 2026-12-28), and the
+        # basket pays $2 when the result falls between the two.
+        "one_way":   yes_leg is not None and r.get("bucket_yes_leg") == yes_leg,
         **asks,
         # Each leg's fee rate (None = unknown) and upstream's per-basket
         # cushion, so the calculator can reproduce the card's return.

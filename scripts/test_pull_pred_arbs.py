@@ -194,6 +194,18 @@ class DerivedFieldTests(unittest.TestCase):
         n = p._normalize_race(row, "pred-arbitrage")
         self.assertEqual((n["yes_leg"], n["ask_yes_a"], n["ask_no_b"]), ("a", 0.64, 0.32))
         self.assertIsNone(n["annualized_return_pct"])
+        self.assertFalse(n["one_way"])
+
+    def test_one_way_only_when_upstream_names_this_leg(self):
+        # Nested ranges: upstream prices only YES on the wider one and says
+        # which leg that is; the card explains the $1-or-$2 payout.
+        row = {"arb_type": "guaranteed", "platform_a": "kalshi", "platform_b": "polymarket",
+               "url_a": "https://k", "url_b": "https://p", "implied_prob_a": 0.3,
+               "implied_prob_b": 0.35, "guaranteed_return_pct": 2.0, "yes_leg": "a",
+               "fillable_ask_a": 0.30, "fillable_no_ask_b": 0.66, "settle_date": ""}
+        self.assertTrue(p._normalize_race({**row, "bucket_yes_leg": "a"}, "pred-arbitrage")["one_way"])
+        self.assertFalse(p._normalize_race({**row, "bucket_yes_leg": "b"}, "pred-arbitrage")["one_way"])
+        self.assertFalse(p._normalize_race({**row, "yes_leg": None, "bucket_yes_leg": "a"}, "pred-arbitrage")["one_way"])
 
     def test_upstream_annualized_is_not_trusted(self):
         # Upstream sent 584.61 (simple interest) for a 6-day basket; the site
