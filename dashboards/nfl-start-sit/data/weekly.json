@@ -1,31 +1,32 @@
 {
-  "lastUpdated": "2026-12-29T17:37:39+00:00",
+  "lastUpdated": "2026-12-30T21:02:56+00:00",
   "season": "2026",
   "source": "Kalshi (per-game)",
   "note": "Per-game player props for the upcoming slate. Kalshi purges settled markets, so whatever is open is the next set of games -- there is no way to fetch a week that has already been played.",
   "week": 17,
   "kickoffs": [
     "26DEC31",
-    "27JAN02"
+    "27JAN02",
+    "27JAN03"
   ],
-  "gameCount": 3,
-  "playerGameCount": 65,
+  "gameCount": 15,
+  "playerGameCount": 295,
   "matchupConflicts": [],
   "statCounts": {
-    "any_tds": 65,
-    "rush_yds": 16,
-    "receptions": 7,
-    "rec_yds": 26,
-    "pass_yds": 6,
-    "pass_tds": 6
+    "receptions": 14,
+    "rec_yds": 138,
+    "any_tds": 294,
+    "rush_yds": 69,
+    "pass_yds": 24,
+    "pass_tds": 28
   },
   "seriesMarketCounts": {
-    "KXNFLREC": 57,
-    "KXNFLRECYDS": 279,
-    "KXNFLRSHYDS": 147,
-    "KXNFLPASSYDS": 55,
-    "KXNFLPASSTDS": 28,
-    "KXNFLTD": 120
+    "KXNFLREC": 88,
+    "KXNFLRECYDS": 1384,
+    "KXNFLRSHYDS": 627,
+    "KXNFLPASSYDS": 225,
+    "KXNFLPASSTDS": 117,
+    "KXNFLTD": 574
   },
   "players": [
     {
@@ -34,8 +35,22 @@
       "kickoff": "26DEC31",
       "matchup": "BALCIN",
       "stats": {
+        "receptions": {
+          "line": 1.2,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        },
+        "rec_yds": {
+          "line": 10.3,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
         "any_tds": {
-          "line": 0.26,
+          "line": 0.215,
           "lineSource": "expected",
           "expected": null,
           "rungs": 3,
@@ -50,7 +65,7 @@
       "matchup": "BALCIN",
       "stats": {
         "any_tds": {
-          "line": 0.115,
+          "line": 0.105,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -65,7 +80,58 @@
       "matchup": "BALCIN",
       "stats": {
         "any_tds": {
-          "line": 0.135,
+          "line": 0.145,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Chase Brown",
+      "game": "26DEC31:BALCIN",
+      "kickoff": "26DEC31",
+      "matchup": "BALCIN",
+      "stats": {
+        "receptions": {
+          "line": 3.0,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 7,
+          "confidentRungs": 7
+        },
+        "rec_yds": {
+          "line": 18.8,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
+        "rush_yds": {
+          "line": 44.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.645,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Colbie Young",
+      "game": "26DEC31:BALCIN",
+      "kickoff": "26DEC31",
+      "matchup": "BALCIN",
+      "stats": {
+        "any_tds": {
+          "line": 0.055,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -79,15 +145,29 @@
       "kickoff": "26DEC31",
       "matchup": "BALCIN",
       "stats": {
+        "receptions": {
+          "line": 1.4,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 4,
+          "confidentRungs": 4
+        },
+        "rec_yds": {
+          "line": 8.2,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 6,
+          "confidentRungs": 6
+        },
         "rush_yds": {
-          "line": 47.1,
+          "line": 43.4,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 11,
           "confidentRungs": 11
         },
         "any_tds": {
-          "line": 0.58,
+          "line": 0.55,
           "lineSource": "expected",
           "expected": null,
           "rungs": 3,
@@ -102,7 +182,7 @@
       "matchup": "BALCIN",
       "stats": {
         "any_tds": {
-          "line": 0.08,
+          "line": 0.065,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -117,11 +197,11 @@
       "matchup": "BALCIN",
       "stats": {
         "any_tds": {
-          "line": 0.09,
+          "line": 0.105,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 1,
-          "confidentRungs": 1
+          "rungs": 2,
+          "confidentRungs": 2
         }
       }
     },
@@ -131,8 +211,22 @@
       "kickoff": "26DEC31",
       "matchup": "BALCIN",
       "stats": {
+        "receptions": {
+          "line": 1.4,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 4,
+          "confidentRungs": 4
+        },
+        "rec_yds": {
+          "line": 9.0,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 7,
+          "confidentRungs": 7
+        },
         "any_tds": {
-          "line": 0.135,
+          "line": 0.13,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -147,7 +241,7 @@
       "matchup": "BALCIN",
       "stats": {
         "any_tds": {
-          "line": 0.105,
+          "line": 0.1,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -162,25 +256,25 @@
       "matchup": "BALCIN",
       "stats": {
         "receptions": {
-          "line": 3.4,
+          "line": 3.6,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 8,
           "confidentRungs": 8
         },
         "rec_yds": {
-          "line": 42.0,
+          "line": 49.1,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 12,
           "confidentRungs": 12
         },
         "any_tds": {
-          "line": 0.25,
+          "line": 0.27,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 2,
-          "confidentRungs": 2
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -191,21 +285,21 @@
       "matchup": "BALCIN",
       "stats": {
         "receptions": {
-          "line": 7.0,
+          "line": 7.1,
           "lineSource": "interpolated",
-          "expected": 6.9,
+          "expected": 7.1,
           "rungs": 11,
           "confidentRungs": 11
         },
         "rec_yds": {
-          "line": 87.4,
+          "line": 87.8,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 14,
           "confidentRungs": 14
         },
         "any_tds": {
-          "line": 0.76,
+          "line": 0.785,
           "lineSource": "expected",
           "expected": null,
           "rungs": 3,
@@ -219,8 +313,22 @@
       "kickoff": "26DEC31",
       "matchup": "BALCIN",
       "stats": {
+        "receptions": {
+          "line": 1.4,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 4,
+          "confidentRungs": 4
+        },
+        "rec_yds": {
+          "line": 10.0,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 7,
+          "confidentRungs": 7
+        },
         "any_tds": {
-          "line": 0.125,
+          "line": 0.14,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -235,32 +343,32 @@
       "matchup": "BALCIN",
       "stats": {
         "rush_yds": {
-          "line": 8.1,
+          "line": 8.6,
           "lineSource": "fitted",
           "expected": null,
           "rungs": 5,
           "confidentRungs": 5
         },
         "pass_yds": {
-          "line": 236.5,
+          "line": 236.2,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 9,
           "confidentRungs": 9
         },
         "pass_tds": {
-          "line": 1.3,
+          "line": 1.2,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 4,
           "confidentRungs": 4
         },
         "any_tds": {
-          "line": 0.08,
+          "line": 0.105,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 1,
-          "confidentRungs": 1
+          "rungs": 2,
+          "confidentRungs": 2
         }
       }
     },
@@ -271,28 +379,28 @@
       "matchup": "BALCIN",
       "stats": {
         "rush_yds": {
-          "line": 7.9,
+          "line": 8.4,
           "lineSource": "fitted",
           "expected": null,
           "rungs": 5,
           "confidentRungs": 5
         },
         "pass_yds": {
-          "line": 280.8,
+          "line": 281.3,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 10,
           "confidentRungs": 10
         },
         "pass_tds": {
-          "line": 2.4,
+          "line": 2.5,
           "lineSource": "interpolated",
-          "expected": 2.5,
+          "expected": 2.6,
           "rungs": 6,
           "confidentRungs": 6
         },
         "any_tds": {
-          "line": 0.145,
+          "line": 0.185,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -307,7 +415,7 @@
       "matchup": "BALCIN",
       "stats": {
         "any_tds": {
-          "line": 0.1,
+          "line": 0.085,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -322,28 +430,28 @@
       "matchup": "BALCIN",
       "stats": {
         "receptions": {
-          "line": 2.4,
+          "line": 2.7,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 6,
           "confidentRungs": 6
         },
         "rec_yds": {
-          "line": 15.4,
+          "line": 18.8,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 7,
           "confidentRungs": 7
         },
         "rush_yds": {
-          "line": 38.2,
+          "line": 38.9,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 11,
           "confidentRungs": 11
         },
         "any_tds": {
-          "line": 0.39,
+          "line": 0.365,
           "lineSource": "expected",
           "expected": null,
           "rungs": 3,
@@ -365,14 +473,14 @@
           "confidentRungs": 7
         },
         "rec_yds": {
-          "line": 25.7,
+          "line": 27.4,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 10,
           "confidentRungs": 10
         },
         "any_tds": {
-          "line": 0.23,
+          "line": 0.215,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -386,8 +494,22 @@
       "kickoff": "26DEC31",
       "matchup": "BALCIN",
       "stats": {
+        "receptions": {
+          "line": 1.6,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 5,
+          "confidentRungs": 5
+        },
+        "rec_yds": {
+          "line": 12.3,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
         "any_tds": {
-          "line": 0.12,
+          "line": 0.11,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -402,14 +524,14 @@
       "matchup": "BALCIN",
       "stats": {
         "receptions": {
-          "line": 2.1,
+          "line": 1.9,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 5,
           "confidentRungs": 5
         },
         "rec_yds": {
-          "line": 22.8,
+          "line": 17.4,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 10,
@@ -425,13 +547,42 @@
       }
     },
     {
+      "name": "Mitchell Tinsley",
+      "game": "26DEC31:BALCIN",
+      "kickoff": "26DEC31",
+      "matchup": "BALCIN",
+      "stats": {
+        "any_tds": {
+          "line": 0.045,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
       "name": "Samaje Perine",
       "game": "26DEC31:BALCIN",
       "kickoff": "26DEC31",
       "matchup": "BALCIN",
       "stats": {
+        "receptions": {
+          "line": 1.4,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 4,
+          "confidentRungs": 4
+        },
+        "rec_yds": {
+          "line": 8.3,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 7,
+          "confidentRungs": 7
+        },
         "rush_yds": {
-          "line": 37.6,
+          "line": 33.3,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 13,
@@ -453,21 +604,21 @@
       "matchup": "BALCIN",
       "stats": {
         "receptions": {
-          "line": 4.5,
+          "line": 4.6,
           "lineSource": "interpolated",
-          "expected": 4.6,
+          "expected": 4.7,
           "rungs": 9,
           "confidentRungs": 9
         },
         "rec_yds": {
-          "line": 65.8,
+          "line": 70.5,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 13,
           "confidentRungs": 13
         },
         "any_tds": {
-          "line": 0.57,
+          "line": 0.605,
           "lineSource": "expected",
           "expected": null,
           "rungs": 3,
@@ -482,21 +633,21 @@
       "matchup": "BALCIN",
       "stats": {
         "receptions": {
-          "line": 5.9,
+          "line": 5.8,
           "lineSource": "interpolated",
           "expected": 5.9,
           "rungs": 11,
           "confidentRungs": 11
         },
         "rec_yds": {
-          "line": 76.3,
+          "line": 76.0,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 13,
           "confidentRungs": 13
         },
         "any_tds": {
-          "line": 0.395,
+          "line": 0.39,
           "lineSource": "expected",
           "expected": null,
           "rungs": 3,
@@ -526,14 +677,14 @@
       "matchup": "WASJAC",
       "stats": {
         "rec_yds": {
-          "line": 49.9,
+          "line": 50.2,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 12,
           "confidentRungs": 12
         },
         "any_tds": {
-          "line": 0.265,
+          "line": 0.27,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -548,14 +699,14 @@
       "matchup": "WASJAC",
       "stats": {
         "rush_yds": {
-          "line": 14.2,
+          "line": 14.3,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 7,
           "confidentRungs": 7
         },
         "any_tds": {
-          "line": 0.115,
+          "line": 0.13,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -585,18 +736,18 @@
       "matchup": "WASJAC",
       "stats": {
         "rush_yds": {
-          "line": 49.8,
+          "line": 49.2,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 11,
           "confidentRungs": 11
         },
         "any_tds": {
-          "line": 0.685,
+          "line": 0.655,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 2,
-          "confidentRungs": 2
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -607,7 +758,7 @@
       "matchup": "WASJAC",
       "stats": {
         "rec_yds": {
-          "line": 32.7,
+          "line": 34.3,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 12,
@@ -617,8 +768,8 @@
           "line": 0.325,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 2,
-          "confidentRungs": 2
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -629,7 +780,7 @@
       "matchup": "WASJAC",
       "stats": {
         "any_tds": {
-          "line": 0.105,
+          "line": 0.085,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -644,7 +795,7 @@
       "matchup": "KCLAC",
       "stats": {
         "rec_yds": {
-          "line": 20.7,
+          "line": 19.3,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 9,
@@ -666,7 +817,7 @@
       "matchup": "WASJAC",
       "stats": {
         "rec_yds": {
-          "line": 32.2,
+          "line": 31.5,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 11,
@@ -688,7 +839,7 @@
       "matchup": "WASJAC",
       "stats": {
         "any_tds": {
-          "line": 0.115,
+          "line": 0.13,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -703,14 +854,14 @@
       "matchup": "KCLAC",
       "stats": {
         "rec_yds": {
-          "line": 14.0,
+          "line": 16.2,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 8,
           "confidentRungs": 8
         },
         "any_tds": {
-          "line": 0.15,
+          "line": 0.165,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -725,7 +876,7 @@
       "matchup": "KCLAC",
       "stats": {
         "rec_yds": {
-          "line": 24.2,
+          "line": 25.3,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 9,
@@ -769,14 +920,14 @@
           "confidentRungs": 8
         },
         "rush_yds": {
-          "line": 16.4,
+          "line": 16.0,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 8,
           "confidentRungs": 8
         },
         "any_tds": {
-          "line": 0.125,
+          "line": 0.14,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -791,18 +942,18 @@
       "matchup": "WASJAC",
       "stats": {
         "rush_yds": {
-          "line": 32.7,
+          "line": 35.6,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 11,
           "confidentRungs": 11
         },
         "any_tds": {
-          "line": 0.265,
+          "line": 0.27,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 2,
-          "confidentRungs": 2
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -813,7 +964,7 @@
       "matchup": "WASJAC",
       "stats": {
         "any_tds": {
-          "line": 0.09,
+          "line": 0.085,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -828,18 +979,18 @@
       "matchup": "WASJAC",
       "stats": {
         "rush_yds": {
-          "line": 51.9,
+          "line": 45.3,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 11,
           "confidentRungs": 11
         },
         "any_tds": {
-          "line": 0.52,
+          "line": 0.505,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 2,
-          "confidentRungs": 2
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -865,18 +1016,18 @@
       "matchup": "WASJAC",
       "stats": {
         "rec_yds": {
-          "line": 43.8,
+          "line": 45.5,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 14,
           "confidentRungs": 14
         },
         "any_tds": {
-          "line": 0.39,
+          "line": 0.37,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 2,
-          "confidentRungs": 2
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -887,28 +1038,28 @@
       "matchup": "WASJAC",
       "stats": {
         "rush_yds": {
-          "line": 27.3,
+          "line": 28.2,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 9,
           "confidentRungs": 9
         },
         "pass_yds": {
-          "line": 214.7,
+          "line": 206.2,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 8,
           "confidentRungs": 8
         },
         "pass_tds": {
-          "line": 1.1,
+          "line": 1.0,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 4,
           "confidentRungs": 4
         },
         "any_tds": {
-          "line": 0.175,
+          "line": 0.18,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -938,18 +1089,18 @@
       "matchup": "KCLAC",
       "stats": {
         "rec_yds": {
-          "line": 36.3,
+          "line": 36.6,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 11,
           "confidentRungs": 11
         },
         "any_tds": {
-          "line": 0.3,
+          "line": 0.315,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 2,
-          "confidentRungs": 2
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -960,14 +1111,14 @@
       "matchup": "KCLAC",
       "stats": {
         "rush_yds": {
-          "line": 23.1,
+          "line": 23.3,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 9,
           "confidentRungs": 9
         },
         "pass_yds": {
-          "line": 218.8,
+          "line": 215.6,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 9,
@@ -981,7 +1132,7 @@
           "confidentRungs": 4
         },
         "any_tds": {
-          "line": 0.135,
+          "line": 0.16,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -996,7 +1147,7 @@
       "matchup": "KCLAC",
       "stats": {
         "any_tds": {
-          "line": 0.11,
+          "line": 0.12,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -1011,7 +1162,7 @@
       "matchup": "KCLAC",
       "stats": {
         "any_tds": {
-          "line": 0.04,
+          "line": 0.045,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -1026,25 +1177,25 @@
       "matchup": "KCLAC",
       "stats": {
         "rec_yds": {
-          "line": 15.1,
+          "line": 15.3,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 8,
           "confidentRungs": 8
         },
         "rush_yds": {
-          "line": 81.7,
+          "line": 84.0,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 12,
           "confidentRungs": 12
         },
         "any_tds": {
-          "line": 0.905,
+          "line": 0.995,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 2,
-          "confidentRungs": 2
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -1055,7 +1206,7 @@
       "matchup": "KCLAC",
       "stats": {
         "any_tds": {
-          "line": 0.045,
+          "line": 0.05,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -1070,7 +1221,7 @@
       "matchup": "KCLAC",
       "stats": {
         "any_tds": {
-          "line": 0.075,
+          "line": 0.07,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -1085,18 +1236,18 @@
       "matchup": "KCLAC",
       "stats": {
         "rec_yds": {
-          "line": 53.6,
+          "line": 54.3,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 13,
           "confidentRungs": 13
         },
         "any_tds": {
-          "line": 0.31,
+          "line": 0.32,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 2,
-          "confidentRungs": 2
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -1107,7 +1258,7 @@
       "matchup": "WASJAC",
       "stats": {
         "any_tds": {
-          "line": 0.125,
+          "line": 0.135,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -1122,7 +1273,7 @@
       "matchup": "KCLAC",
       "stats": {
         "rec_yds": {
-          "line": 13.5,
+          "line": 14.0,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 8,
@@ -1144,25 +1295,25 @@
       "matchup": "KCLAC",
       "stats": {
         "rec_yds": {
-          "line": 9.1,
+          "line": 9.9,
           "lineSource": "fitted",
           "expected": null,
           "rungs": 6,
           "confidentRungs": 6
         },
         "rush_yds": {
-          "line": 54.7,
+          "line": 56.8,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 11,
           "confidentRungs": 11
         },
         "any_tds": {
-          "line": 0.435,
+          "line": 0.46,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 2,
-          "confidentRungs": 2
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -1173,7 +1324,7 @@
       "matchup": "KCLAC",
       "stats": {
         "any_tds": {
-          "line": 0.06,
+          "line": 0.065,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -1198,8 +1349,8 @@
           "line": 0.48,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 2,
-          "confidentRungs": 2
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -1210,28 +1361,28 @@
       "matchup": "KCLAC",
       "stats": {
         "rush_yds": {
-          "line": 9.8,
-          "lineSource": "fitted",
+          "line": 9.5,
+          "lineSource": "interpolated",
           "expected": null,
           "rungs": 6,
           "confidentRungs": 6
         },
         "pass_yds": {
-          "line": 239.7,
+          "line": 241.9,
           "lineSource": "interpolated",
-          "expected": null,
+          "expected": 235.8,
           "rungs": 10,
           "confidentRungs": 10
         },
         "pass_tds": {
-          "line": 1.6,
+          "line": 1.7,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 5,
           "confidentRungs": 5
         },
         "any_tds": {
-          "line": 0.115,
+          "line": 0.12,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -1246,7 +1397,7 @@
       "matchup": "KCLAC",
       "stats": {
         "rec_yds": {
-          "line": 45.3,
+          "line": 44.9,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 13,
@@ -1268,7 +1419,7 @@
       "matchup": "WASJAC",
       "stats": {
         "any_tds": {
-          "line": 0.06,
+          "line": 0.08,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
@@ -1283,18 +1434,18 @@
       "matchup": "KCLAC",
       "stats": {
         "rec_yds": {
-          "line": 42.2,
+          "line": 44.3,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 12,
           "confidentRungs": 12
         },
         "any_tds": {
-          "line": 0.315,
+          "line": 0.325,
           "lineSource": "expected",
           "expected": null,
-          "rungs": 2,
-          "confidentRungs": 2
+          "rungs": 3,
+          "confidentRungs": 3
         }
       }
     },
@@ -1305,14 +1456,14 @@
       "matchup": "WASJAC",
       "stats": {
         "rec_yds": {
-          "line": 40.8,
+          "line": 42.8,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 12,
           "confidentRungs": 12
         },
         "any_tds": {
-          "line": 0.27,
+          "line": 0.26,
           "lineSource": "expected",
           "expected": null,
           "rungs": 2,
@@ -1327,7 +1478,250 @@
       "matchup": "KCLAC",
       "stats": {
         "rec_yds": {
-          "line": 56.5,
+          "line": 55.6,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 13,
+          "confidentRungs": 13
+        },
+        "any_tds": {
+          "line": 0.485,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Trevor Lawrence",
+      "game": "27JAN02:WASJAC",
+      "kickoff": "27JAN02",
+      "matchup": "WASJAC",
+      "stats": {
+        "rush_yds": {
+          "line": 11.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 7,
+          "confidentRungs": 7
+        },
+        "pass_yds": {
+          "line": 238.0,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
+        "pass_tds": {
+          "line": 1.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 5,
+          "confidentRungs": 5
+        },
+        "any_tds": {
+          "line": 0.15,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Van Jefferson",
+      "game": "27JAN02:WASJAC",
+      "kickoff": "27JAN02",
+      "matchup": "WASJAC",
+      "stats": {
+        "any_tds": {
+          "line": 0.08,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "WAS Commanders D/ST",
+      "game": "27JAN02:WASJAC",
+      "kickoff": "27JAN02",
+      "matchup": "WASJAC",
+      "stats": {
+        "any_tds": {
+          "line": 0.085,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Xavier Worthy",
+      "game": "27JAN02:KCLAC",
+      "kickoff": "27JAN02",
+      "matchup": "KCLAC",
+      "stats": {
+        "rec_yds": {
+          "line": 9.9,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 7,
+          "confidentRungs": 7
+        },
+        "any_tds": {
+          "line": 0.1,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "AJ Barner",
+      "game": "27JAN03:SEACAR",
+      "kickoff": "27JAN03",
+      "matchup": "SEACAR",
+      "stats": {
+        "rec_yds": {
+          "line": 21.6,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 10,
+          "confidentRungs": 10
+        },
+        "any_tds": {
+          "line": 0.39,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "ARI Cardinals D/ST",
+      "game": "27JAN03:LVARI",
+      "kickoff": "27JAN03",
+      "matchup": "LVARI",
+      "stats": {
+        "any_tds": {
+          "line": 0.09,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "ATL Falcons D/ST",
+      "game": "27JAN03:NOATL",
+      "kickoff": "27JAN03",
+      "matchup": "NOATL",
+      "stats": {
+        "any_tds": {
+          "line": 0.11,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Aaron Jones Sr.",
+      "game": "27JAN03:MINNYJ",
+      "kickoff": "27JAN03",
+      "matchup": "MINNYJ",
+      "stats": {
+        "rec_yds": {
+          "line": 16.0,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
+        "rush_yds": {
+          "line": 37.1,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 10,
+          "confidentRungs": 10
+        },
+        "any_tds": {
+          "line": 0.405,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Adam Trautman",
+      "game": "27JAN03:DENNE",
+      "kickoff": "27JAN03",
+      "matchup": "DENNE",
+      "stats": {
+        "any_tds": {
+          "line": 0.07,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Adonai Mitchell",
+      "game": "27JAN03:MINNYJ",
+      "kickoff": "27JAN03",
+      "matchup": "MINNYJ",
+      "stats": {
+        "rec_yds": {
+          "line": 18.2,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
+        "any_tds": {
+          "line": 0.155,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Alvin Kamara",
+      "game": "27JAN03:NOATL",
+      "kickoff": "27JAN03",
+      "matchup": "NOATL",
+      "stats": {
+        "any_tds": {
+          "line": 0.115,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Amon-Ra St. Brown",
+      "game": "27JAN03:DETCHI",
+      "kickoff": "27JAN03",
+      "matchup": "DETCHI",
+      "stats": {
+        "rec_yds": {
+          "line": 75.8,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 13,
@@ -1343,31 +1737,272 @@
       }
     },
     {
-      "name": "Trevor Lawrence",
-      "game": "27JAN02:WASJAC",
-      "kickoff": "27JAN02",
-      "matchup": "WASJAC",
+      "name": "Anthony Gould",
+      "game": "27JAN03:INDCLE",
+      "kickoff": "27JAN03",
+      "matchup": "INDCLE",
+      "stats": {
+        "rec_yds": {
+          "line": 28.8,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.135,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Anthony Richardson Sr.",
+      "game": "27JAN03:INDCLE",
+      "kickoff": "27JAN03",
+      "matchup": "INDCLE",
       "stats": {
         "rush_yds": {
-          "line": 11.9,
+          "line": 43.8,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
+        "pass_yds": {
+          "line": 175.3,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
+        "pass_tds": {
+          "line": 0.7,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        },
+        "any_tds": {
+          "line": 0.355,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Ashton Dulin",
+      "game": "27JAN03:INDCLE",
+      "kickoff": "27JAN03",
+      "matchup": "INDCLE",
+      "stats": {
+        "rec_yds": {
+          "line": 12.8,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 7,
+          "confidentRungs": 7
+        },
+        "any_tds": {
+          "line": 0.1,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Ashton Jeanty",
+      "game": "27JAN03:LVARI",
+      "kickoff": "27JAN03",
+      "matchup": "LVARI",
+      "stats": {
+        "rec_yds": {
+          "line": 34.4,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.92,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Audric Estime",
+      "game": "27JAN03:NOATL",
+      "kickoff": "27JAN03",
+      "matchup": "NOATL",
+      "stats": {
+        "rec_yds": {
+          "line": 9.7,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 7,
+          "confidentRungs": 7
+        },
+        "rush_yds": {
+          "line": 39.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 10,
+          "confidentRungs": 10
+        },
+        "any_tds": {
+          "line": 0.465,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "BUF Bills D/ST",
+      "game": "27JAN03:BUFMIA",
+      "kickoff": "27JAN03",
+      "matchup": "BUFMIA",
+      "stats": {
+        "any_tds": {
+          "line": 0.135,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Baker Mayfield",
+      "game": "27JAN03:LARTB",
+      "kickoff": "27JAN03",
+      "matchup": "LARTB",
+      "stats": {
+        "rush_yds": {
+          "line": 14.3,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 7,
           "confidentRungs": 7
         },
         "pass_yds": {
-          "line": 242.8,
+          "line": 192.9,
           "lineSource": "interpolated",
           "expected": null,
           "rungs": 9,
           "confidentRungs": 9
         },
         "pass_tds": {
-          "line": 1.6,
+          "line": 1.1,
           "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 4,
+          "confidentRungs": 4
+        },
+        "any_tds": {
+          "line": 0.09,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Bam Knight",
+      "game": "27JAN03:LVARI",
+      "kickoff": "27JAN03",
+      "matchup": "LVARI",
+      "stats": {
+        "any_tds": {
+          "line": 0.04,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Ben Yurosek",
+      "game": "27JAN03:MINNYJ",
+      "kickoff": "27JAN03",
+      "matchup": "MINNYJ",
+      "stats": {
+        "any_tds": {
+          "line": 0.06,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Blake Corum",
+      "game": "27JAN03:LARTB",
+      "kickoff": "27JAN03",
+      "matchup": "LARTB",
+      "stats": {
+        "rec_yds": {
+          "line": 8.7,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 7,
+          "confidentRungs": 7
+        },
+        "rush_yds": {
+          "line": 79.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 12,
+          "confidentRungs": 12
+        },
+        "any_tds": {
+          "line": 0.765,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Bo Nix",
+      "game": "27JAN03:DENNE",
+      "kickoff": "27JAN03",
+      "matchup": "DENNE",
+      "stats": {
+        "rush_yds": {
+          "line": 8.0,
+          "lineSource": "fitted",
           "expected": null,
           "rungs": 5,
           "confidentRungs": 5
+        },
+        "pass_yds": {
+          "line": 231.8,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
+        "pass_tds": {
+          "line": 1.1,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 4,
+          "confidentRungs": 4
         },
         "any_tds": {
           "line": 0.145,
@@ -1379,10 +2014,362 @@
       }
     },
     {
-      "name": "Van Jefferson",
-      "game": "27JAN02:WASJAC",
-      "kickoff": "27JAN02",
-      "matchup": "WASJAC",
+      "name": "Braelon Allen",
+      "game": "27JAN03:MINNYJ",
+      "kickoff": "27JAN03",
+      "matchup": "MINNYJ",
+      "stats": {
+        "rec_yds": {
+          "line": 7.1,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 5,
+          "confidentRungs": 5
+        },
+        "rush_yds": {
+          "line": 53.7,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.34,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Brandin Cooks",
+      "game": "27JAN03:PHISF",
+      "kickoff": "27JAN03",
+      "matchup": "PHISF",
+      "stats": {
+        "any_tds": {
+          "line": 0.045,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Breece Hall",
+      "game": "27JAN03:MINNYJ",
+      "kickoff": "27JAN03",
+      "matchup": "MINNYJ",
+      "stats": {
+        "rec_yds": {
+          "line": 14.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
+        "rush_yds": {
+          "line": 38.9,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
+        "any_tds": {
+          "line": 0.335,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Brevyn Spann-Ford",
+      "game": "27JAN03:NYGDAL",
+      "kickoff": "27JAN03",
+      "matchup": "NYGDAL",
+      "stats": {
+        "any_tds": {
+          "line": 0.32,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Brian Robinson",
+      "game": "27JAN03:NOATL",
+      "kickoff": "27JAN03",
+      "matchup": "NOATL",
+      "stats": {
+        "any_tds": {
+          "line": 0.2,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Brock Bowers",
+      "game": "27JAN03:LVARI",
+      "kickoff": "27JAN03",
+      "matchup": "LVARI",
+      "stats": {
+        "rec_yds": {
+          "line": 85.8,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 14,
+          "confidentRungs": 14
+        },
+        "any_tds": {
+          "line": 0.62,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Brock Purdy",
+      "game": "27JAN03:PHISF",
+      "kickoff": "27JAN03",
+      "matchup": "PHISF",
+      "stats": {
+        "rush_yds": {
+          "line": 14.2,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 7,
+          "confidentRungs": 7
+        },
+        "pass_yds": {
+          "line": 247.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
+        "pass_tds": {
+          "line": 1.7,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 5,
+          "confidentRungs": 5
+        },
+        "any_tds": {
+          "line": 0.18,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Bryce Young",
+      "game": "27JAN03:SEACAR",
+      "kickoff": "27JAN03",
+      "matchup": "SEACAR",
+      "stats": {
+        "rush_yds": {
+          "line": 4.8,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 6,
+          "confidentRungs": 6
+        },
+        "pass_yds": {
+          "line": 238.2,
+          "lineSource": "interpolated",
+          "expected": 229.7,
+          "rungs": 10,
+          "confidentRungs": 10
+        },
+        "pass_tds": {
+          "line": 1.4,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 4,
+          "confidentRungs": 4
+        },
+        "any_tds": {
+          "line": 0.07,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "CAR Panthers D/ST",
+      "game": "27JAN03:SEACAR",
+      "kickoff": "27JAN03",
+      "matchup": "SEACAR",
+      "stats": {
+        "any_tds": {
+          "line": 0.105,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "CHI Bears D/ST",
+      "game": "27JAN03:DETCHI",
+      "kickoff": "27JAN03",
+      "matchup": "DETCHI",
+      "stats": {
+        "any_tds": {
+          "line": 0.075,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "CJ Daniels",
+      "game": "27JAN03:LARTB",
+      "kickoff": "27JAN03",
+      "matchup": "LARTB",
+      "stats": {
+        "any_tds": {
+          "line": 0.085,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "CLE Browns D/ST",
+      "game": "27JAN03:INDCLE",
+      "kickoff": "27JAN03",
+      "matchup": "INDCLE",
+      "stats": {
+        "any_tds": {
+          "line": 0.14,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Cade Klubnik",
+      "game": "27JAN03:MINNYJ",
+      "kickoff": "27JAN03",
+      "matchup": "MINNYJ",
+      "stats": {
+        "any_tds": {
+          "line": 0.125,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Cade Otton",
+      "game": "27JAN03:LARTB",
+      "kickoff": "27JAN03",
+      "matchup": "LARTB",
+      "stats": {
+        "rec_yds": {
+          "line": 22.4,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
+        "any_tds": {
+          "line": 0.175,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Caleb Douglas",
+      "game": "27JAN03:BUFMIA",
+      "kickoff": "27JAN03",
+      "matchup": "BUFMIA",
+      "stats": {
+        "rec_yds": {
+          "line": 49.9,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 12,
+          "confidentRungs": 12
+        },
+        "any_tds": {
+          "line": 0.25,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Caleb Williams",
+      "game": "27JAN03:DETCHI",
+      "kickoff": "27JAN03",
+      "matchup": "DETCHI",
+      "stats": {
+        "rush_yds": {
+          "line": 19.1,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
+        "pass_yds": {
+          "line": 248.8,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
+        "pass_tds": {
+          "line": 1.8,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 5,
+          "confidentRungs": 5
+        },
+        "any_tds": {
+          "line": 0.275,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Calvin Ridley",
+      "game": "27JAN03:PITTEN",
+      "kickoff": "27JAN03",
+      "matchup": "PITTEN",
       "stats": {
         "any_tds": {
           "line": 0.095,
@@ -1394,10 +2381,2294 @@
       }
     },
     {
-      "name": "WAS Commanders D/ST",
-      "game": "27JAN02:WASJAC",
-      "kickoff": "27JAN02",
-      "matchup": "WASJAC",
+      "name": "Cam Skattebo",
+      "game": "27JAN03:NYGDAL",
+      "kickoff": "27JAN03",
+      "matchup": "NYGDAL",
+      "stats": {
+        "rec_yds": {
+          "line": 7.4,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 6,
+          "confidentRungs": 6
+        },
+        "rush_yds": {
+          "line": 48.4,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.495,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Cam Ward",
+      "game": "27JAN03:PITTEN",
+      "kickoff": "27JAN03",
+      "matchup": "PITTEN",
+      "stats": {
+        "rush_yds": {
+          "line": 14.1,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
+        "pass_yds": {
+          "line": 209.3,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 10,
+          "confidentRungs": 10
+        },
+        "pass_tds": {
+          "line": 1.0,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 4,
+          "confidentRungs": 4
+        },
+        "any_tds": {
+          "line": 0.17,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Carson Beck",
+      "game": "27JAN03:LVARI",
+      "kickoff": "27JAN03",
+      "matchup": "LVARI",
+      "stats": {
+        "pass_yds": {
+          "line": 210.6,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 10,
+          "confidentRungs": 10
+        },
+        "pass_tds": {
+          "line": 1.1,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 4,
+          "confidentRungs": 4
+        },
+        "any_tds": {
+          "line": 0.07,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Carter Runyon",
+      "game": "27JAN03:LVARI",
+      "kickoff": "27JAN03",
+      "matchup": "LVARI",
+      "stats": {
+        "any_tds": {
+          "line": 0.17,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Charlie Woerner",
+      "game": "27JAN03:NOATL",
+      "kickoff": "27JAN03",
+      "matchup": "NOATL",
+      "stats": {
+        "any_tds": {
+          "line": 0.07,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Chris Bell",
+      "game": "27JAN03:BUFMIA",
+      "kickoff": "27JAN03",
+      "matchup": "BUFMIA",
+      "stats": {
+        "rec_yds": {
+          "line": 26.4,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.17,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Chris Blair",
+      "game": "27JAN03:NOATL",
+      "kickoff": "27JAN03",
+      "matchup": "NOATL",
+      "stats": {
+        "any_tds": {
+          "line": 0.085,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Chris Godwin Jr.",
+      "game": "27JAN03:LARTB",
+      "kickoff": "27JAN03",
+      "matchup": "LARTB",
+      "stats": {
+        "rec_yds": {
+          "line": 17.4,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
+        "any_tds": {
+          "line": 0.14,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Chris Olave",
+      "game": "27JAN03:NOATL",
+      "kickoff": "27JAN03",
+      "matchup": "NOATL",
+      "stats": {
+        "rec_yds": {
+          "line": 70.9,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 13,
+          "confidentRungs": 13
+        },
+        "any_tds": {
+          "line": 0.455,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Christian McCaffrey",
+      "game": "27JAN03:PHISF",
+      "kickoff": "27JAN03",
+      "matchup": "PHISF",
+      "stats": {
+        "rec_yds": {
+          "line": 36.4,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 12,
+          "confidentRungs": 12
+        },
+        "rush_yds": {
+          "line": 63.3,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
+        "any_tds": {
+          "line": 0.99,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Chuba Hubbard",
+      "game": "27JAN03:SEACAR",
+      "kickoff": "27JAN03",
+      "matchup": "SEACAR",
+      "stats": {
+        "rec_yds": {
+          "line": 18.0,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
+        "rush_yds": {
+          "line": 70.0,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 13,
+          "confidentRungs": 13
+        },
+        "any_tds": {
+          "line": 0.78,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Colston Loveland",
+      "game": "27JAN03:DETCHI",
+      "kickoff": "27JAN03",
+      "matchup": "DETCHI",
+      "stats": {
+        "rec_yds": {
+          "line": 47.2,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 12,
+          "confidentRungs": 12
+        },
+        "any_tds": {
+          "line": 0.37,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Connor Heyward",
+      "game": "27JAN03:LVARI",
+      "kickoff": "27JAN03",
+      "matchup": "LVARI",
+      "stats": {
+        "any_tds": {
+          "line": 0.06,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Cooper Kupp",
+      "game": "27JAN03:SEACAR",
+      "kickoff": "27JAN03",
+      "matchup": "SEACAR",
+      "stats": {
+        "rec_yds": {
+          "line": 16.9,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
+        "any_tds": {
+          "line": 0.21,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Corey Kiner",
+      "game": "27JAN03:DENNE",
+      "kickoff": "27JAN03",
+      "matchup": "DENNE",
+      "stats": {
+        "any_tds": {
+          "line": 0.175,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Courtland Sutton",
+      "game": "27JAN03:DENNE",
+      "kickoff": "27JAN03",
+      "matchup": "DENNE",
+      "stats": {
+        "rec_yds": {
+          "line": 9.9,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 7,
+          "confidentRungs": 7
+        },
+        "any_tds": {
+          "line": 0.15,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "D'Andre Swift",
+      "game": "27JAN03:DETCHI",
+      "kickoff": "27JAN03",
+      "matchup": "DETCHI",
+      "stats": {
+        "rec_yds": {
+          "line": 21.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
+        "rush_yds": {
+          "line": 69.1,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 12,
+          "confidentRungs": 12
+        },
+        "any_tds": {
+          "line": 0.805,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "DAL Cowboys D/ST",
+      "game": "27JAN03:NYGDAL",
+      "kickoff": "27JAN03",
+      "matchup": "NYGDAL",
+      "stats": {
+        "any_tds": {
+          "line": 0.105,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "DEN Broncos D/ST",
+      "game": "27JAN03:DENNE",
+      "kickoff": "27JAN03",
+      "matchup": "DENNE",
+      "stats": {
+        "any_tds": {
+          "line": 0.115,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "DET Lions D/ST",
+      "game": "27JAN03:DETCHI",
+      "kickoff": "27JAN03",
+      "matchup": "DETCHI",
+      "stats": {
+        "any_tds": {
+          "line": 0.1,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "DK Metcalf",
+      "game": "27JAN03:PITTEN",
+      "kickoff": "27JAN03",
+      "matchup": "PITTEN",
+      "stats": {
+        "rec_yds": {
+          "line": 47.3,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 12,
+          "confidentRungs": 12
+        },
+        "any_tds": {
+          "line": 0.275,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Dak Prescott",
+      "game": "27JAN03:NYGDAL",
+      "kickoff": "27JAN03",
+      "matchup": "NYGDAL",
+      "stats": {
+        "rush_yds": {
+          "line": 9.1,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 6,
+          "confidentRungs": 6
+        },
+        "pass_yds": {
+          "line": 256.1,
+          "lineSource": "interpolated",
+          "expected": 245.9,
+          "rungs": 10,
+          "confidentRungs": 10
+        },
+        "pass_tds": {
+          "line": 2.0,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 5,
+          "confidentRungs": 5
+        },
+        "any_tds": {
+          "line": 0.25,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Dallas Goedert",
+      "game": "27JAN03:PHISF",
+      "kickoff": "27JAN03",
+      "matchup": "PHISF",
+      "stats": {
+        "rec_yds": {
+          "line": 25.6,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 10,
+          "confidentRungs": 10
+        },
+        "any_tds": {
+          "line": 0.135,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Daniel Bellinger",
+      "game": "27JAN03:PITTEN",
+      "kickoff": "27JAN03",
+      "matchup": "PITTEN",
+      "stats": {
+        "any_tds": {
+          "line": 0.055,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Dareke Young",
+      "game": "27JAN03:LVARI",
+      "kickoff": "27JAN03",
+      "matchup": "LVARI",
+      "stats": {
+        "any_tds": {
+          "line": 0.04,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Darnell Washington",
+      "game": "27JAN03:PITTEN",
+      "kickoff": "27JAN03",
+      "matchup": "PITTEN",
+      "stats": {
+        "any_tds": {
+          "line": 0.195,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Dawson Knox",
+      "game": "27JAN03:BUFMIA",
+      "kickoff": "27JAN03",
+      "matchup": "BUFMIA",
+      "stats": {
+        "rec_yds": {
+          "line": 10.2,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 7,
+          "confidentRungs": 7
+        },
+        "any_tds": {
+          "line": 0.14,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "DeMario Douglas",
+      "game": "27JAN03:DENNE",
+      "kickoff": "27JAN03",
+      "matchup": "DENNE",
+      "stats": {
+        "rec_yds": {
+          "line": 19.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
+        "any_tds": {
+          "line": 0.12,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "DeVonta Smith",
+      "game": "27JAN03:PHISF",
+      "kickoff": "27JAN03",
+      "matchup": "PHISF",
+      "stats": {
+        "rec_yds": {
+          "line": 49.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 13,
+          "confidentRungs": 13
+        },
+        "any_tds": {
+          "line": 0.215,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Demarcus Robinson",
+      "game": "27JAN03:PHISF",
+      "kickoff": "27JAN03",
+      "matchup": "PHISF",
+      "stats": {
+        "any_tds": {
+          "line": 0.275,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Denzel Boston",
+      "game": "27JAN03:INDCLE",
+      "kickoff": "27JAN03",
+      "matchup": "INDCLE",
+      "stats": {
+        "rec_yds": {
+          "line": 39.1,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 13,
+          "confidentRungs": 13
+        },
+        "any_tds": {
+          "line": 0.35,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Devaughn Vele",
+      "game": "27JAN03:NOATL",
+      "kickoff": "27JAN03",
+      "matchup": "NOATL",
+      "stats": {
+        "rec_yds": {
+          "line": 24.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 10,
+          "confidentRungs": 10
+        },
+        "any_tds": {
+          "line": 0.19,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Devin Singletary",
+      "game": "27JAN03:NYGDAL",
+      "kickoff": "27JAN03",
+      "matchup": "NYGDAL",
+      "stats": {
+        "any_tds": {
+          "line": 0.07,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Dont'e Thornton Jr.",
+      "game": "27JAN03:LVARI",
+      "kickoff": "27JAN03",
+      "matchup": "LVARI",
+      "stats": {
+        "any_tds": {
+          "line": 0.145,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Drew Allar",
+      "game": "27JAN03:PITTEN",
+      "kickoff": "27JAN03",
+      "matchup": "PITTEN",
+      "stats": {
+        "rush_yds": {
+          "line": 13.0,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
+        "pass_yds": {
+          "line": 191.7,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
+        "pass_tds": {
+          "line": 1.0,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 4,
+          "confidentRungs": 4
+        },
+        "any_tds": {
+          "line": 0.175,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Dylan Sampson",
+      "game": "27JAN03:INDCLE",
+      "kickoff": "27JAN03",
+      "matchup": "INDCLE",
+      "stats": {
+        "rec_yds": {
+          "line": 19.7,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
+        "rush_yds": {
+          "line": 30.2,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.395,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Eli Raridon",
+      "game": "27JAN03:DENNE",
+      "kickoff": "27JAN03",
+      "matchup": "DENNE",
+      "stats": {
+        "rec_yds": {
+          "line": 19.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 10,
+          "confidentRungs": 10
+        },
+        "any_tds": {
+          "line": 0.155,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Eli Stowers",
+      "game": "27JAN03:PHISF",
+      "kickoff": "27JAN03",
+      "matchup": "PHISF",
+      "stats": {
+        "any_tds": {
+          "line": 0.06,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Elic Ayomanor",
+      "game": "27JAN03:PITTEN",
+      "kickoff": "27JAN03",
+      "matchup": "PITTEN",
+      "stats": {
+        "any_tds": {
+          "line": 0.185,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Elijah Higgins",
+      "game": "27JAN03:LVARI",
+      "kickoff": "27JAN03",
+      "matchup": "LVARI",
+      "stats": {
+        "any_tds": {
+          "line": 0.05,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Elijah Moore",
+      "game": "27JAN03:PHISF",
+      "kickoff": "27JAN03",
+      "matchup": "PHISF",
+      "stats": {
+        "any_tds": {
+          "line": 0.04,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Emanuel Wilson",
+      "game": "27JAN03:SEACAR",
+      "kickoff": "27JAN03",
+      "matchup": "SEACAR",
+      "stats": {
+        "any_tds": {
+          "line": 0.325,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Emeka Egbuka",
+      "game": "27JAN03:LARTB",
+      "kickoff": "27JAN03",
+      "matchup": "LARTB",
+      "stats": {
+        "rec_yds": {
+          "line": 33.9,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 12,
+          "confidentRungs": 12
+        },
+        "any_tds": {
+          "line": 0.285,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Evan Engram",
+      "game": "27JAN03:DENNE",
+      "kickoff": "27JAN03",
+      "matchup": "DENNE",
+      "stats": {
+        "rec_yds": {
+          "line": 14.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
+        "any_tds": {
+          "line": 0.125,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Fernando Mendoza",
+      "game": "27JAN03:LVARI",
+      "kickoff": "27JAN03",
+      "matchup": "LVARI",
+      "stats": {
+        "rush_yds": {
+          "line": 17.3,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
+        "pass_yds": {
+          "line": 239.7,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 10,
+          "confidentRungs": 10
+        },
+        "pass_tds": {
+          "line": 1.6,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 5,
+          "confidentRungs": 5
+        },
+        "any_tds": {
+          "line": 0.25,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Garrett Wilson",
+      "game": "27JAN03:MINNYJ",
+      "kickoff": "27JAN03",
+      "matchup": "MINNYJ",
+      "stats": {
+        "rec_yds": {
+          "line": 51.8,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 12,
+          "confidentRungs": 12
+        },
+        "any_tds": {
+          "line": 0.245,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "George Kittle",
+      "game": "27JAN03:PHISF",
+      "kickoff": "27JAN03",
+      "matchup": "PHISF",
+      "stats": {
+        "rec_yds": {
+          "line": 55.8,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 14,
+          "confidentRungs": 14
+        },
+        "any_tds": {
+          "line": 0.48,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "George Pickens",
+      "game": "27JAN03:NYGDAL",
+      "kickoff": "27JAN03",
+      "matchup": "NYGDAL",
+      "stats": {
+        "any_tds": {
+          "line": 0.73,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Germie Bernard",
+      "game": "27JAN03:PITTEN",
+      "kickoff": "27JAN03",
+      "matchup": "PITTEN",
+      "stats": {
+        "rec_yds": {
+          "line": 33.8,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.18,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Greg Dulcich",
+      "game": "27JAN03:BUFMIA",
+      "kickoff": "27JAN03",
+      "matchup": "BUFMIA",
+      "stats": {
+        "rec_yds": {
+          "line": 24.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 10,
+          "confidentRungs": 10
+        },
+        "any_tds": {
+          "line": 0.165,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Gunnar Helm",
+      "game": "27JAN03:PITTEN",
+      "kickoff": "27JAN03",
+      "matchup": "PITTEN",
+      "stats": {
+        "any_tds": {
+          "line": 0.165,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Harold Fannin Jr.",
+      "game": "27JAN03:INDCLE",
+      "kickoff": "27JAN03",
+      "matchup": "INDCLE",
+      "stats": {
+        "rec_yds": {
+          "line": 49.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 12,
+          "confidentRungs": 12
+        },
+        "any_tds": {
+          "line": 0.36,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Harrison Wallace III",
+      "game": "27JAN03:LVARI",
+      "kickoff": "27JAN03",
+      "matchup": "LVARI",
+      "stats": {
+        "rec_yds": {
+          "line": 49.0,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 12,
+          "confidentRungs": 12
+        },
+        "any_tds": {
+          "line": 0.235,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Hunter Henry",
+      "game": "27JAN03:DENNE",
+      "kickoff": "27JAN03",
+      "matchup": "DENNE",
+      "stats": {
+        "rec_yds": {
+          "line": 31.3,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.195,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Hunter Luepke",
+      "game": "27JAN03:NYGDAL",
+      "kickoff": "27JAN03",
+      "matchup": "NYGDAL",
+      "stats": {
+        "any_tds": {
+          "line": 0.04,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "IND Colts D/ST",
+      "game": "27JAN03:INDCLE",
+      "kickoff": "27JAN03",
+      "matchup": "INDCLE",
+      "stats": {
+        "any_tds": {
+          "line": 0.075,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Isaac TeSlaa",
+      "game": "27JAN03:DETCHI",
+      "kickoff": "27JAN03",
+      "matchup": "DETCHI",
+      "stats": {
+        "rec_yds": {
+          "line": 9.7,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
+        "any_tds": {
+          "line": 0.135,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Isaiah Likely",
+      "game": "27JAN03:NYGDAL",
+      "kickoff": "27JAN03",
+      "matchup": "NYGDAL",
+      "stats": {
+        "rec_yds": {
+          "line": 56.2,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 13,
+          "confidentRungs": 13
+        },
+        "any_tds": {
+          "line": 0.525,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Ja'Tavion Sanders",
+      "game": "27JAN03:SEACAR",
+      "kickoff": "27JAN03",
+      "matchup": "SEACAR",
+      "stats": {
+        "any_tds": {
+          "line": 0.04,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Jack Bech",
+      "game": "27JAN03:LVARI",
+      "kickoff": "27JAN03",
+      "matchup": "LVARI",
+      "stats": {
+        "any_tds": {
+          "line": 0.17,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Jackson Hawes",
+      "game": "27JAN03:BUFMIA",
+      "kickoff": "27JAN03",
+      "matchup": "BUFMIA",
+      "stats": {
+        "any_tds": {
+          "line": 0.065,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Jahan Dotson",
+      "game": "27JAN03:NOATL",
+      "kickoff": "27JAN03",
+      "matchup": "NOATL",
+      "stats": {
+        "any_tds": {
+          "line": 0.2,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Jalen Coker",
+      "game": "27JAN03:SEACAR",
+      "kickoff": "27JAN03",
+      "matchup": "SEACAR",
+      "stats": {
+        "rec_yds": {
+          "line": 42.8,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 12,
+          "confidentRungs": 12
+        },
+        "any_tds": {
+          "line": 0.275,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Jalen McMillan",
+      "game": "27JAN03:LARTB",
+      "kickoff": "27JAN03",
+      "matchup": "LARTB",
+      "stats": {
+        "rec_yds": {
+          "line": 11.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
+        "any_tds": {
+          "line": 0.105,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Jalen Nailor",
+      "game": "27JAN03:LVARI",
+      "kickoff": "27JAN03",
+      "matchup": "LVARI",
+      "stats": {
+        "any_tds": {
+          "line": 0.15,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Jalin Hyatt",
+      "game": "27JAN03:NYGDAL",
+      "kickoff": "27JAN03",
+      "matchup": "NYGDAL",
+      "stats": {
+        "any_tds": {
+          "line": 0.115,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Jameis Winston",
+      "game": "27JAN03:NYGDAL",
+      "kickoff": "27JAN03",
+      "matchup": "NYGDAL",
+      "stats": {
+        "rush_yds": {
+          "line": 7.7,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 7,
+          "confidentRungs": 7
+        },
+        "pass_yds": {
+          "line": 230.8,
+          "lineSource": "interpolated",
+          "expected": 222.4,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
+        "pass_tds": {
+          "line": 1.6,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 4,
+          "confidentRungs": 4
+        },
+        "any_tds": {
+          "line": 0.345,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "James Cook III",
+      "game": "27JAN03:BUFMIA",
+      "kickoff": "27JAN03",
+      "matchup": "BUFMIA",
+      "stats": {
+        "rec_yds": {
+          "line": 11.8,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 7,
+          "confidentRungs": 7
+        },
+        "rush_yds": {
+          "line": 90.0,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 12,
+          "confidentRungs": 12
+        },
+        "any_tds": {
+          "line": 1.02,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "James Mitchell",
+      "game": "27JAN03:NYGDAL",
+      "kickoff": "27JAN03",
+      "matchup": "NYGDAL",
+      "stats": {
+        "any_tds": {
+          "line": 0.085,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Jameson Williams",
+      "game": "27JAN03:DETCHI",
+      "kickoff": "27JAN03",
+      "matchup": "DETCHI",
+      "stats": {
+        "rec_yds": {
+          "line": 63.4,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 16,
+          "confidentRungs": 16
+        },
+        "any_tds": {
+          "line": 0.34,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Jared Goff",
+      "game": "27JAN03:DETCHI",
+      "kickoff": "27JAN03",
+      "matchup": "DETCHI",
+      "stats": {
+        "rush_yds": {
+          "line": 3.7,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 4,
+          "confidentRungs": 4
+        },
+        "pass_yds": {
+          "line": 245.0,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
+        "pass_tds": {
+          "line": 1.4,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 4,
+          "confidentRungs": 4
+        },
+        "any_tds": {
+          "line": 0.065,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Javonte Williams",
+      "game": "27JAN03:NYGDAL",
+      "kickoff": "27JAN03",
+      "matchup": "NYGDAL",
+      "stats": {
+        "rec_yds": {
+          "line": 9.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 7,
+          "confidentRungs": 7
+        },
+        "rush_yds": {
+          "line": 57.8,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.92,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Jaxon Smith-Njigba",
+      "game": "27JAN03:SEACAR",
+      "kickoff": "27JAN03",
+      "matchup": "SEACAR",
+      "stats": {
+        "rec_yds": {
+          "line": 106.2,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 15,
+          "confidentRungs": 15
+        },
+        "any_tds": {
+          "line": 0.745,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Jaylen Waddle",
+      "game": "27JAN03:DENNE",
+      "kickoff": "27JAN03",
+      "matchup": "DENNE",
+      "stats": {
+        "rec_yds": {
+          "line": 39.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.2,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Jaylen Warren",
+      "game": "27JAN03:PITTEN",
+      "kickoff": "27JAN03",
+      "matchup": "PITTEN",
+      "stats": {
+        "rec_yds": {
+          "line": 13.6,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
+        "rush_yds": {
+          "line": 56.6,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 10,
+          "confidentRungs": 10
+        },
+        "any_tds": {
+          "line": 0.53,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Jaylen Wright",
+      "game": "27JAN03:BUFMIA",
+      "kickoff": "27JAN03",
+      "matchup": "BUFMIA",
+      "stats": {
+        "any_tds": {
+          "line": 0.055,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Jeremiyah Love",
+      "game": "27JAN03:LVARI",
+      "kickoff": "27JAN03",
+      "matchup": "LVARI",
+      "stats": {
+        "rec_yds": {
+          "line": 10.8,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 6,
+          "confidentRungs": 6
+        },
+        "rush_yds": {
+          "line": 55.0,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.455,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Jerry Jeudy",
+      "game": "27JAN03:INDCLE",
+      "kickoff": "27JAN03",
+      "matchup": "INDCLE",
+      "stats": {
+        "rec_yds": {
+          "line": 14.1,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
+        "any_tds": {
+          "line": 0.145,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "John Metchie III",
+      "game": "27JAN03:SEACAR",
+      "kickoff": "27JAN03",
+      "matchup": "SEACAR",
+      "stats": {
+        "any_tds": {
+          "line": 0.08,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Jonah Coleman",
+      "game": "27JAN03:DENNE",
+      "kickoff": "27JAN03",
+      "matchup": "DENNE",
+      "stats": {
+        "rec_yds": {
+          "line": 10.6,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 7,
+          "confidentRungs": 7
+        },
+        "rush_yds": {
+          "line": 46.7,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 10,
+          "confidentRungs": 10
+        },
+        "any_tds": {
+          "line": 0.52,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Jonathan Taylor",
+      "game": "27JAN03:INDCLE",
+      "kickoff": "27JAN03",
+      "matchup": "INDCLE",
+      "stats": {
+        "rec_yds": {
+          "line": 17.8,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
+        "rush_yds": {
+          "line": 53.1,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 10,
+          "confidentRungs": 10
+        },
+        "any_tds": {
+          "line": 0.64,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Jonathon Brooks",
+      "game": "27JAN03:SEACAR",
+      "kickoff": "27JAN03",
+      "matchup": "SEACAR",
+      "stats": {
+        "rush_yds": {
+          "line": 12.1,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 7,
+          "confidentRungs": 7
+        },
+        "any_tds": {
+          "line": 0.125,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Jordan Addison",
+      "game": "27JAN03:MINNYJ",
+      "kickoff": "27JAN03",
+      "matchup": "MINNYJ",
+      "stats": {
+        "rec_yds": {
+          "line": 40.7,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 12,
+          "confidentRungs": 12
+        },
+        "any_tds": {
+          "line": 0.26,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Jordan Mason",
+      "game": "27JAN03:MINNYJ",
+      "kickoff": "27JAN03",
+      "matchup": "MINNYJ",
+      "stats": {
+        "rush_yds": {
+          "line": 44.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.36,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Jordan Watkins",
+      "game": "27JAN03:PHISF",
+      "kickoff": "27JAN03",
+      "matchup": "PHISF",
+      "stats": {
+        "any_tds": {
+          "line": 0.135,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Jordyn Tyson",
+      "game": "27JAN03:NOATL",
+      "kickoff": "27JAN03",
+      "matchup": "NOATL",
+      "stats": {
+        "rec_yds": {
+          "line": 40.3,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 12,
+          "confidentRungs": 12
+        },
+        "any_tds": {
+          "line": 0.29,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Josh Allen",
+      "game": "27JAN03:BUFMIA",
+      "kickoff": "27JAN03",
+      "matchup": "BUFMIA",
+      "stats": {
+        "rush_yds": {
+          "line": 21.6,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 10,
+          "confidentRungs": 10
+        },
+        "pass_tds": {
+          "line": 1.7,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 5,
+          "confidentRungs": 5
+        },
+        "any_tds": {
+          "line": 0.715,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Josh Williams",
+      "game": "27JAN03:LARTB",
+      "kickoff": "27JAN03",
+      "matchup": "LARTB",
+      "stats": {
+        "rec_yds": {
+          "line": 12.3,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 7,
+          "confidentRungs": 7
+        },
+        "rush_yds": {
+          "line": 9.8,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 6,
+          "confidentRungs": 6
+        },
+        "any_tds": {
+          "line": 0.085,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Justin Jefferson",
+      "game": "27JAN03:MINNYJ",
+      "kickoff": "27JAN03",
+      "matchup": "MINNYJ",
+      "stats": {
+        "rec_yds": {
+          "line": 81.3,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 14,
+          "confidentRungs": 14
+        },
+        "any_tds": {
+          "line": 0.54,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Juwan Johnson",
+      "game": "27JAN03:NOATL",
+      "kickoff": "27JAN03",
+      "matchup": "NOATL",
+      "stats": {
+        "rec_yds": {
+          "line": 28.8,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.235,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "KC Concepcion Jr.",
+      "game": "27JAN03:INDCLE",
+      "kickoff": "27JAN03",
+      "matchup": "INDCLE",
+      "stats": {
+        "rec_yds": {
+          "line": 38.7,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.24,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "KaVontae Turpin",
+      "game": "27JAN03:NYGDAL",
+      "kickoff": "27JAN03",
+      "matchup": "NYGDAL",
+      "stats": {
+        "any_tds": {
+          "line": 0.24,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Kaelon Black",
+      "game": "27JAN03:PHISF",
+      "kickoff": "27JAN03",
+      "matchup": "PHISF",
+      "stats": {
+        "rush_yds": {
+          "line": 33.2,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
+        "any_tds": {
+          "line": 0.27,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Kalif Raymond",
+      "game": "27JAN03:DETCHI",
+      "kickoff": "27JAN03",
+      "matchup": "DETCHI",
+      "stats": {
+        "rec_yds": {
+          "line": 25.2,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.235,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Kaytron Allen",
+      "game": "27JAN03:BUFMIA",
+      "kickoff": "27JAN03",
+      "matchup": "BUFMIA",
+      "stats": {
+        "any_tds": {
+          "line": 0.13,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Keenan Allen",
+      "game": "27JAN03:PHISF",
+      "kickoff": "27JAN03",
+      "matchup": "PHISF",
+      "stats": {
+        "any_tds": {
+          "line": 0.3,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Kenyon Sadiq",
+      "game": "27JAN03:MINNYJ",
+      "kickoff": "27JAN03",
+      "matchup": "MINNYJ",
+      "stats": {
+        "rec_yds": {
+          "line": 19.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
+        "any_tds": {
+          "line": 0.115,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Keon Coleman",
+      "game": "27JAN03:BUFMIA",
+      "kickoff": "27JAN03",
+      "matchup": "BUFMIA",
+      "stats": {
+        "rec_yds": {
+          "line": 27.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.2,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Kevin Coleman Jr.",
+      "game": "27JAN03:BUFMIA",
+      "kickoff": "27JAN03",
+      "matchup": "BUFMIA",
+      "stats": {
+        "rec_yds": {
+          "line": 11.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
+        "any_tds": {
+          "line": 0.125,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Khalil Shakir",
+      "game": "27JAN03:BUFMIA",
+      "kickoff": "27JAN03",
+      "matchup": "BUFMIA",
+      "stats": {
+        "rec_yds": {
+          "line": 55.1,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 13,
+          "confidentRungs": 13
+        },
+        "any_tds": {
+          "line": 0.365,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Kirk Cousins",
+      "game": "27JAN03:MINNYJ",
+      "kickoff": "27JAN03",
+      "matchup": "MINNYJ",
+      "stats": {
+        "pass_yds": {
+          "line": 231.0,
+          "lineSource": "interpolated",
+          "expected": 224.3,
+          "rungs": 10,
+          "confidentRungs": 10
+        },
+        "pass_tds": {
+          "line": 1.2,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 4,
+          "confidentRungs": 4
+        },
+        "any_tds": {
+          "line": 0.075,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Konata Mumpfield",
+      "game": "27JAN03:LARTB",
+      "kickoff": "27JAN03",
+      "matchup": "LARTB",
+      "stats": {
+        "rec_yds": {
+          "line": 52.1,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 13,
+          "confidentRungs": 13
+        },
+        "any_tds": {
+          "line": 0.315,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Kyle Juszczyk",
+      "game": "27JAN03:PHISF",
+      "kickoff": "27JAN03",
+      "matchup": "PHISF",
+      "stats": {
+        "any_tds": {
+          "line": 0.12,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Kyle McCord",
+      "game": "27JAN03:BUFMIA",
+      "kickoff": "27JAN03",
+      "matchup": "BUFMIA",
+      "stats": {
+        "rush_yds": {
+          "line": 9.5,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 5,
+          "confidentRungs": 5
+        },
+        "pass_tds": {
+          "line": 0.7,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Kyle Pitts Sr.",
+      "game": "27JAN03:NOATL",
+      "kickoff": "27JAN03",
+      "matchup": "NOATL",
+      "stats": {
+        "rec_yds": {
+          "line": 30.8,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 12,
+          "confidentRungs": 12
+        },
+        "any_tds": {
+          "line": 0.305,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Kyren Williams",
+      "game": "27JAN03:LARTB",
+      "kickoff": "27JAN03",
+      "matchup": "LARTB",
+      "stats": {
+        "rec_yds": {
+          "line": 21.8,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 10,
+          "confidentRungs": 10
+        },
+        "rush_yds": {
+          "line": 19.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
+        "any_tds": {
+          "line": 0.395,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "LA Rams D/ST",
+      "game": "27JAN03:LARTB",
+      "kickoff": "27JAN03",
+      "matchup": "LARTB",
+      "stats": {
+        "any_tds": {
+          "line": 0.095,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "LV Raiders D/ST",
+      "game": "27JAN03:LVARI",
+      "kickoff": "27JAN03",
+      "matchup": "LVARI",
       "stats": {
         "any_tds": {
           "line": 0.09,
@@ -1409,20 +4680,1677 @@
       }
     },
     {
-      "name": "Xavier Worthy",
-      "game": "27JAN02:KCLAC",
-      "kickoff": "27JAN02",
-      "matchup": "KCLAC",
+      "name": "Laquon Treadwell",
+      "game": "27JAN03:INDCLE",
+      "kickoff": "27JAN03",
+      "matchup": "INDCLE",
       "stats": {
         "rec_yds": {
-          "line": 10.0,
+          "line": 20.7,
           "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 10,
+          "confidentRungs": 10
+        },
+        "any_tds": {
+          "line": 0.145,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Luther Burden III",
+      "game": "27JAN03:DETCHI",
+      "kickoff": "27JAN03",
+      "matchup": "DETCHI",
+      "stats": {
+        "rec_yds": {
+          "line": 49.0,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 13,
+          "confidentRungs": 13
+        },
+        "any_tds": {
+          "line": 0.425,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "MIA Dolphins D/ST",
+      "game": "27JAN03:BUFMIA",
+      "kickoff": "27JAN03",
+      "matchup": "BUFMIA",
+      "stats": {
+        "any_tds": {
+          "line": 0.09,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "MIN Vikings D/ST",
+      "game": "27JAN03:MINNYJ",
+      "kickoff": "27JAN03",
+      "matchup": "MINNYJ",
+      "stats": {
+        "any_tds": {
+          "line": 0.1,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Mack Hollins",
+      "game": "27JAN03:DENNE",
+      "kickoff": "27JAN03",
+      "matchup": "DENNE",
+      "stats": {
+        "rec_yds": {
+          "line": 29.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.2,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Makai Lemon",
+      "game": "27JAN03:PHISF",
+      "kickoff": "27JAN03",
+      "matchup": "PHISF",
+      "stats": {
+        "rec_yds": {
+          "line": 28.6,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.125,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Malachi Fields",
+      "game": "27JAN03:NYGDAL",
+      "kickoff": "27JAN03",
+      "matchup": "NYGDAL",
+      "stats": {
+        "any_tds": {
+          "line": 0.2,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Malik Nabers",
+      "game": "27JAN03:NYGDAL",
+      "kickoff": "27JAN03",
+      "matchup": "NYGDAL",
+      "stats": {
+        "rec_yds": {
+          "line": 76.9,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 15,
+          "confidentRungs": 15
+        },
+        "any_tds": {
+          "line": 0.53,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Marvin Mims Jr.",
+      "game": "27JAN03:DENNE",
+      "kickoff": "27JAN03",
+      "matchup": "DENNE",
+      "stats": {
+        "any_tds": {
+          "line": 0.07,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Mason Taylor",
+      "game": "27JAN03:MINNYJ",
+      "kickoff": "27JAN03",
+      "matchup": "MINNYJ",
+      "stats": {
+        "rec_yds": {
+          "line": 15.6,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
+        "any_tds": {
+          "line": 0.135,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Matthew Stafford",
+      "game": "27JAN03:LARTB",
+      "kickoff": "27JAN03",
+      "matchup": "LARTB",
+      "stats": {
+        "pass_yds": {
+          "line": 217.6,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
+        "pass_tds": {
+          "line": 1.2,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 4,
+          "confidentRungs": 4
+        },
+        "any_tds": {
+          "line": 0.045,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Max Hurleman",
+      "game": "27JAN03:PITTEN",
+      "kickoff": "27JAN03",
+      "matchup": "PITTEN",
+      "stats": {
+        "any_tds": {
+          "line": 0.075,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Max Klare",
+      "game": "27JAN03:LARTB",
+      "kickoff": "27JAN03",
+      "matchup": "LARTB",
+      "stats": {
+        "any_tds": {
+          "line": 0.105,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Michael Pittman Jr.",
+      "game": "27JAN03:PITTEN",
+      "kickoff": "27JAN03",
+      "matchup": "PITTEN",
+      "stats": {
+        "rec_yds": {
+          "line": 8.0,
+          "lineSource": "fitted",
           "expected": null,
           "rungs": 7,
           "confidentRungs": 7
         },
         "any_tds": {
+          "line": 0.075,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Mitchell Evans",
+      "game": "27JAN03:SEACAR",
+      "kickoff": "27JAN03",
+      "matchup": "SEACAR",
+      "stats": {
+        "any_tds": {
+          "line": 0.12,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Myles Price",
+      "game": "27JAN03:MINNYJ",
+      "kickoff": "27JAN03",
+      "matchup": "MINNYJ",
+      "stats": {
+        "any_tds": {
+          "line": 0.08,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "NE Patriots D/ST",
+      "game": "27JAN03:DENNE",
+      "kickoff": "27JAN03",
+      "matchup": "DENNE",
+      "stats": {
+        "any_tds": {
+          "line": 0.11,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "NO Saints D/ST",
+      "game": "27JAN03:NOATL",
+      "kickoff": "27JAN03",
+      "matchup": "NOATL",
+      "stats": {
+        "any_tds": {
+          "line": 0.13,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "NY Giants D/ST",
+      "game": "27JAN03:NYGDAL",
+      "kickoff": "27JAN03",
+      "matchup": "NYGDAL",
+      "stats": {
+        "any_tds": {
           "line": 0.09,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "NY Jets D/ST",
+      "game": "27JAN03:MINNYJ",
+      "kickoff": "27JAN03",
+      "matchup": "MINNYJ",
+      "stats": {
+        "any_tds": {
+          "line": 0.095,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Noah Fant",
+      "game": "27JAN03:NOATL",
+      "kickoff": "27JAN03",
+      "matchup": "NOATL",
+      "stats": {
+        "rec_yds": {
+          "line": 9.9,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 7,
+          "confidentRungs": 7
+        },
+        "any_tds": {
+          "line": 0.11,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Olamide Zaccheaus",
+      "game": "27JAN03:NOATL",
+      "kickoff": "27JAN03",
+      "matchup": "NOATL",
+      "stats": {
+        "any_tds": {
+          "line": 0.045,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Ollie Gordon II",
+      "game": "27JAN03:BUFMIA",
+      "kickoff": "27JAN03",
+      "matchup": "BUFMIA",
+      "stats": {
+        "rec_yds": {
+          "line": 13.8,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
+        "rush_yds": {
+          "line": 45.6,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 10,
+          "confidentRungs": 10
+        },
+        "any_tds": {
+          "line": 0.315,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Omar Cooper Jr.",
+      "game": "27JAN03:MINNYJ",
+      "kickoff": "27JAN03",
+      "matchup": "MINNYJ",
+      "stats": {
+        "rec_yds": {
+          "line": 24.2,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 10,
+          "confidentRungs": 10
+        },
+        "any_tds": {
+          "line": 0.125,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "PHI Eagles D/ST",
+      "game": "27JAN03:PHISF",
+      "kickoff": "27JAN03",
+      "matchup": "PHISF",
+      "stats": {
+        "any_tds": {
+          "line": 0.095,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "PIT Steelers D/ST",
+      "game": "27JAN03:PITTEN",
+      "kickoff": "27JAN03",
+      "matchup": "PITTEN",
+      "stats": {
+        "any_tds": {
+          "line": 0.12,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Pat Bryant",
+      "game": "27JAN03:DENNE",
+      "kickoff": "27JAN03",
+      "matchup": "DENNE",
+      "stats": {
+        "rec_yds": {
+          "line": 61.7,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 12,
+          "confidentRungs": 12
+        },
+        "any_tds": {
+          "line": 0.305,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Quinshon Judkins",
+      "game": "27JAN03:INDCLE",
+      "kickoff": "27JAN03",
+      "matchup": "INDCLE",
+      "stats": {
+        "rec_yds": {
+          "line": 7.8,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 6,
+          "confidentRungs": 6
+        },
+        "rush_yds": {
+          "line": 50.1,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 10,
+          "confidentRungs": 10
+        },
+        "any_tds": {
+          "line": 0.425,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "RJ Harvey",
+      "game": "27JAN03:DENNE",
+      "kickoff": "27JAN03",
+      "matchup": "DENNE",
+      "stats": {
+        "rec_yds": {
+          "line": 33.9,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 10,
+          "confidentRungs": 10
+        },
+        "rush_yds": {
+          "line": 19.1,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
+        "any_tds": {
+          "line": 0.305,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Raheim Sanders",
+      "game": "27JAN03:INDCLE",
+      "kickoff": "27JAN03",
+      "matchup": "INDCLE",
+      "stats": {
+        "any_tds": {
+          "line": 0.12,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Rashid Shaheed",
+      "game": "27JAN03:SEACAR",
+      "kickoff": "27JAN03",
+      "matchup": "SEACAR",
+      "stats": {
+        "rec_yds": {
+          "line": 16.4,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
+        "any_tds": {
+          "line": 0.155,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Reggie Virgil",
+      "game": "27JAN03:LVARI",
+      "kickoff": "27JAN03",
+      "matchup": "LVARI",
+      "stats": {
+        "rec_yds": {
+          "line": 30.2,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.195,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Rhamondre Stevenson",
+      "game": "27JAN03:DENNE",
+      "kickoff": "27JAN03",
+      "matchup": "DENNE",
+      "stats": {
+        "rec_yds": {
+          "line": 19.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
+        "rush_yds": {
+          "line": 59.1,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 12,
+          "confidentRungs": 12
+        },
+        "any_tds": {
+          "line": 0.605,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Rico Dowdle",
+      "game": "27JAN03:PITTEN",
+      "kickoff": "27JAN03",
+      "matchup": "PITTEN",
+      "stats": {
+        "rec_yds": {
+          "line": 9.3,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 6,
+          "confidentRungs": 6
+        },
+        "rush_yds": {
+          "line": 30.6,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
+        "any_tds": {
+          "line": 0.27,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Robert Tonyan",
+      "game": "27JAN03:PITTEN",
+      "kickoff": "27JAN03",
+      "matchup": "PITTEN",
+      "stats": {
+        "any_tds": {
+          "line": 0.07,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Roman Wilson",
+      "game": "27JAN03:PITTEN",
+      "kickoff": "27JAN03",
+      "matchup": "PITTEN",
+      "stats": {
+        "rec_yds": {
+          "line": 9.1,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
+        "any_tds": {
+          "line": 0.08,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Rome Odunze",
+      "game": "27JAN03:DETCHI",
+      "kickoff": "27JAN03",
+      "matchup": "DETCHI",
+      "stats": {
+        "rec_yds": {
+          "line": 48.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 14,
+          "confidentRungs": 14
+        },
+        "any_tds": {
+          "line": 0.455,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Romeo Doubs",
+      "game": "27JAN03:DENNE",
+      "kickoff": "27JAN03",
+      "matchup": "DENNE",
+      "stats": {
+        "rec_yds": {
+          "line": 25.2,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 12,
+          "confidentRungs": 12
+        },
+        "any_tds": {
+          "line": 0.165,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Roschon Johnson",
+      "game": "27JAN03:DETCHI",
+      "kickoff": "27JAN03",
+      "matchup": "DETCHI",
+      "stats": {
+        "any_tds": {
+          "line": 0.05,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Ryan Flournoy",
+      "game": "27JAN03:NYGDAL",
+      "kickoff": "27JAN03",
+      "matchup": "NYGDAL",
+      "stats": {
+        "any_tds": {
+          "line": 0.44,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "SEA Seahawks D/ST",
+      "game": "27JAN03:SEACAR",
+      "kickoff": "27JAN03",
+      "matchup": "SEACAR",
+      "stats": {
+        "any_tds": {
+          "line": 0.09,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "SF 49ers D/ST",
+      "game": "27JAN03:PHISF",
+      "kickoff": "27JAN03",
+      "matchup": "PHISF",
+      "stats": {
+        "any_tds": {
+          "line": 0.115,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Salvon Ahmed",
+      "game": "27JAN03:DETCHI",
+      "kickoff": "27JAN03",
+      "matchup": "DETCHI",
+      "stats": {
+        "rush_yds": {
+          "line": 18.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
+        "any_tds": {
+          "line": 0.2,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Sam Darnold",
+      "game": "27JAN03:SEACAR",
+      "kickoff": "27JAN03",
+      "matchup": "SEACAR",
+      "stats": {
+        "rush_yds": {
+          "line": 6.8,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 5,
+          "confidentRungs": 5
+        },
+        "pass_yds": {
+          "line": 223.6,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
+        "pass_tds": {
+          "line": 1.4,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 4,
+          "confidentRungs": 4
+        },
+        "any_tds": {
+          "line": 0.055,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Sam LaPorta",
+      "game": "27JAN03:DETCHI",
+      "kickoff": "27JAN03",
+      "matchup": "DETCHI",
+      "stats": {
+        "rec_yds": {
+          "line": 35.0,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.28,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Sam Roush",
+      "game": "27JAN03:DETCHI",
+      "kickoff": "27JAN03",
+      "matchup": "DETCHI",
+      "stats": {
+        "rec_yds": {
+          "line": 9.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
+        "any_tds": {
+          "line": 0.13,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Sean Tucker",
+      "game": "27JAN03:LARTB",
+      "kickoff": "27JAN03",
+      "matchup": "LARTB",
+      "stats": {
+        "rec_yds": {
+          "line": 8.2,
+          "lineSource": "fitted",
+          "expected": null,
+          "rungs": 7,
+          "confidentRungs": 7
+        },
+        "rush_yds": {
+          "line": 72.4,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 12,
+          "confidentRungs": 12
+        },
+        "any_tds": {
+          "line": 0.615,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Seth McGowan",
+      "game": "27JAN03:INDCLE",
+      "kickoff": "27JAN03",
+      "matchup": "INDCLE",
+      "stats": {
+        "rush_yds": {
+          "line": 19.9,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
+        "any_tds": {
+          "line": 0.135,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Shedeur Sanders",
+      "game": "27JAN03:INDCLE",
+      "kickoff": "27JAN03",
+      "matchup": "INDCLE",
+      "stats": {
+        "rush_yds": {
+          "line": 21.3,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
+        "pass_yds": {
+          "line": 217.2,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 10,
+          "confidentRungs": 10
+        },
+        "pass_tds": {
+          "line": 1.2,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 4,
+          "confidentRungs": 4
+        },
+        "any_tds": {
+          "line": 0.215,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Simi Fehoko",
+      "game": "27JAN03:LVARI",
+      "kickoff": "27JAN03",
+      "matchup": "LVARI",
+      "stats": {
+        "any_tds": {
+          "line": 0.13,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Sione Vaki",
+      "game": "27JAN03:DETCHI",
+      "kickoff": "27JAN03",
+      "matchup": "DETCHI",
+      "stats": {
+        "any_tds": {
+          "line": 0.08,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Spencer Rattler",
+      "game": "27JAN03:NOATL",
+      "kickoff": "27JAN03",
+      "matchup": "NOATL",
+      "stats": {
+        "rush_yds": {
+          "line": 14.3,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
+        "pass_tds": {
+          "line": 1.4,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 4,
+          "confidentRungs": 4
+        },
+        "any_tds": {
+          "line": 0.175,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "T.J. Hockenson",
+      "game": "27JAN03:MINNYJ",
+      "kickoff": "27JAN03",
+      "matchup": "MINNYJ",
+      "stats": {
+        "rec_yds": {
+          "line": 44.3,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.355,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "TB Buccaneers D/ST",
+      "game": "27JAN03:LARTB",
+      "kickoff": "27JAN03",
+      "matchup": "LARTB",
+      "stats": {
+        "any_tds": {
+          "line": 0.075,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "TEN Titans D/ST",
+      "game": "27JAN03:PITTEN",
+      "kickoff": "27JAN03",
+      "matchup": "PITTEN",
+      "stats": {
+        "any_tds": {
+          "line": 0.135,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Tank Bigsby",
+      "game": "27JAN03:PHISF",
+      "kickoff": "27JAN03",
+      "matchup": "PHISF",
+      "stats": {
+        "any_tds": {
+          "line": 0.24,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Tanner McKee",
+      "game": "27JAN03:PHISF",
+      "kickoff": "27JAN03",
+      "matchup": "PHISF",
+      "stats": {
+        "pass_tds": {
+          "line": 0.6,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        },
+        "any_tds": {
+          "line": 0.04,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Ted Hurst III",
+      "game": "27JAN03:LARTB",
+      "kickoff": "27JAN03",
+      "matchup": "LARTB",
+      "stats": {
+        "rec_yds": {
+          "line": 31.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.255,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Tetairoa McMillan",
+      "game": "27JAN03:SEACAR",
+      "kickoff": "27JAN03",
+      "matchup": "SEACAR",
+      "stats": {
+        "rec_yds": {
+          "line": 68.9,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 12,
+          "confidentRungs": 12
+        },
+        "any_tds": {
+          "line": 0.43,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Tez Johnson",
+      "game": "27JAN03:LARTB",
+      "kickoff": "27JAN03",
+      "matchup": "LARTB",
+      "stats": {
+        "any_tds": {
+          "line": 0.05,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Theo Johnson",
+      "game": "27JAN03:NYGDAL",
+      "kickoff": "27JAN03",
+      "matchup": "NYGDAL",
+      "stats": {
+        "any_tds": {
+          "line": 0.06,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Tommy DeVito",
+      "game": "27JAN03:DENNE",
+      "kickoff": "27JAN03",
+      "matchup": "DENNE",
+      "stats": {
+        "rush_yds": {
+          "line": 10.3,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 6,
+          "confidentRungs": 6
+        },
+        "pass_yds": {
+          "line": 174.5,
+          "lineSource": "interpolated",
+          "expected": 170.7,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
+        "pass_tds": {
+          "line": 0.9,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        },
+        "any_tds": {
+          "line": 0.08,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Tommy Tremble",
+      "game": "27JAN03:SEACAR",
+      "kickoff": "27JAN03",
+      "matchup": "SEACAR",
+      "stats": {
+        "any_tds": {
+          "line": 0.26,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Tony Pollard",
+      "game": "27JAN03:PITTEN",
+      "kickoff": "27JAN03",
+      "matchup": "PITTEN",
+      "stats": {
+        "rec_yds": {
+          "line": 19.2,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
+        "rush_yds": {
+          "line": 72.8,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.61,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Travis Etienne Jr.",
+      "game": "27JAN03:NOATL",
+      "kickoff": "27JAN03",
+      "matchup": "NOATL",
+      "stats": {
+        "rec_yds": {
+          "line": 11.2,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 7,
+          "confidentRungs": 7
+        },
+        "rush_yds": {
+          "line": 42.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.37,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Tre Tucker",
+      "game": "27JAN03:LVARI",
+      "kickoff": "27JAN03",
+      "matchup": "LVARI",
+      "stats": {
+        "rec_yds": {
+          "line": 27.4,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.27,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Trey McBride",
+      "game": "27JAN03:LVARI",
+      "kickoff": "27JAN03",
+      "matchup": "LVARI",
+      "stats": {
+        "rec_yds": {
+          "line": 59.5,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.435,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Troy Franklin",
+      "game": "27JAN03:DENNE",
+      "kickoff": "27JAN03",
+      "matchup": "DENNE",
+      "stats": {
+        "any_tds": {
+          "line": 0.09,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Tutu Atwell",
+      "game": "27JAN03:LARTB",
+      "kickoff": "27JAN03",
+      "matchup": "LARTB",
+      "stats": {
+        "rec_yds": {
+          "line": 12.4,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 9,
+          "confidentRungs": 9
+        },
+        "any_tds": {
+          "line": 0.075,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Ty Johnson",
+      "game": "27JAN03:BUFMIA",
+      "kickoff": "27JAN03",
+      "matchup": "BUFMIA",
+      "stats": {
+        "rec_yds": {
+          "line": 13.0,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 8,
+          "confidentRungs": 8
+        },
+        "any_tds": {
+          "line": 0.16,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Tyler Allgeier",
+      "game": "27JAN03:LVARI",
+      "kickoff": "27JAN03",
+      "matchup": "LVARI",
+      "stats": {
+        "rush_yds": {
+          "line": 35.1,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 10,
+          "confidentRungs": 10
+        },
+        "any_tds": {
+          "line": 0.395,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Tyler Goodson",
+      "game": "27JAN03:NYGDAL",
+      "kickoff": "27JAN03",
+      "matchup": "NYGDAL",
+      "stats": {
+        "rush_yds": {
+          "line": 21.4,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 10,
+          "confidentRungs": 10
+        },
+        "any_tds": {
+          "line": 0.16,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Tyler Higbee",
+      "game": "27JAN03:LARTB",
+      "kickoff": "27JAN03",
+      "matchup": "LARTB",
+      "stats": {
+        "rec_yds": {
+          "line": 25.9,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 11,
+          "confidentRungs": 11
+        },
+        "any_tds": {
+          "line": 0.225,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Tyler Warren",
+      "game": "27JAN03:INDCLE",
+      "kickoff": "27JAN03",
+      "matchup": "INDCLE",
+      "stats": {
+        "rec_yds": {
+          "line": 45.7,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 12,
+          "confidentRungs": 12
+        },
+        "any_tds": {
+          "line": 0.24,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Tyrell Shavers",
+      "game": "27JAN03:BUFMIA",
+      "kickoff": "27JAN03",
+      "matchup": "BUFMIA",
+      "stats": {
+        "any_tds": {
+          "line": 0.105,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Tyrone Tracy Jr.",
+      "game": "27JAN03:NYGDAL",
+      "kickoff": "27JAN03",
+      "matchup": "NYGDAL",
+      "stats": {
+        "rec_yds": {
+          "line": 10.3,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 7,
+          "confidentRungs": 7
+        },
+        "rush_yds": {
+          "line": 42.6,
+          "lineSource": "interpolated",
+          "expected": null,
+          "rungs": 10,
+          "confidentRungs": 10
+        },
+        "any_tds": {
+          "line": 0.375,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 3,
+          "confidentRungs": 3
+        }
+      }
+    },
+    {
+      "name": "Velus Jones Jr.",
+      "game": "27JAN03:SEACAR",
+      "kickoff": "27JAN03",
+      "matchup": "SEACAR",
+      "stats": {
+        "any_tds": {
+          "line": 0.095,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Will Kacmarek",
+      "game": "27JAN03:BUFMIA",
+      "kickoff": "27JAN03",
+      "matchup": "BUFMIA",
+      "stats": {
+        "any_tds": {
+          "line": 0.055,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Xavier Gipson",
+      "game": "27JAN03:NYGDAL",
+      "kickoff": "27JAN03",
+      "matchup": "NYGDAL",
+      "stats": {
+        "any_tds": {
+          "line": 0.07,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Xavier Restrepo",
+      "game": "27JAN03:PITTEN",
+      "kickoff": "27JAN03",
+      "matchup": "PITTEN",
+      "stats": {
+        "any_tds": {
+          "line": 0.2,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Xavier Smith",
+      "game": "27JAN03:LARTB",
+      "kickoff": "27JAN03",
+      "matchup": "LARTB",
+      "stats": {
+        "any_tds": {
+          "line": 0.08,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 1,
+          "confidentRungs": 1
+        }
+      }
+    },
+    {
+      "name": "Zachariah Branch",
+      "game": "27JAN03:NOATL",
+      "kickoff": "27JAN03",
+      "matchup": "NOATL",
+      "stats": {
+        "any_tds": {
+          "line": 0.195,
+          "lineSource": "expected",
+          "expected": null,
+          "rungs": 2,
+          "confidentRungs": 2
+        }
+      }
+    },
+    {
+      "name": "Zavion Thomas",
+      "game": "27JAN03:DETCHI",
+      "kickoff": "27JAN03",
+      "matchup": "DETCHI",
+      "stats": {
+        "any_tds": {
+          "line": 0.08,
           "lineSource": "expected",
           "expected": null,
           "rungs": 1,
